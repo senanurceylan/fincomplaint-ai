@@ -21,6 +21,21 @@ python -m pytest -q                      # duman testleri (yapay veri, sonuç ü
 `scripts/download.py` (arama API'si) artık metin döndürmüyor; CFPB 14 Ağustos 2026'da metin yayımını durdurdu.
 `scripts/cfpb_ornek_hazirla.py` arşiv zip'leri elle indirildiğinde yerel makinede örneklem çıkarmak için.
 
+## Aşama 2: Güvenilir tahmin ve uzman inceleme
+
+Sonuçlar: [reports/ASAMA2_SONUCLAR.md](reports/ASAMA2_SONUCLAR.md)
+
+```bash
+python scripts/phase2_calibration.py     # 4 kalibrasyon yöntemi, eşik seçimi (yalnızca 2021), AUTO_ROUTE / HUMAN_REVIEW
+```
+
+```python
+from fincomplaint.decision import DecisionPolicy
+policy = DecisionPolicy.load("reports/phase2/decision_policy.joblib")
+policy.decide(["My car loan servicer charged me a late fee although I paid on time"])
+# -> label, confidence, decision (AUTO_ROUTE veya HUMAN_REVIEW)
+```
+
 Ölçülenler:
 - **Doğruluk, macro-F1:** az görülen ürünlerde de başarılı mı?
 - **ECE (kalibrasyon hatası):** model "%90 eminim" dediğinde gerçekten %90 doğru mu?

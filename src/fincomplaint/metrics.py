@@ -33,3 +33,27 @@ def coverage_at(confidence: np.ndarray, correct: np.ndarray, threshold: float) -
         "auto_error": float((~correct[auto]).mean()) if auto.any() else None,
         "to_expert": float(1 - auto.mean()),
     }
+
+
+def threshold_ucb(confidence: np.ndarray, correct: np.ndarray, max_error: float,
+                  alpha: float = 0.05, grid: np.ndarray | None = None, min_n: int = 1) -> float:
+    """Temkinli eşik: otomatik kısımdaki hatanın üst güven sınırı (Clopper-Pearson) <= max_error olan en düşük eşik.
+
+    Izgaradaki her eşik ayrı bir test olduğundan Bonferroni düzeltmesi yapılır (her biri alpha / ızgara boyu);
+    böylece seçilen eşiğin gerçek hatasının max_error'ı aşma olasılığı en fazla alpha olur
+    (doğrulama ile yeni veri aynı dağılımdan geliyorsa; zaman kayması bu varsayımı zayıflatır).
+    """
+    from scipy.stats import beta
+
+    grid = np.round(np.arange(0.99, 0.0, -0.01), 2) if grid is None else np.asarray(grid)
+    level = 1 - alpha / len(grid)
+    chosen = 1.0
+    for thr in grid:
+        auto = confidence >= thr
+        n, k = int(auto.sum()), int((~correct[auto]).sum())
+        if n < min_n:
+            continue
+        upper = 1.0 if k == n else float(beta.ppf(level, k + 1, n - k))
+        if upper <= max_error:
+            chosen = min(chosen, float(thr))
+    return chosen
