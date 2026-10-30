@@ -36,20 +36,27 @@ from fincomplaint.metrics import (expected_calibration_error, threshold_ucb,  # 
 from fincomplaint.prepare import add_labels, time_split  # noqa: E402
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--data", default="data/subset.parquet")
-parser.add_argument("--model", default="reports/baseline/model.joblib")
+parser.add_argument("--data", default="data/subset_v2.parquet")
+parser.add_argument("--label-version", default="v2", choices=["v1", "v2"])
+parser.add_argument("--model", default="reports/v2/baseline/model.joblib")
 parser.add_argument("--train-end", default="2020-12-31")
 parser.add_argument("--valid-end", default="2021-12-31")
 parser.add_argument("--max-error", type=float, default=0.05)
 parser.add_argument("--seed", type=int, default=42)
-parser.add_argument("--out", default="reports/phase2")
+# brier: Aşama 2 v1 kuralı (en düşük doğrulama Brier).
+# gated: veri v2 öncesinde tanımlanan kural (aşağıda select_gated), adaylar isotonic ve temperature.
+parser.add_argument("--selection", default="gated", choices=["brier", "gated"])
+parser.add_argument("--candidates", default="isotonic,temperature")
+parser.add_argument("--max-recall-drop", type=float, default=0.05)
+parser.add_argument("--max-macro-f1-drop", type=float, default=0.005)
+parser.add_argument("--out", default="reports/v2/phase2")
 args = parser.parse_args()
 
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 t0 = time.time()
 
-df = add_labels(normalize(pd.read_parquet(args.data)))
+df = add_labels(normalize(pd.read_parquet(args.data)), args.label_version)
 _, valid, test = time_split(df, args.train_end, args.valid_end)
 model = load_model(args.model)
 classes = np.asarray(model.classes_)
@@ -83,7 +90,14 @@ def selective(proba, y, thr):
 
 
 # 1-3. Olasılıklar ve kalibrasyon yöntemleri
-res = {"rule": "yöntem: en düşük doğrulama (OOF) Brier; eşik: doğrulama OOF güveniyle hata <= max_error",
+RULES = {
+    "brier": "yöntem: en düşük doğrulama (OOF) Brier; eşik: doğrulama OOF güveniyle hata <= max_error",
+    "gated": ("adaylar arasında, yalnızca 2021 doğrulama OOF ile: (1) hiçbir sınıfın recall'u kalibrasyonsuz modele göre "
+              "max_recall_drop'tan fazla düşmemeli, (2) macro-F1 kalibrasyonsuzdan max_macro_f1_drop'tan fazla düşmemeli; "
+              "geçenlerden temkinli eşikte en yüksek doğrulama kapsamı seçilir, kapsam farkı < 0,01 ise düşük Brier; "
+              "hiçbiri geçmezse kalibrasyonsuz model"),
+}
+res = {"rule": RULES[args.selection], "selection": args.selection,
        "max_error": args.max_error, "seed": args.seed, "valid_rows": len(valid), "test_rows": len(test),
        "methods": {}}
 oof, test_proba = {}, {}
@@ -107,7 +121,46 @@ for m in METHODS:
     res["methods"][m]["sensitivity_empirical_threshold"] = {
         "threshold": thr, "valid_oof": selective(oof[m], yv, thr), "test": selective(test_proba[m], yt, thr)}
 
-best = min(METHODS, key=lambda m: res["methods"][m]["valid_oof"]["brier"])
+def class_recall(proba, y):
+    pred = proba.argmax(1)
+    return {c: float((pred[y == i] == i).mean()) for i, c in enumerate(classes)}
+
+
+# Her yöntem için temkinli eşik ve kapı ölçütleri (yalnızca doğrulama OOF)
+base_recall = class_recall(oof["none"], yv)
+for m in METHODS:
+    c, ok = oof[m].max(1), oof[m].argmax(1) == yv
+    thr = threshold_ucb(c, ok, args.max_error)
+    rec = class_recall(oof[m], yv)
+    drop = {k: base_recall[k] - rec[k] for k in rec}
+    res["methods"][m]["conservative"] = {
+        "threshold": thr, "valid_oof": selective(oof[m], yv, thr), "test": selective(test_proba[m], yt, thr),
+        "test_by_year": {int(yr): selective(test_proba[m][test_year == yr], yt[test_year == yr], thr)
+                         for yr in sorted(set(test_year))}}
+    res["methods"][m]["valid_oof_class_recall"] = rec
+    res["methods"][m]["test_class_recall"] = class_recall(test_proba[m], yt)
+    res["methods"][m]["gate"] = {
+        "max_recall_drop": max(drop.values()), "worst_class": max(drop, key=drop.get),
+        "macro_f1_drop": res["methods"]["none"]["valid_oof"]["macro_f1"] - res["methods"][m]["valid_oof"]["macro_f1"]}
+    g = res["methods"][m]["gate"]
+    g["passed"] = bool(g["max_recall_drop"] <= args.max_recall_drop and g["macro_f1_drop"] <= args.max_macro_f1_drop)
+
+
+def select_gated(candidates):
+    ok = [m for m in candidates if res["methods"][m]["gate"]["passed"]]
+    if not ok:
+        return "none"
+    cov = {m: res["methods"][m]["conservative"]["valid_oof"]["coverage"] for m in ok}
+    top = max(cov.values())
+    near = [m for m in ok if top - cov[m] < 0.01]
+    return min(near, key=lambda m: res["methods"][m]["valid_oof"]["brier"])
+
+
+if args.selection == "brier":
+    best = min(METHODS, key=lambda m: res["methods"][m]["valid_oof"]["brier"])
+else:
+    res["candidates"] = args.candidates.split(",")
+    best = select_gated(res["candidates"])
 res["selected_method"] = best
 calibrator = res["methods"][best].pop("calibrator", None) or fit_calibrator(model, None, None, "none")
 for m in METHODS:

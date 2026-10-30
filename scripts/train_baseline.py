@@ -26,11 +26,12 @@ from fincomplaint.data import normalize  # noqa: E402
 from fincomplaint.prepare import add_labels, time_split  # noqa: E402
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--data", default="data/subset.parquet")
+parser.add_argument("--data", default="data/subset_v2.parquet")
+parser.add_argument("--label-version", default="v2", choices=["v1", "v2"])
 parser.add_argument("--train-end", default="2020-12-31")
 parser.add_argument("--valid-end", default="2021-12-31")
 parser.add_argument("--max-error", type=float, default=0.05)
-parser.add_argument("--out", default="reports/baseline")
+parser.add_argument("--out", default="reports/v2/baseline")
 args = parser.parse_args()
 
 
@@ -85,7 +86,7 @@ def leakage_checks(model, train, valid, test, near=0.9, chunk=1000):
 
 raw = (pd.read_parquet(args.data) if args.data.endswith(".parquet")
        else pd.read_csv(args.data, dtype=str))
-df = add_labels(normalize(raw))
+df = add_labels(normalize(raw), args.label_version)
 print(f"{len(df):,} kayıt, {df['label'].nunique()} sınıf")
 print(df["label"].value_counts().to_string())
 

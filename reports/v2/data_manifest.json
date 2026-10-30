@@ -1,0 +1,205 @@
+{
+  "data_version": "v2",
+  "label_version": "v2",
+  "source": {
+    "file": "data/subset.parquet",
+    "sha256": "b65b750eabca50daa6302288f5eb25096622cda17e559d22d510ede2b1ea50ca",
+    "rows": 99000,
+    "label_version": "v1"
+  },
+  "output": {
+    "file": "data/subset_v2.parquet",
+    "sha256": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46",
+    "rows": 98791
+  },
+  "changed_rows": 338,
+  "relabelled_rows": 129,
+  "excluded_rows": 209,
+  "changes": [
+    {
+      "product": "Consumer Loan",
+      "sub_product": "Vehicle lease",
+      "v1": "Bireysel kredi",
+      "v2": "Taşıt kredisi",
+      "split": "train",
+      "n": 12
+    },
+    {
+      "product": "Consumer Loan",
+      "sub_product": "Vehicle loan",
+      "v1": "Bireysel kredi",
+      "v2": "Taşıt kredisi",
+      "split": "train",
+      "n": 92
+    },
+    {
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "sub_product": "Credit repair services",
+      "v1": "Kredi raporu",
+      "v2": "(dışlandı)",
+      "split": "test",
+      "n": 58
+    },
+    {
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "sub_product": "Credit repair services",
+      "v1": "Kredi raporu",
+      "v2": "(dışlandı)",
+      "split": "train",
+      "n": 92
+    },
+    {
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "sub_product": "Credit repair services",
+      "v1": "Kredi raporu",
+      "v2": "(dışlandı)",
+      "split": "valid",
+      "n": 31
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Debt settlement",
+      "v1": "Para transferi",
+      "v2": "(dışlandı)",
+      "split": "test",
+      "n": 8
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Debt settlement",
+      "v1": "Para transferi",
+      "v2": "(dışlandı)",
+      "split": "train",
+      "n": 15
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Debt settlement",
+      "v1": "Para transferi",
+      "v2": "(dışlandı)",
+      "split": "valid",
+      "n": 5
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Refund anticipation check",
+      "v1": "Para transferi",
+      "v2": "Bireysel kredi",
+      "split": "test",
+      "n": 6
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Refund anticipation check",
+      "v1": "Para transferi",
+      "v2": "Bireysel kredi",
+      "split": "train",
+      "n": 11
+    },
+    {
+      "product": "Money transfer, virtual currency, or money service",
+      "sub_product": "Refund anticipation check",
+      "v1": "Para transferi",
+      "v2": "Bireysel kredi",
+      "split": "valid",
+      "n": 7
+    },
+    {
+      "product": "Prepaid card",
+      "sub_product": "Mobile wallet",
+      "v1": "Kredi kartı",
+      "v2": "Para transferi",
+      "split": "train",
+      "n": 1
+    }
+  ],
+  "rules_pool_2017_2025": {
+    "Consumer Loan / Vehicle loan": {
+      "n": 985,
+      "years": [
+        2017
+      ],
+      "v2_label": "Taşıt kredisi"
+    },
+    "Consumer Loan / Vehicle lease": {
+      "n": 202,
+      "years": [
+        2017
+      ],
+      "v2_label": "Taşıt kredisi"
+    },
+    "Credit reporting, credit repair services, or other personal consumer reports / Credit repair services": {
+      "n": 2814,
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "v2_label": "(dışlandı)"
+    },
+    "Money transfer, virtual currency, or money service / Debt settlement": {
+      "n": 426,
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "v2_label": "(dışlandı)"
+    },
+    "Money transfer, virtual currency, or money service / Refund anticipation check": {
+      "n": 400,
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "v2_label": "Bireysel kredi"
+    },
+    "Prepaid card / Mobile wallet": {
+      "n": 12,
+      "years": [
+        2017
+      ],
+      "v2_label": "Para transferi"
+    }
+  },
+  "split_rows_v2": {
+    "test": 43934,
+    "train": 43893,
+    "valid": 10964
+  },
+  "label_counts_v1": {
+    "Kredi raporu": 48635,
+    "Borç tahsilatı": 16319,
+    "Kredi kartı": 9455,
+    "Banka hesabı": 7270,
+    "Konut kredisi": 6878,
+    "Para transferi": 3376,
+    "Öğrenci kredisi": 3011,
+    "Taşıt kredisi": 2299,
+    "Bireysel kredi": 1757
+  },
+  "label_counts_v2": {
+    "Kredi raporu": 48454,
+    "Borç tahsilatı": 16319,
+    "Kredi kartı": 9454,
+    "Banka hesabı": 7270,
+    "Konut kredisi": 6878,
+    "Para transferi": 3325,
+    "Öğrenci kredisi": 3011,
+    "Taşıt kredisi": 2403,
+    "Bireysel kredi": 1677
+  }
+}

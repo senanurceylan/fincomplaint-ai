@@ -24,12 +24,13 @@ from fincomplaint.inference import load_model, predict  # noqa: E402
 from fincomplaint.prepare import add_labels, time_split  # noqa: E402
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--data", default="data/subset.parquet")
-parser.add_argument("--model", default="reports/baseline/model.joblib")
-parser.add_argument("--metrics", default="reports/baseline/metrics.json")
+parser.add_argument("--data", default="data/subset_v2.parquet")
+parser.add_argument("--label-version", default="v2", choices=["v1", "v2"])
+parser.add_argument("--model", default="reports/v2/baseline/model.joblib")
+parser.add_argument("--metrics", default="reports/v2/baseline/metrics.json")
 parser.add_argument("--train-end", default="2020-12-31")
 parser.add_argument("--valid-end", default="2021-12-31")
-parser.add_argument("--out", default="reports/validation/phase1_validation.json")
+parser.add_argument("--out", default="reports/v2/validation/phase1_validation.json")
 args = parser.parse_args()
 
 
@@ -38,8 +39,8 @@ def sha256(path):
 
 
 raw = pd.read_parquet(args.data)
-df = add_labels(normalize(raw))
-res = {"data_file": args.data, "data_sha256": sha256(args.data), "model_sha256": sha256(args.model)}
+df = add_labels(normalize(raw), args.label_version)
+res = {"label_version": args.label_version, "data_file": args.data, "data_sha256": sha256(args.data), "model_sha256": sha256(args.model)}
 
 # 1. Benzersizlik
 res["records"] = {

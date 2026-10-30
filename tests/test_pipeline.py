@@ -26,7 +26,7 @@ def fake_data(n=1200, seed=0):
     texts = [" ".join(rng.choice(WORDS[p].split(), 12)) + " XXXX {$100.00}" for p in products]
     dates = pd.to_datetime("2017-01-01") + pd.to_timedelta(rng.integers(0, 365 * 8, n), unit="D")
     return pd.DataFrame({"date_received": dates, "product": products, "narrative": texts,
-                         "complaint_id": [str(i) for i in range(n)]})
+                         "complaint_id": [str(i) for i in range(n)], "sub_product": None})
 
 
 def test_clean_text():
@@ -35,6 +35,7 @@ def test_clean_text():
 
 def test_labels_merge_old_and_new_product_names():
     df = pd.DataFrame({"product": ["Credit reporting", "Credit reporting or other personal consumer reports"],
+                       "sub_product": [None, "Credit reporting"],
                        "narrative": ["a" * 30] * 2, "date_received": pd.to_datetime(["2015-01-01"] * 2)})
     assert add_labels(df)["label"].nunique() == 1
 

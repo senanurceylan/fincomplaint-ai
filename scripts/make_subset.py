@@ -18,7 +18,7 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from fincomplaint.prepare import PRODUCT_MAP, clean_text  # noqa: E402
+from fincomplaint.prepare import clean_text, map_labels  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data", default="data/narratives_all.parquet")
@@ -27,6 +27,8 @@ parser.add_argument("--per-year", type=int, default=11_000)
 parser.add_argument("--out", default="data/subset.parquet")
 parser.add_argument("--report", default="reports/data_profile")
 parser.add_argument("--seed", type=int, default=42)
+# Alt küme v1 etiketleriyle seçildi; v2 için aynı satırlar scripts/relabel_subset.py ile yeniden etiketlenir.
+parser.add_argument("--label-version", default="v1", choices=["v1", "v2"])
 args = parser.parse_args()
 
 first, last = map(int, args.years.split("-"))
@@ -48,7 +50,7 @@ prof = {"all_narratives": len(df)}
 df = df[df["year"].between(first, last)]
 prof["in_years"] = len(df)
 
-df["label"] = df["product"].map(PRODUCT_MAP)
+df["label"] = map_labels(df["product"], df["sub_product"], args.label_version)
 prof["dropped_unmapped_products"] = df.loc[df["label"].isna(), "product"].value_counts().to_dict()
 df = df[df["label"].notna()].copy()
 

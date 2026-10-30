@@ -31,6 +31,40 @@ PRODUCT_MAP = {
     "Payday loan, title loan, personal loan, or advance loan": "Bireysel kredi",
 }
 
+# Etiket sürümü v2: ürün adına ek olarak alt ürüne bakan düzeltmeler (2017-2025 havuzu taranarak bulundu).
+# Değer None ise kayıt dışarıda bırakılır. v1 = yalnızca PRODUCT_MAP (Aşama 1-2 sonuçları bununla üretildi).
+SUB_PRODUCT_OVERRIDES_V2 = {
+    # Eski "Consumer Loan" ürünü taşıt kredilerini de içeriyordu; 2017 sonrası bunlar "Vehicle loan or lease".
+    ("Consumer Loan", "Vehicle loan"): "Taşıt kredisi",
+    ("Consumer Loan", "Vehicle lease"): "Taşıt kredisi",
+    # Kredi onarımı 2017-2023'te kredi raporu ürünü altında, 2023 sonrası "Debt or credit management" altında
+    # (dışarıda bırakılan ürün). Yıllar arası tutarlılık için her iki dönemde de dışarıda.
+    ("Credit reporting, credit repair services, or other personal consumer reports", "Credit repair services"): None,
+    # Borç yapılandırma 2017-2023'te para transferi altında, 2023 sonrası "Debt or credit management" altında.
+    ("Money transfer, virtual currency, or money service", "Debt settlement"): None,
+    # Vergi iadesi avansı 2023 sonrası "Tax refund anticipation loan or check" adıyla bireysel kredi altında.
+    ("Money transfer, virtual currency, or money service", "Refund anticipation check"): "Bireysel kredi",
+    # 2017 öncesi ön ödemeli kart altındaki mobil cüzdan, sonraki listede para transferi altında.
+    ("Prepaid card", "Mobile wallet"): "Para transferi",
+}
+LABEL_VERSIONS = ("v1", "v2")
+DEFAULT_LABEL_VERSION = "v2"
+
+
+def map_labels(product: pd.Series, sub_product: pd.Series | None = None,
+               version: str = DEFAULT_LABEL_VERSION) -> pd.Series:
+    """CFPB ürün (ve v2'de alt ürün) alanından sınıf etiketi; eşlenemeyen veya dışlanan kayıtlar NaN."""
+    if version not in LABEL_VERSIONS:
+        raise ValueError(f"bilinmeyen etiket sürümü: {version}")
+    label = product.map(PRODUCT_MAP)
+    if version == "v2":
+        if sub_product is None:
+            raise ValueError("v2 etiketleri için alt ürün alanı gerekli")
+        for (prod, sub), new in SUB_PRODUCT_OVERRIDES_V2.items():
+            label = label.mask((product == prod) & (sub_product == sub), new)
+    return label
+
+
 # CFPB metinlerdeki kişisel bilgileri XXXX ile maskeliyor; bunlar anlam taşımıyor.
 _MASK = re.compile(r"X{2,}")
 _MONEY = re.compile(r"\{\$[\d,.]+\}")
@@ -43,12 +77,12 @@ def clean_text(text: str) -> str:
     return _SPACE.sub(" ", text).strip().lower()
 
 
-def add_labels(df: pd.DataFrame) -> pd.DataFrame:
+def add_labels(df: pd.DataFrame, label_version: str = DEFAULT_LABEL_VERSION) -> pd.DataFrame:
     df = df.copy()
-    df["label"] = df["product"].map(PRODUCT_MAP)
+    df["label"] = map_labels(df["product"], df.get("sub_product"), label_version)
     unknown = df["label"].isna()
     if unknown.any():
-        print(f"Eşlenmeyen ürün adı ({unknown.sum():,} kayıt):",
+        print(f"Eşlenmeyen/dışlanan kayıt ({unknown.sum():,}, etiket {label_version}):",
               df.loc[unknown, "product"].value_counts().head(10).to_dict())
     df = df[~unknown]
     df["text"] = df["narrative"].map(clean_text)
