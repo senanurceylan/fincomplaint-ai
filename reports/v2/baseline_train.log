@@ -1,0 +1,56 @@
+98,791 kayıt, 9 sınıf
+label
+Kredi raporu       48454
+Borç tahsilatı     16319
+Kredi kartı         9454
+Banka hesabı        7270
+Konut kredisi       6878
+Para transferi      3325
+Öğrenci kredisi     3011
+Taşıt kredisi       2403
+Bireysel kredi      1677
+
+[time_split] eğitim=43,893 test=43,934
+  doğruluk=0.843  macro-F1=0.740  ECE=0.063
+  hata<=%5 için eşik=0.96: otomatik=%24.8 (hata %3.1), uzmana=%75.2
+
+[random_split] eğitim=43,893 test=43,934
+  doğruluk=0.830  macro-F1=0.765  ECE=0.052
+  hata<=%5 için eşik=0.88: otomatik=%46.1 (hata %5.0), uzmana=%53.9
+
+Yıllara göre doğruluk (zaman bölmesi): {2022: 0.849, 2023: 0.845, 2024: 0.844, 2025: 0.833}
+
+Sınıf bazlı sonuçlar (zaman bölmesi, test):
+                 precision  recall  f1-score    support
+Banka hesabı         0.789   0.789     0.789   3457.000
+Bireysel kredi       0.521   0.446     0.480    563.000
+Borç tahsilatı       0.679   0.728     0.702   5170.000
+Konut kredisi        0.836   0.892     0.863   1630.000
+Kredi kartı          0.724   0.747     0.735   3639.000
+Kredi raporu         0.928   0.904     0.916  26188.000
+Para transferi       0.727   0.725     0.726   1619.000
+Taşıt kredisi        0.632   0.683     0.656    876.000
+Öğrenci kredisi      0.746   0.854     0.796    792.000
+accuracy             0.843   0.843     0.843      0.843
+macro avg            0.731   0.752     0.740  43934.000
+weighted avg         0.846   0.843     0.844  43934.000
+
+Sızıntı kontrolleri: {
+ "valid": {
+  "shared_complaint_ids": 0,
+  "exact_text_in_train": 0,
+  "near_duplicate_cosine_ge_0.9": 167,
+  "max_cosine_median": 0.1598424966693067
+ },
+ "test": {
+  "shared_complaint_ids": 0,
+  "exact_text_in_train": 0,
+  "near_duplicate_cosine_ge_0.9": 104,
+  "max_cosine_median": 0.163784900036692
+ },
+ "date_order_ok": true
+}
+
+real	9m24.494s
+user	12m55.482s
+sys	1m22.103s

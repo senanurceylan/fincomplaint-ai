@@ -1,0 +1,153 @@
+{
+  "label_version": "v2",
+  "data_file": "data/subset_v2.parquet",
+  "data_sha256": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46",
+  "model_sha256": "1fbfe7db5633c615f6e676453f4f07b8603102cec898f2444152cc2a92de2e25",
+  "records": {
+    "subset_rows": 98791,
+    "after_labeling_and_filters": 98791,
+    "unique_complaint_id": 98791,
+    "unique_clean_text": 98791,
+    "unique_raw_narrative": 98791
+  },
+  "splits": {
+    "train": {
+      "rows": 43893,
+      "date_min": "2017-01-01",
+      "date_max": "2020-12-31",
+      "class_counts": {
+        "Kredi raporu": 17288,
+        "Borç tahsilatı": 9054,
+        "Kredi kartı": 4749,
+        "Konut kredisi": 4319,
+        "Banka hesabı": 3010,
+        "Öğrenci kredisi": 2088,
+        "Taşıt kredisi": 1255,
+        "Para transferi": 1193,
+        "Bireysel kredi": 937
+      }
+    },
+    "valid": {
+      "rows": 10964,
+      "date_min": "2021-01-01",
+      "date_max": "2021-12-31",
+      "class_counts": {
+        "Kredi raporu": 4978,
+        "Borç tahsilatı": 2095,
+        "Kredi kartı": 1066,
+        "Konut kredisi": 929,
+        "Banka hesabı": 803,
+        "Para transferi": 513,
+        "Taşıt kredisi": 272,
+        "Bireysel kredi": 177,
+        "Öğrenci kredisi": 131
+      }
+    },
+    "test": {
+      "rows": 43934,
+      "date_min": "2022-01-01",
+      "date_max": "2025-12-31",
+      "class_counts": {
+        "Kredi raporu": 26188,
+        "Borç tahsilatı": 5170,
+        "Kredi kartı": 3639,
+        "Banka hesabı": 3457,
+        "Konut kredisi": 1630,
+        "Para transferi": 1619,
+        "Taşıt kredisi": 876,
+        "Öğrenci kredisi": 792,
+        "Bireysel kredi": 563
+      }
+    }
+  },
+  "n_classes": 9,
+  "target": "product (9 sınıfa birleştirilmiş CFPB Product alanı)",
+  "cross_split_overlap": {
+    "train-valid": {
+      "complaint_id": 0,
+      "clean_text": 0,
+      "raw_narrative": 0
+    },
+    "train-test": {
+      "complaint_id": 0,
+      "clean_text": 0,
+      "raw_narrative": 0
+    },
+    "valid-test": {
+      "complaint_id": 0,
+      "clean_text": 0,
+      "raw_narrative": 0
+    }
+  },
+  "model": {
+    "steps": [
+      "TfidfVectorizer",
+      "LogisticRegression"
+    ],
+    "params": {
+      "tfidfvectorizer__max_features": "200000",
+      "tfidfvectorizer__min_df": "3",
+      "tfidfvectorizer__ngram_range": "(1, 2)",
+      "tfidfvectorizer__sublinear_tf": "True",
+      "logisticregression__C": "4.0",
+      "logisticregression__class_weight": "balanced",
+      "logisticregression__max_iter": "2000",
+      "logisticregression__solver": "lbfgs"
+    },
+    "classes": [
+      "Banka hesabı",
+      "Bireysel kredi",
+      "Borç tahsilatı",
+      "Konut kredisi",
+      "Kredi kartı",
+      "Kredi raporu",
+      "Para transferi",
+      "Taşıt kredisi",
+      "Öğrenci kredisi"
+    ]
+  },
+  "test_recomputed": {
+    "accuracy": 0.8426731005599308,
+    "macro_f1": 0.7404532364977698,
+    "saved_accuracy": 0.8426731005599308,
+    "saved_macro_f1": 0.7404532364977698,
+    "matches_saved": true
+  },
+  "by_test_year": {
+    "2022": {
+      "rows": 10963,
+      "accuracy": 0.848672808537809,
+      "macro_f1": 0.735393848170914,
+      "classes_present": 9
+    },
+    "2023": {
+      "rows": 10971,
+      "accuracy": 0.845137179837754,
+      "macro_f1": 0.7415937527188711,
+      "classes_present": 9
+    },
+    "2024": {
+      "rows": 11000,
+      "accuracy": 0.8442727272727273,
+      "macro_f1": 0.7314184752989926,
+      "classes_present": 9
+    },
+    "2025": {
+      "rows": 11000,
+      "accuracy": 0.8326363636363636,
+      "macro_f1": 0.7357044204785349,
+      "classes_present": 9
+    }
+  },
+  "reload_test": {
+    "rows": 43934,
+    "identical_predictions": true,
+    "max_confidence_diff": 0.0
+  },
+  "environment": {
+    "python": "3.13.17",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3"
+  }
+}

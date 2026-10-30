@@ -1,0 +1,10 @@
+class,test_support,recall_all,precision_all,auto_share_of_true,auto_precision,auto_predicted,valid_support
+Banka hesabı,3457,0.7885,0.789,0.0399,0.971,138,803
+Bireysel kredi,563,0.4458,0.5207,0.0071,1.0,3,177
+Borç tahsilatı,5170,0.7277,0.6788,0.0776,0.9204,402,2095
+Konut kredisi,1630,0.892,0.8356,0.2141,0.9748,357,929
+Kredi kartı,3639,0.7466,0.7241,0.0613,0.9813,214,1066
+Kredi raporu,26188,0.9036,0.9281,0.142,0.9898,3711,4978
+Para transferi,1619,0.7251,0.7269,0.0364,0.9194,62,513
+Taşıt kredisi,876,0.6826,0.6321,0.0457,0.8636,44,272
+Öğrenci kredisi,792,0.8535,0.7461,0.178,0.9792,144,131

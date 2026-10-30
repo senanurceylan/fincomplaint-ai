@@ -1,0 +1,8 @@
+{
+  "threshold": 0.99,
+  "method": "temperature",
+  "threshold_rule": "conservative_ucb",
+  "max_error": 0.05,
+  "model": "reports/v2/baseline/model.joblib",
+  "selected_on": "validation 2021 (5-fold OOF)"
+}

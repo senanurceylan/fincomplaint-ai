@@ -1,0 +1,25 @@
+none {"accuracy": 0.8027, "macro_f1": 0.7339, "nll": 0.62, "brier": 0.303, "ece": 0.0539, "mean_confidence": 0.7812}
+sigmoid {"accuracy": 0.8095, "macro_f1": 0.7337, "nll": 0.6016, "brier": 0.2985, "ece": 0.1036, "mean_confidence": 0.7058}
+isotonic {"accuracy": 0.809, "macro_f1": 0.7355, "nll": 0.6254, "brier": 0.298, "ece": 0.0836, "mean_confidence": 0.7262}
+temperature {"accuracy": 0.8027, "macro_f1": 0.7339, "nll": 0.6168, "brier": 0.3013, "ece": 0.0485, "mean_confidence": 0.8044}
+{
+  "selected_method": "temperature",
+  "thresholds": {
+    "empirical": 0.9705419113608627,
+    "conservative_ucb": 0.99
+  },
+  "decision_counts_test": {
+    "HUMAN_REVIEW": 38859,
+    "AUTO_ROUTE": 5075
+  }
+}
+      threshold_name      split  threshold      n  coverage  human_review  selective_accuracy  selective_error  selective_macro_f1
+18         empirical  valid_oof     0.9705  10964    0.2412        0.7588              0.9501           0.0499              0.9392
+19         empirical       test     0.9705  43934    0.2537        0.7463              0.9694           0.0306              0.9116
+20  conservative_ucb  valid_oof     0.9900  10964    0.1142        0.8858              0.9704           0.0296              0.9629
+21  conservative_ucb       test     0.9900  43934    0.1155        0.8845              0.9801           0.0199              0.9468
+toplam 128.3 sn
+
+real	2m10.663s
+user	2m9.122s
+sys	0m5.144s

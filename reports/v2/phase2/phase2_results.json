@@ -1,0 +1,1287 @@
+{
+  "rule": "adaylar arasında, yalnızca 2021 doğrulama OOF ile: (1) hiçbir sınıfın recall'u kalibrasyonsuz modele göre max_recall_drop'tan fazla düşmemeli, (2) macro-F1 kalibrasyonsuzdan max_macro_f1_drop'tan fazla düşmemeli; geçenlerden temkinli eşikte en yüksek doğrulama kapsamı seçilir, kapsam farkı < 0,01 ise düşük Brier; hiçbiri geçmezse kalibrasyonsuz model",
+  "selection": "gated",
+  "max_error": 0.05,
+  "seed": 42,
+  "valid_rows": 10964,
+  "test_rows": 43934,
+  "methods": {
+    "none": {
+      "valid_oof": {
+        "accuracy": 0.8027179861364465,
+        "macro_f1": 0.7338659096193756,
+        "nll": 0.6199771430262458,
+        "brier": 0.30303100065285316,
+        "ece": 0.0539447486993776,
+        "mean_confidence": 0.7811681062234093
+      },
+      "test": {
+        "accuracy": 0.8426731005599308,
+        "macro_f1": 0.7404532364977698,
+        "nll": 0.5341402493014423,
+        "brier": 0.2523950189696076,
+        "ece": 0.0625298541150045,
+        "mean_confidence": 0.7875520687157084
+      },
+      "test_by_year": {
+        "2022": {
+          "accuracy": 0.848672808537809,
+          "macro_f1": 0.735393848170914,
+          "nll": 0.5188065619528669,
+          "brier": 0.2438325729013727,
+          "ece": 0.0724349463297507,
+          "mean_confidence": 0.7786082021520543
+        },
+        "2023": {
+          "accuracy": 0.845137179837754,
+          "macro_f1": 0.7415937527188711,
+          "nll": 0.5306289175993746,
+          "brier": 0.24898644157498448,
+          "ece": 0.06782516392960142,
+          "mean_confidence": 0.7834356744032486
+        },
+        "2024": {
+          "accuracy": 0.8442727272727273,
+          "macro_f1": 0.7314184752989926,
+          "nll": 0.5254668007042831,
+          "brier": 0.24717042812173706,
+          "ece": 0.05932164030485754,
+          "mean_confidence": 0.7931612382323873
+        },
+        "2025": {
+          "accuracy": 0.8326363636363636,
+          "macro_f1": 0.7357044204785349,
+          "nll": 0.5615978828536758,
+          "brier": 0.2695528460758845,
+          "ece": 0.05865950994226759,
+          "mean_confidence": 0.7949622238480598
+        }
+      },
+      "seconds": 16.6,
+      "sensitivity_empirical_threshold": {
+        "threshold": 0.9583562285481425,
+        "valid_oof": {
+          "threshold": 0.9583562285481425,
+          "n": 10964,
+          "coverage": 0.2324881430134987,
+          "human_review": 0.7675118569865013,
+          "selective_accuracy": 0.9501765398195371,
+          "selective_error": 0.04982346018046291,
+          "selective_macro_f1": 0.9360618461216128
+        },
+        "test": {
+          "threshold": 0.9583562285481425,
+          "n": 43934,
+          "coverage": 0.24782628488186825,
+          "human_review": 0.7521737151181318,
+          "selective_accuracy": 0.9693240264511389,
+          "selective_error": 0.03067597354886109,
+          "selective_macro_f1": 0.9115912145850962
+        }
+      },
+      "conservative": {
+        "threshold": 0.98,
+        "valid_oof": {
+          "threshold": 0.98,
+          "n": 10964,
+          "coverage": 0.1338015322874863,
+          "human_review": 0.8661984677125136,
+          "selective_accuracy": 0.9706884798909339,
+          "selective_error": 0.029311520109066125,
+          "selective_macro_f1": 0.9619961757017763
+        },
+        "test": {
+          "threshold": 0.98,
+          "n": 43934,
+          "coverage": 0.13927709746437839,
+          "human_review": 0.8607229025356216,
+          "selective_accuracy": 0.9792449746690636,
+          "selective_error": 0.020755025330936427,
+          "selective_macro_f1": 0.9402325711208886
+        },
+        "test_by_year": {
+          "2022": {
+            "threshold": 0.98,
+            "n": 10963,
+            "coverage": 0.11785095320623917,
+            "human_review": 0.8821490467937608,
+            "selective_accuracy": 0.9868421052631579,
+            "selective_error": 0.013157894736842146,
+            "selective_macro_f1": 0.944440618113371
+          },
+          "2023": {
+            "threshold": 0.98,
+            "n": 10971,
+            "coverage": 0.11940570595205542,
+            "human_review": 0.8805942940479445,
+            "selective_accuracy": 0.9709923664122138,
+            "selective_error": 0.02900763358778624,
+            "selective_macro_f1": 0.9435903144416026
+          },
+          "2024": {
+            "threshold": 0.98,
+            "n": 11000,
+            "coverage": 0.13036363636363638,
+            "human_review": 0.8696363636363637,
+            "selective_accuracy": 0.9748953974895398,
+            "selective_error": 0.025104602510460206,
+            "selective_macro_f1": 0.9129115121149687
+          },
+          "2025": {
+            "threshold": 0.98,
+            "n": 11000,
+            "coverage": 0.18936363636363637,
+            "human_review": 0.8106363636363636,
+            "selective_accuracy": 0.9827172347575612,
+            "selective_error": 0.01728276524243877,
+            "selective_macro_f1": 0.966682822595328
+          }
+        }
+      },
+      "valid_oof_class_recall": {
+        "Banka hesabı": 0.8181818181818182,
+        "Bireysel kredi": 0.4689265536723164,
+        "Borç tahsilatı": 0.7427207637231503,
+        "Konut kredisi": 0.9289558665231432,
+        "Kredi kartı": 0.7823639774859287,
+        "Kredi raporu": 0.8316593009240659,
+        "Para transferi": 0.7348927875243665,
+        "Taşıt kredisi": 0.6985294117647058,
+        "Öğrenci kredisi": 0.7709923664122137
+      },
+      "test_class_recall": {
+        "Banka hesabı": 0.7885449811975701,
+        "Bireysel kredi": 0.44582593250444047,
+        "Borç tahsilatı": 0.7276595744680852,
+        "Konut kredisi": 0.8920245398773006,
+        "Kredi kartı": 0.7466336905743336,
+        "Kredi raporu": 0.9036199786161601,
+        "Para transferi": 0.7251389746757257,
+        "Taşıt kredisi": 0.682648401826484,
+        "Öğrenci kredisi": 0.8535353535353535
+      },
+      "gate": {
+        "max_recall_drop": 0.0,
+        "worst_class": "Banka hesabı",
+        "macro_f1_drop": 0.0,
+        "passed": true
+      }
+    },
+    "sigmoid": {
+      "valid_oof": {
+        "accuracy": 0.8094673476833273,
+        "macro_f1": 0.7336527041423045,
+        "nll": 0.6015764079218262,
+        "brier": 0.29853968680439813,
+        "ece": 0.10363867845869452,
+        "mean_confidence": 0.7058286692246327
+      },
+      "test": {
+        "accuracy": 0.8472481449446898,
+        "macro_f1": 0.7354765029862836,
+        "nll": 0.5392613554495299,
+        "brier": 0.2540567007939665,
+        "ece": 0.12359823875929263,
+        "mean_confidence": 0.7236655425232418
+      },
+      "test_by_year": {
+        "2022": {
+          "accuracy": 0.8524126607680379,
+          "macro_f1": 0.7327393448847555,
+          "nll": 0.518217669578051,
+          "brier": 0.24135852405526967,
+          "ece": 0.1260887523599009,
+          "mean_confidence": 0.7267347738587039
+        },
+        "2023": {
+          "accuracy": 0.8515176374077112,
+          "macro_f1": 0.7429544524046885,
+          "nll": 0.5342979717905136,
+          "brier": 0.2498374032919126,
+          "ece": 0.12876829527857866,
+          "mean_confidence": 0.7227493421291326
+        },
+        "2024": {
+          "accuracy": 0.8546363636363636,
+          "macro_f1": 0.7319326721761501,
+          "nll": 0.525402323345725,
+          "brier": 0.2478593780520685,
+          "ece": 0.12743812875761695,
+          "mean_confidence": 0.7284498163215553
+        },
+        "2025": {
+          "accuracy": 0.8304545454545454,
+          "macro_f1": 0.7174161717304605,
+          "nll": 0.5790435884926157,
+          "brier": 0.27711766212507954,
+          "ece": 0.11375262061800592,
+          "mean_confidence": 0.7167361461243007
+        }
+      },
+      "seconds": 33.8,
+      "sensitivity_empirical_threshold": {
+        "threshold": 0.7844876999867924,
+        "valid_oof": {
+          "threshold": 0.7844876999867924,
+          "n": 10964,
+          "coverage": 0.39885078438526084,
+          "human_review": 0.6011492156147391,
+          "selective_accuracy": 0.9501486393780014,
+          "selective_error": 0.049851360621998575,
+          "selective_macro_f1": 0.8988153207226802
+        },
+        "test": {
+          "threshold": 0.7844876999867924,
+          "n": 43934,
+          "coverage": 0.44434834069285745,
+          "human_review": 0.5556516593071426,
+          "selective_accuracy": 0.9638868968343407,
+          "selective_error": 0.0361131031656593,
+          "selective_macro_f1": 0.8838572780656853
+        }
+      },
+      "conservative": {
+        "threshold": 0.81,
+        "valid_oof": {
+          "threshold": 0.81,
+          "n": 10964,
+          "coverage": 0.33445822692448013,
+          "human_review": 0.6655417730755199,
+          "selective_accuracy": 0.9650940823561495,
+          "selective_error": 0.03490591764385054,
+          "selective_macro_f1": 0.9117126699494279
+        },
+        "test": {
+          "threshold": 0.81,
+          "n": 43934,
+          "coverage": 0.35842399963581734,
+          "human_review": 0.6415760003641826,
+          "selective_accuracy": 0.9688194576744776,
+          "selective_error": 0.031180542325522365,
+          "selective_macro_f1": 0.8922816856052093
+        },
+        "test_by_year": {
+          "2022": {
+            "threshold": 0.81,
+            "n": 10963,
+            "coverage": 0.35856973456170754,
+            "human_review": 0.6414302654382924,
+            "selective_accuracy": 0.9750699567540067,
+            "selective_error": 0.02493004324599335,
+            "selective_macro_f1": 0.9145455173824062
+          },
+          "2023": {
+            "threshold": 0.81,
+            "n": 10971,
+            "coverage": 0.3536596481633397,
+            "human_review": 0.6463403518366603,
+            "selective_accuracy": 0.9711340206185567,
+            "selective_error": 0.028865979381443307,
+            "selective_macro_f1": 0.9034295769985577
+          },
+          "2024": {
+            "threshold": 0.81,
+            "n": 11000,
+            "coverage": 0.3660909090909091,
+            "human_review": 0.633909090909091,
+            "selective_accuracy": 0.9684628755897691,
+            "selective_error": 0.03153712441023093,
+            "selective_macro_f1": 0.8958834511717618
+          },
+          "2025": {
+            "threshold": 0.81,
+            "n": 11000,
+            "coverage": 0.3553636363636364,
+            "human_review": 0.6446363636363637,
+            "selective_accuracy": 0.9606037349705807,
+            "selective_error": 0.039396265029419286,
+            "selective_macro_f1": 0.8576166386585553
+          }
+        }
+      },
+      "valid_oof_class_recall": {
+        "Banka hesabı": 0.8144458281444583,
+        "Bireysel kredi": 0.4632768361581921,
+        "Borç tahsilatı": 0.6673031026252983,
+        "Konut kredisi": 0.930032292787944,
+        "Kredi kartı": 0.7429643527204502,
+        "Kredi raporu": 0.8979509843310567,
+        "Para transferi": 0.7368421052631579,
+        "Taşıt kredisi": 0.5551470588235294,
+        "Öğrenci kredisi": 0.6564885496183206
+      },
+      "test_class_recall": {
+        "Banka hesabı": 0.784495227075499,
+        "Bireysel kredi": 0.41563055062166965,
+        "Borç tahsilatı": 0.6365570599613153,
+        "Konut kredisi": 0.905521472392638,
+        "Kredi kartı": 0.7095355866996428,
+        "Kredi raporu": 0.9440201619062166,
+        "Para transferi": 0.7177269919703521,
+        "Taşıt kredisi": 0.565068493150685,
+        "Öğrenci kredisi": 0.6931818181818182
+      },
+      "gate": {
+        "max_recall_drop": 0.1433823529411764,
+        "worst_class": "Taşıt kredisi",
+        "macro_f1_drop": 0.00021320547707104343,
+        "passed": false
+      }
+    },
+    "isotonic": {
+      "valid_oof": {
+        "accuracy": 0.8090113097409705,
+        "macro_f1": 0.7355463862879997,
+        "nll": 0.6254169221245817,
+        "brier": 0.297990688320997,
+        "ece": 0.0836140971303783,
+        "mean_confidence": 0.7262036128274155
+      },
+      "test": {
+        "accuracy": 0.8499795147266354,
+        "macro_f1": 0.7396819609279492,
+        "nll": 0.5610025969652047,
+        "brier": 0.25152006132774574,
+        "ece": 0.10369712067516791,
+        "mean_confidence": 0.7464938143384162
+      },
+      "test_by_year": {
+        "2022": {
+          "accuracy": 0.8576119675271368,
+          "macro_f1": 0.7377822927670521,
+          "nll": 0.5283730840817257,
+          "brier": 0.2385745638995565,
+          "ece": 0.10597561821491626,
+          "mean_confidence": 0.7522948739474589
+        },
+        "2023": {
+          "accuracy": 0.8516087868015678,
+          "macro_f1": 0.7408032971788415,
+          "nll": 0.5534280354330474,
+          "brier": 0.2480271130180274,
+          "ece": 0.10753101729421193,
+          "mean_confidence": 0.7455739166761137
+        },
+        "2024": {
+          "accuracy": 0.8561818181818182,
+          "macro_f1": 0.737057242957972,
+          "nll": 0.5525503698913607,
+          "brier": 0.24835934188386213,
+          "ece": 0.10737356354917409,
+          "mean_confidence": 0.7490486911148128
+        },
+        "2025": {
+          "accuracy": 0.8345454545454546,
+          "macro_f1": 0.7252711133358197,
+          "nll": 0.6095291753400377,
+          "brier": 0.2710664738817348,
+          "ece": 0.09589227402251439,
+          "mean_confidence": 0.7390748630855822
+        }
+      },
+      "seconds": 31.5,
+      "sensitivity_empirical_threshold": {
+        "threshold": 0.7945379746943732,
+        "valid_oof": {
+          "threshold": 0.7945379746943732,
+          "n": 10964,
+          "coverage": 0.4107989784750091,
+          "human_review": 0.5892010215249909,
+          "selective_accuracy": 0.9500444049733571,
+          "selective_error": 0.04995559502664293,
+          "selective_macro_f1": 0.8895727884390957
+        },
+        "test": {
+          "threshold": 0.7945379746943732,
+          "n": 43934,
+          "coverage": 0.4587790777074703,
+          "human_review": 0.5412209222925297,
+          "selective_accuracy": 0.9579281603492756,
+          "selective_error": 0.04207183965072436,
+          "selective_macro_f1": 0.8783741067154567
+        }
+      },
+      "conservative": {
+        "threshold": 0.83,
+        "valid_oof": {
+          "threshold": 0.83,
+          "n": 10964,
+          "coverage": 0.34923385625684056,
+          "human_review": 0.6507661437431594,
+          "selective_accuracy": 0.9616087751371115,
+          "selective_error": 0.038391224862888484,
+          "selective_macro_f1": 0.8964635766352047
+        },
+        "test": {
+          "threshold": 0.83,
+          "n": 43934,
+          "coverage": 0.3921791778576956,
+          "human_review": 0.6078208221423044,
+          "selective_accuracy": 0.9641323273360418,
+          "selective_error": 0.03586767266395818,
+          "selective_macro_f1": 0.887892025906949
+        },
+        "test_by_year": {
+          "2022": {
+            "threshold": 0.83,
+            "n": 10963,
+            "coverage": 0.41694791571650097,
+            "human_review": 0.583052084283499,
+            "selective_accuracy": 0.9733099978122949,
+            "selective_error": 0.02669000218770512,
+            "selective_macro_f1": 0.8988245085298678
+          },
+          "2023": {
+            "threshold": 0.83,
+            "n": 10971,
+            "coverage": 0.38747607328411265,
+            "human_review": 0.6125239267158873,
+            "selective_accuracy": 0.9687132439426017,
+            "selective_error": 0.03128675605739828,
+            "selective_macro_f1": 0.9032490432808183
+          },
+          "2024": {
+            "threshold": 0.83,
+            "n": 11000,
+            "coverage": 0.3920909090909091,
+            "human_review": 0.607909090909091,
+            "selective_accuracy": 0.959193137027591,
+            "selective_error": 0.040806862972408986,
+            "selective_macro_f1": 0.8739200418284346
+          },
+          "2025": {
+            "threshold": 0.83,
+            "n": 11000,
+            "coverage": 0.37227272727272726,
+            "human_review": 0.6277272727272727,
+            "selective_accuracy": 0.9543345543345544,
+            "selective_error": 0.045665445665445614,
+            "selective_macro_f1": 0.8700027889393029
+          }
+        }
+      },
+      "valid_oof_class_recall": {
+        "Banka hesabı": 0.8194271481942715,
+        "Bireysel kredi": 0.4463276836158192,
+        "Borç tahsilatı": 0.6420047732696897,
+        "Konut kredisi": 0.9397201291711518,
+        "Kredi kartı": 0.7551594746716698,
+        "Kredi raporu": 0.8989554037766171,
+        "Para transferi": 0.732943469785575,
+        "Taşıt kredisi": 0.6102941176470589,
+        "Öğrenci kredisi": 0.7099236641221374
+      },
+      "test_class_recall": {
+        "Banka hesabı": 0.7894127856522997,
+        "Bireysel kredi": 0.413854351687389,
+        "Borç tahsilatı": 0.6133462282398453,
+        "Konut kredisi": 0.9159509202453988,
+        "Kredi kartı": 0.7175048090134653,
+        "Kredi raporu": 0.946234916755766,
+        "Para transferi": 0.7473749227918468,
+        "Taşıt kredisi": 0.6141552511415526,
+        "Öğrenci kredisi": 0.7297979797979798
+      },
+      "gate": {
+        "max_recall_drop": 0.10071599045346058,
+        "worst_class": "Borç tahsilatı",
+        "macro_f1_drop": -0.0016804766686241424,
+        "passed": false
+      }
+    },
+    "temperature": {
+      "valid_oof": {
+        "accuracy": 0.8027179861364465,
+        "macro_f1": 0.7338659096193756,
+        "nll": 0.6168326562039231,
+        "brier": 0.30129686133429573,
+        "ece": 0.048450209013026636,
+        "mean_confidence": 0.8043866000872484
+      },
+      "test": {
+        "accuracy": 0.8426731005599308,
+        "macro_f1": 0.7404532364977698,
+        "nll": 0.5237590774083746,
+        "brier": 0.24827939948201272,
+        "ece": 0.04920708574359887,
+        "mean_confidence": 0.8109530156404168
+      },
+      "test_by_year": {
+        "2022": {
+          "accuracy": 0.848672808537809,
+          "macro_f1": 0.735393848170914,
+          "nll": 0.5038898134219533,
+          "brier": 0.2384549913888653,
+          "ece": 0.055020159053397084,
+          "mean_confidence": 0.8037057650712025
+        },
+        "2023": {
+          "accuracy": 0.845137179837754,
+          "macro_f1": 0.7415937527188711,
+          "nll": 0.5188096436183534,
+          "brier": 0.2443977888268306,
+          "ece": 0.05167954400489687,
+          "mean_confidence": 0.8074110595221456
+        },
+        "2024": {
+          "accuracy": 0.8442727272727273,
+          "macro_f1": 0.7314184752989926,
+          "nll": 0.5155630790657875,
+          "brier": 0.24338323254331587,
+          "ece": 0.04368809879233594,
+          "mean_confidence": 0.8165879127195482
+        },
+        "2025": {
+          "accuracy": 0.8326363636363636,
+          "macro_f1": 0.7357044204785349,
+          "nll": 0.5566938920412766,
+          "brier": 0.26683830609554404,
+          "ece": 0.05854750404631865,
+          "mean_confidence": 0.8160736102489073
+        }
+      },
+      "seconds": 32.1,
+      "sensitivity_empirical_threshold": {
+        "threshold": 0.9705419113608627,
+        "valid_oof": {
+          "threshold": 0.9705419113608627,
+          "n": 10964,
+          "coverage": 0.24124407150674937,
+          "human_review": 0.7587559284932506,
+          "selective_accuracy": 0.950094517958412,
+          "selective_error": 0.049905482041587956,
+          "selective_macro_f1": 0.9392219685546126
+        },
+        "test": {
+          "threshold": 0.9705419113608627,
+          "n": 43934,
+          "coverage": 0.2536532070833523,
+          "human_review": 0.7463467929166476,
+          "selective_accuracy": 0.9694005743000718,
+          "selective_error": 0.03059942569992824,
+          "selective_macro_f1": 0.9115855504577518
+        }
+      },
+      "conservative": {
+        "threshold": 0.99,
+        "valid_oof": {
+          "threshold": 0.99,
+          "n": 10964,
+          "coverage": 0.11419190076614374,
+          "human_review": 0.8858080992338563,
+          "selective_accuracy": 0.9704472843450479,
+          "selective_error": 0.0295527156549521,
+          "selective_macro_f1": 0.9628605152476286
+        },
+        "test": {
+          "threshold": 0.99,
+          "n": 43934,
+          "coverage": 0.11551418036145127,
+          "human_review": 0.8844858196385488,
+          "selective_accuracy": 0.9800985221674877,
+          "selective_error": 0.019901477832512282,
+          "selective_macro_f1": 0.9468423813860944
+        },
+        "test_by_year": {
+          "2022": {
+            "threshold": 0.99,
+            "n": 10963,
+            "coverage": 0.09687129435373529,
+            "human_review": 0.9031287056462647,
+            "selective_accuracy": 0.9896421845574388,
+            "selective_error": 0.010357815442561202,
+            "selective_macro_f1": 0.9877934264454589
+          },
+          "2023": {
+            "threshold": 0.99,
+            "n": 10971,
+            "coverage": 0.0992616899097621,
+            "human_review": 0.9007383100902379,
+            "selective_accuracy": 0.9696969696969697,
+            "selective_error": 0.030303030303030276,
+            "selective_macro_f1": 0.9392800001374003
+          },
+          "2024": {
+            "threshold": 0.99,
+            "n": 11000,
+            "coverage": 0.10727272727272727,
+            "human_review": 0.8927272727272727,
+            "selective_accuracy": 0.9754237288135593,
+            "selective_error": 0.02457627118644068,
+            "selective_macro_f1": 0.8437315771258327
+          },
+          "2025": {
+            "threshold": 0.99,
+            "n": 11000,
+            "coverage": 0.15854545454545454,
+            "human_review": 0.8414545454545455,
+            "selective_accuracy": 0.9839449541284404,
+            "selective_error": 0.016055045871559592,
+            "selective_macro_f1": 0.9665425262189326
+          }
+        }
+      },
+      "valid_oof_class_recall": {
+        "Banka hesabı": 0.8181818181818182,
+        "Bireysel kredi": 0.4689265536723164,
+        "Borç tahsilatı": 0.7427207637231503,
+        "Konut kredisi": 0.9289558665231432,
+        "Kredi kartı": 0.7823639774859287,
+        "Kredi raporu": 0.8316593009240659,
+        "Para transferi": 0.7348927875243665,
+        "Taşıt kredisi": 0.6985294117647058,
+        "Öğrenci kredisi": 0.7709923664122137
+      },
+      "test_class_recall": {
+        "Banka hesabı": 0.7885449811975701,
+        "Bireysel kredi": 0.44582593250444047,
+        "Borç tahsilatı": 0.7276595744680852,
+        "Konut kredisi": 0.8920245398773006,
+        "Kredi kartı": 0.7466336905743336,
+        "Kredi raporu": 0.9036199786161601,
+        "Para transferi": 0.7251389746757257,
+        "Taşıt kredisi": 0.682648401826484,
+        "Öğrenci kredisi": 0.8535353535353535
+      },
+      "gate": {
+        "max_recall_drop": 0.0,
+        "worst_class": "Banka hesabı",
+        "macro_f1_drop": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "candidates": [
+    "isotonic",
+    "temperature"
+  ],
+  "selected_method": "temperature",
+  "thresholds": {
+    "empirical": 0.9705419113608627,
+    "conservative_ucb": 0.99
+  },
+  "threshold_table": [
+    {
+      "threshold_name": "0.50",
+      "split": "valid_oof",
+      "threshold": 0.5,
+      "n": 10964,
+      "coverage": 0.8891827800072966,
+      "human_review": 0.11081721999270344,
+      "selective_accuracy": 0.8401887373063904,
+      "selective_error": 0.15981126269360957,
+      "selective_macro_f1": 0.7867532646477577
+    },
+    {
+      "threshold_name": "0.50",
+      "split": "test",
+      "threshold": 0.5,
+      "n": 43934,
+      "coverage": 0.8964583238494105,
+      "human_review": 0.10354167615058951,
+      "selective_accuracy": 0.8803605433540688,
+      "selective_error": 0.11963945664593123,
+      "selective_macro_f1": 0.7993778809824078
+    },
+    {
+      "threshold_name": "0.60",
+      "split": "valid_oof",
+      "threshold": 0.6,
+      "n": 10964,
+      "coverage": 0.8083728566216709,
+      "human_review": 0.1916271433783291,
+      "selective_accuracy": 0.8625747489563353,
+      "selective_error": 0.13742525104366465,
+      "selective_macro_f1": 0.8145104633724274
+    },
+    {
+      "threshold_name": "0.60",
+      "split": "test",
+      "threshold": 0.6,
+      "n": 43934,
+      "coverage": 0.8268083944097965,
+      "human_review": 0.17319160559020352,
+      "selective_accuracy": 0.8981142463867859,
+      "selective_error": 0.10188575361321406,
+      "selective_macro_f1": 0.8221246913248537
+    },
+    {
+      "threshold_name": "0.70",
+      "split": "valid_oof",
+      "threshold": 0.7,
+      "n": 10964,
+      "coverage": 0.7262860269974462,
+      "human_review": 0.27371397300255385,
+      "selective_accuracy": 0.879693582820545,
+      "selective_error": 0.120306417179455,
+      "selective_macro_f1": 0.8405641001869677
+    },
+    {
+      "threshold_name": "0.70",
+      "split": "test",
+      "threshold": 0.7,
+      "n": 43934,
+      "coverage": 0.7482815131788592,
+      "human_review": 0.25171848682114084,
+      "selective_accuracy": 0.9143726235741445,
+      "selective_error": 0.0856273764258555,
+      "selective_macro_f1": 0.8419140123100495
+    },
+    {
+      "threshold_name": "0.80",
+      "split": "valid_oof",
+      "threshold": 0.8,
+      "n": 10964,
+      "coverage": 0.6244983582634075,
+      "human_review": 0.3755016417365925,
+      "selective_accuracy": 0.8977654447203155,
+      "selective_error": 0.1022345552796845,
+      "selective_macro_f1": 0.8603459315526321
+    },
+    {
+      "threshold_name": "0.80",
+      "split": "test",
+      "threshold": 0.8,
+      "n": 43934,
+      "coverage": 0.6338826421450358,
+      "human_review": 0.36611735785496424,
+      "selective_accuracy": 0.9280764120794284,
+      "selective_error": 0.07192358792057163,
+      "selective_macro_f1": 0.8631784068145837
+    },
+    {
+      "threshold_name": "0.85",
+      "split": "valid_oof",
+      "threshold": 0.85,
+      "n": 10964,
+      "coverage": 0.5597409704487414,
+      "human_review": 0.4402590295512586,
+      "selective_accuracy": 0.9097278800716962,
+      "selective_error": 0.09027211992830375,
+      "selective_macro_f1": 0.8696562236766928
+    },
+    {
+      "threshold_name": "0.85",
+      "split": "test",
+      "threshold": 0.85,
+      "n": 43934,
+      "coverage": 0.5648700323212091,
+      "human_review": 0.43512996767879086,
+      "selective_accuracy": 0.9371801587621389,
+      "selective_error": 0.06281984123786111,
+      "selective_macro_f1": 0.8759245885546975
+    },
+    {
+      "threshold_name": "0.90",
+      "split": "valid_oof",
+      "threshold": 0.9,
+      "n": 10964,
+      "coverage": 0.46962787303903686,
+      "human_review": 0.5303721269609631,
+      "selective_accuracy": 0.917653913381239,
+      "selective_error": 0.08234608661876097,
+      "selective_macro_f1": 0.883697731063658
+    },
+    {
+      "threshold_name": "0.90",
+      "split": "test",
+      "threshold": 0.9,
+      "n": 43934,
+      "coverage": 0.4759867073337279,
+      "human_review": 0.5240132926662722,
+      "selective_accuracy": 0.946872609028309,
+      "selective_error": 0.053127390971690946,
+      "selective_macro_f1": 0.8899279514304028
+    },
+    {
+      "threshold_name": "0.95",
+      "split": "valid_oof",
+      "threshold": 0.95,
+      "n": 10964,
+      "coverage": 0.3404779277635899,
+      "human_review": 0.6595220722364101,
+      "selective_accuracy": 0.9298151620680418,
+      "selective_error": 0.07018483793195818,
+      "selective_macro_f1": 0.9042268583318028
+    },
+    {
+      "threshold_name": "0.95",
+      "split": "test",
+      "threshold": 0.95,
+      "n": 43934,
+      "coverage": 0.34242272499658577,
+      "human_review": 0.6575772750034142,
+      "selective_accuracy": 0.9607817069928211,
+      "selective_error": 0.03921829300717894,
+      "selective_macro_f1": 0.904273623505289
+    },
+    {
+      "threshold_name": "0.97",
+      "split": "valid_oof",
+      "threshold": 0.97,
+      "n": 10964,
+      "coverage": 0.24388909157241884,
+      "human_review": 0.7561109084275812,
+      "selective_accuracy": 0.9476439790575916,
+      "selective_error": 0.05235602094240843,
+      "selective_macro_f1": 0.9373594940354201
+    },
+    {
+      "threshold_name": "0.97",
+      "split": "test",
+      "threshold": 0.97,
+      "n": 43934,
+      "coverage": 0.256430099694997,
+      "human_review": 0.7435699003050029,
+      "selective_accuracy": 0.969288123557607,
+      "selective_error": 0.030711876442393038,
+      "selective_macro_f1": 0.9114539192334884
+    },
+    {
+      "threshold_name": "0.99",
+      "split": "valid_oof",
+      "threshold": 0.99,
+      "n": 10964,
+      "coverage": 0.11419190076614374,
+      "human_review": 0.8858080992338563,
+      "selective_accuracy": 0.9704472843450479,
+      "selective_error": 0.0295527156549521,
+      "selective_macro_f1": 0.9628605152476286
+    },
+    {
+      "threshold_name": "0.99",
+      "split": "test",
+      "threshold": 0.99,
+      "n": 43934,
+      "coverage": 0.11551418036145127,
+      "human_review": 0.8844858196385488,
+      "selective_accuracy": 0.9800985221674877,
+      "selective_error": 0.019901477832512282,
+      "selective_macro_f1": 0.9468423813860944
+    },
+    {
+      "threshold_name": "empirical",
+      "split": "valid_oof",
+      "threshold": 0.9705419113608627,
+      "n": 10964,
+      "coverage": 0.24124407150674937,
+      "human_review": 0.7587559284932506,
+      "selective_accuracy": 0.950094517958412,
+      "selective_error": 0.049905482041587956,
+      "selective_macro_f1": 0.9392219685546126
+    },
+    {
+      "threshold_name": "empirical",
+      "split": "test",
+      "threshold": 0.9705419113608627,
+      "n": 43934,
+      "coverage": 0.2536532070833523,
+      "human_review": 0.7463467929166476,
+      "selective_accuracy": 0.9694005743000718,
+      "selective_error": 0.03059942569992824,
+      "selective_macro_f1": 0.9115855504577518
+    },
+    {
+      "threshold_name": "conservative_ucb",
+      "split": "valid_oof",
+      "threshold": 0.99,
+      "n": 10964,
+      "coverage": 0.11419190076614374,
+      "human_review": 0.8858080992338563,
+      "selective_accuracy": 0.9704472843450479,
+      "selective_error": 0.0295527156549521,
+      "selective_macro_f1": 0.9628605152476286
+    },
+    {
+      "threshold_name": "conservative_ucb",
+      "split": "test",
+      "threshold": 0.99,
+      "n": 43934,
+      "coverage": 0.11551418036145127,
+      "human_review": 0.8844858196385488,
+      "selective_accuracy": 0.9800985221674877,
+      "selective_error": 0.019901477832512282,
+      "selective_macro_f1": 0.9468423813860944
+    }
+  ],
+  "decision_test": {
+    "empirical": {
+      "all": {
+        "threshold": 0.9705419113608627,
+        "n": 43934,
+        "coverage": 0.2536532070833523,
+        "human_review": 0.7463467929166476,
+        "selective_accuracy": 0.9694005743000718,
+        "selective_error": 0.03059942569992824,
+        "selective_macro_f1": 0.9115855504577518
+      },
+      "2022": {
+        "threshold": 0.9705419113608627,
+        "n": 10963,
+        "coverage": 0.22147222475599745,
+        "human_review": 0.7785277752440025,
+        "selective_accuracy": 0.9806425041186162,
+        "selective_error": 0.0193574958813838,
+        "selective_macro_f1": 0.9341695358925547
+      },
+      "2023": {
+        "threshold": 0.9705419113608627,
+        "n": 10971,
+        "coverage": 0.23507428675599307,
+        "human_review": 0.7649257132440069,
+        "selective_accuracy": 0.9662659945715394,
+        "selective_error": 0.03373400542846061,
+        "selective_macro_f1": 0.8997454036673859
+      },
+      "2024": {
+        "threshold": 0.9705419113608627,
+        "n": 11000,
+        "coverage": 0.24427272727272728,
+        "human_review": 0.7557272727272727,
+        "selective_accuracy": 0.9642724227763305,
+        "selective_error": 0.03572757722366948,
+        "selective_macro_f1": 0.892172514386516
+      },
+      "2025": {
+        "threshold": 0.9705419113608627,
+        "n": 11000,
+        "coverage": 0.31363636363636366,
+        "human_review": 0.6863636363636363,
+        "selective_accuracy": 0.9678260869565217,
+        "selective_error": 0.032173913043478275,
+        "selective_macro_f1": 0.9135607093968814
+      }
+    },
+    "conservative_ucb": {
+      "all": {
+        "threshold": 0.99,
+        "n": 43934,
+        "coverage": 0.11551418036145127,
+        "human_review": 0.8844858196385488,
+        "selective_accuracy": 0.9800985221674877,
+        "selective_error": 0.019901477832512282,
+        "selective_macro_f1": 0.9468423813860944
+      },
+      "2022": {
+        "threshold": 0.99,
+        "n": 10963,
+        "coverage": 0.09687129435373529,
+        "human_review": 0.9031287056462647,
+        "selective_accuracy": 0.9896421845574388,
+        "selective_error": 0.010357815442561202,
+        "selective_macro_f1": 0.9877934264454589
+      },
+      "2023": {
+        "threshold": 0.99,
+        "n": 10971,
+        "coverage": 0.0992616899097621,
+        "human_review": 0.9007383100902379,
+        "selective_accuracy": 0.9696969696969697,
+        "selective_error": 0.030303030303030276,
+        "selective_macro_f1": 0.9392800001374003
+      },
+      "2024": {
+        "threshold": 0.99,
+        "n": 11000,
+        "coverage": 0.10727272727272727,
+        "human_review": 0.8927272727272727,
+        "selective_accuracy": 0.9754237288135593,
+        "selective_error": 0.02457627118644068,
+        "selective_macro_f1": 0.8437315771258327
+      },
+      "2025": {
+        "threshold": 0.99,
+        "n": 11000,
+        "coverage": 0.15854545454545454,
+        "human_review": 0.8414545454545455,
+        "selective_accuracy": 0.9839449541284404,
+        "selective_error": 0.016055045871559592,
+        "selective_macro_f1": 0.9665425262189326
+      }
+    }
+  },
+  "decision_counts_test": {
+    "HUMAN_REVIEW": 38859,
+    "AUTO_ROUTE": 5075
+  },
+  "per_class_decision": [
+    {
+      "class": "Banka hesabı",
+      "test_support": 3457,
+      "recall_all": 0.7885449811975701,
+      "precision_all": 0.7890014471780029,
+      "auto_share_of_true": 0.03991900491755858,
+      "auto_precision": 0.9710144927536232,
+      "auto_predicted": 138,
+      "valid_support": 803
+    },
+    {
+      "class": "Bireysel kredi",
+      "test_support": 563,
+      "recall_all": 0.44582593250444047,
+      "precision_all": 0.520746887966805,
+      "auto_share_of_true": 0.007104795737122558,
+      "auto_precision": 1.0,
+      "auto_predicted": 3,
+      "valid_support": 177
+    },
+    {
+      "class": "Borç tahsilatı",
+      "test_support": 5170,
+      "recall_all": 0.7276595744680852,
+      "precision_all": 0.6788163118007939,
+      "auto_share_of_true": 0.07756286266924564,
+      "auto_precision": 0.9203980099502488,
+      "auto_predicted": 402,
+      "valid_support": 2095
+    },
+    {
+      "class": "Konut kredisi",
+      "test_support": 1630,
+      "recall_all": 0.8920245398773006,
+      "precision_all": 0.835632183908046,
+      "auto_share_of_true": 0.21411042944785277,
+      "auto_precision": 0.9747899159663865,
+      "auto_predicted": 357,
+      "valid_support": 929
+    },
+    {
+      "class": "Kredi kartı",
+      "test_support": 3639,
+      "recall_all": 0.7466336905743336,
+      "precision_all": 0.7241471215351812,
+      "auto_share_of_true": 0.06128057158560044,
+      "auto_precision": 0.9813084112149533,
+      "auto_predicted": 214,
+      "valid_support": 1066
+    },
+    {
+      "class": "Kredi raporu",
+      "test_support": 26188,
+      "recall_all": 0.9036199786161601,
+      "precision_all": 0.9281455914653279,
+      "auto_share_of_true": 0.14204979379868643,
+      "auto_precision": 0.9897601724602533,
+      "auto_predicted": 3711,
+      "valid_support": 4978
+    },
+    {
+      "class": "Para transferi",
+      "test_support": 1619,
+      "recall_all": 0.7251389746757257,
+      "precision_all": 0.7269349845201238,
+      "auto_share_of_true": 0.03644224830142063,
+      "auto_precision": 0.9193548387096774,
+      "auto_predicted": 62,
+      "valid_support": 513
+    },
+    {
+      "class": "Taşıt kredisi",
+      "test_support": 876,
+      "recall_all": 0.682648401826484,
+      "precision_all": 0.6321353065539113,
+      "auto_share_of_true": 0.045662100456621,
+      "auto_precision": 0.8636363636363636,
+      "auto_predicted": 44,
+      "valid_support": 272
+    },
+    {
+      "class": "Öğrenci kredisi",
+      "test_support": 792,
+      "recall_all": 0.8535353535353535,
+      "precision_all": 0.7461368653421634,
+      "auto_share_of_true": 0.17803030303030304,
+      "auto_precision": 0.9791666666666666,
+      "auto_predicted": 144,
+      "valid_support": 131
+    }
+  ],
+  "focus_classes": {
+    "Bireysel kredi": {
+      "test_support": 563,
+      "recall": 0.44582593250444047,
+      "missed_to": {
+        "Kredi raporu": 77,
+        "Borç tahsilatı": 73,
+        "Kredi kartı": 51,
+        "Taşıt kredisi": 26,
+        "Banka hesabı": 24,
+        "Öğrenci kredisi": 22,
+        "Para transferi": 20,
+        "Konut kredisi": 19
+      },
+      "false_positive_from": {
+        "Kredi raporu": 75,
+        "Borç tahsilatı": 52,
+        "Taşıt kredisi": 29,
+        "Kredi kartı": 24,
+        "Konut kredisi": 18,
+        "Banka hesabı": 13,
+        "Para transferi": 11,
+        "Öğrenci kredisi": 9
+      },
+      "recall_by_sub_product": {
+        "Installment loan": {
+          "n": 288,
+          "recall": 0.41
+        },
+        "Other advances of future income": {
+          "n": 12,
+          "recall": 0.333
+        },
+        "Pawn loan": {
+          "n": 1,
+          "recall": 1.0
+        },
+        "Payday loan": {
+          "n": 99,
+          "recall": 0.556
+        },
+        "Personal line of credit": {
+          "n": 108,
+          "recall": 0.454
+        },
+        "Refund anticipation check": {
+          "n": 6,
+          "recall": 0.0
+        },
+        "Tax refund anticipation loan or check": {
+          "n": 1,
+          "recall": 1.0
+        },
+        "Title loan": {
+          "n": 48,
+          "recall": 0.479
+        }
+      },
+      "errors_by_issue_top": {
+        "Charged fees or interest you didn't expect": 57,
+        "Problem when making payments": 52,
+        "Problem with additional add-on products or services": 30,
+        "Struggling to pay your loan": 25,
+        "Incorrect information on your report": 25,
+        "Getting the loan": 21,
+        "Problem with the payoff process at the end of the loan": 14,
+        "Getting a line of credit": 13
+      },
+      "share_sent_to_human_review": 0.9928952042628775,
+      "auto_routed_errors": 1,
+      "train_support": 937,
+      "sub_product_share_train": {
+        "Installment loan": 0.478,
+        "Payday loan": 0.259,
+        "Personal line of credit": 0.144,
+        "Title loan": 0.105,
+        "Refund anticipation check": 0.012,
+        "Pawn loan": 0.001
+      },
+      "sub_product_share_test": {
+        "Installment loan": 0.512,
+        "Personal line of credit": 0.192,
+        "Payday loan": 0.176,
+        "Title loan": 0.085,
+        "Other advances of future income": 0.021,
+        "Refund anticipation check": 0.011,
+        "Pawn loan": 0.002,
+        "Tax refund anticipation loan or check": 0.002
+      },
+      "top_features": [
+        "loan",
+        "payday",
+        "title",
+        "title loan",
+        "borrowed",
+        "the loan",
+        "avant",
+        "loan with",
+        "interest",
+        "payday loan",
+        "lending",
+        "store",
+        "personal loan",
+        "for loan",
+        "loan and"
+      ]
+    },
+    "Taşıt kredisi": {
+      "test_support": 876,
+      "recall": 0.682648401826484,
+      "missed_to": {
+        "Kredi raporu": 120,
+        "Borç tahsilatı": 54,
+        "Kredi kartı": 29,
+        "Bireysel kredi": 29,
+        "Konut kredisi": 21,
+        "Banka hesabı": 13,
+        "Öğrenci kredisi": 9,
+        "Para transferi": 3
+      },
+      "false_positive_from": {
+        "Kredi raporu": 212,
+        "Borç tahsilatı": 64,
+        "Bireysel kredi": 26,
+        "Kredi kartı": 18,
+        "Banka hesabı": 10,
+        "Konut kredisi": 9,
+        "Öğrenci kredisi": 8,
+        "Para transferi": 1
+      },
+      "recall_by_sub_product": {
+        "Lease": {
+          "n": 131,
+          "recall": 0.756
+        },
+        "Loan": {
+          "n": 744,
+          "recall": 0.671
+        },
+        "Title loan": {
+          "n": 1,
+          "recall": 0.0
+        }
+      },
+      "errors_by_issue_top": {
+        "Managing the loan or lease": 87,
+        "Getting a loan or lease": 52,
+        "Repossession": 37,
+        "Incorrect information on your report": 33,
+        "Problems at the end of the loan or lease": 23,
+        "Struggling to pay your loan": 16,
+        "Improper use of your report": 14,
+        "Problem with a company's investigation into an existing problem": 8
+      },
+      "share_sent_to_human_review": 0.954337899543379,
+      "auto_routed_errors": 2,
+      "train_support": 1255,
+      "sub_product_share_train": {
+        "Loan": 0.762,
+        "Lease": 0.155,
+        "Vehicle loan": 0.073,
+        "Vehicle lease": 0.01
+      },
+      "sub_product_share_test": {
+        "Loan": 0.849,
+        "Lease": 0.15,
+        "Title loan": 0.001
+      },
+      "top_features": [
+        "car",
+        "vehicle",
+        "santander",
+        "lease",
+        "auto",
+        "finance",
+        "acceptance",
+        "ally",
+        "the car",
+        "auto loan",
+        "the vehicle",
+        "loan",
+        "gm",
+        "honda",
+        "dealer"
+      ]
+    }
+  },
+  "seconds_total": 128.3
+}

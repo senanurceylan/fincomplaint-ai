@@ -31,9 +31,21 @@ python scripts/phase2_calibration.py     # 4 kalibrasyon yöntemi, eşik seçimi
 
 ```python
 from fincomplaint.decision import DecisionPolicy
-policy = DecisionPolicy.load("reports/phase2/decision_policy.joblib")
+policy = DecisionPolicy.load("reports/v2/phase2/decision_policy.joblib")
 policy.decide(["My car loan servicer charged me a late fee although I paid on time"])
 # -> label, confidence, decision (AUTO_ROUTE veya HUMAN_REVIEW)
+```
+
+## Veri v2: etiket düzeltmesi
+
+Sonuçlar: [reports/v2/ETIKET_V2_SONUCLAR.md](reports/v2/ETIKET_V2_SONUCLAR.md). Betiklerin varsayılanları v2'dir.
+
+```bash
+python scripts/relabel_subset.py         # v1 satırları, v2 etiketleri -> data/subset_v2.parquet
+python scripts/train_baseline.py         # -> reports/v2/baseline
+python scripts/validate_phase1.py        # -> reports/v2/validation
+python scripts/phase2_calibration.py     # önceden tanımlı seçim ölçütü -> reports/v2/phase2
+python scripts/compare_versions.py       # v1 ↔ v2 -> reports/v2/comparison_v1_v2.json
 ```
 
 Ölçülenler:

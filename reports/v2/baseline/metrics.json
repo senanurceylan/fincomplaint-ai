@@ -1,0 +1,440 @@
+{
+  "time_split": {
+    "n_train": 43893,
+    "n_test": 43934,
+    "accuracy": 0.8426731005599308,
+    "macro_f1": 0.7404532364977698,
+    "ece": 0.0625298541150045,
+    "selective": {
+      "threshold": 0.9583562285481425,
+      "coverage": 0.24782628488186825,
+      "auto_error": 0.030675973548861132,
+      "to_expert": 0.7521737151181318
+    },
+    "per_class": {
+      "Banka hesabı": {
+        "precision": 0.7890014471780029,
+        "recall": 0.7885449811975701,
+        "f1-score": 0.7887731481481481,
+        "support": 3457.0
+      },
+      "Bireysel kredi": {
+        "precision": 0.520746887966805,
+        "recall": 0.44582593250444047,
+        "f1-score": 0.48038277511961724,
+        "support": 563.0
+      },
+      "Borç tahsilatı": {
+        "precision": 0.6788163118007939,
+        "recall": 0.7276595744680852,
+        "f1-score": 0.7023898431665422,
+        "support": 5170.0
+      },
+      "Konut kredisi": {
+        "precision": 0.835632183908046,
+        "recall": 0.8920245398773006,
+        "f1-score": 0.8629080118694362,
+        "support": 1630.0
+      },
+      "Kredi kartı": {
+        "precision": 0.7241471215351812,
+        "recall": 0.7466336905743336,
+        "f1-score": 0.7352185089974294,
+        "support": 3639.0
+      },
+      "Kredi raporu": {
+        "precision": 0.9281455914653279,
+        "recall": 0.9036199786161601,
+        "f1-score": 0.9157185976317622,
+        "support": 26188.0
+      },
+      "Para transferi": {
+        "precision": 0.7269349845201238,
+        "recall": 0.7251389746757257,
+        "f1-score": 0.7260358688930117,
+        "support": 1619.0
+      },
+      "Taşıt kredisi": {
+        "precision": 0.6321353065539113,
+        "recall": 0.682648401826484,
+        "f1-score": 0.6564215148188803,
+        "support": 876.0
+      },
+      "Öğrenci kredisi": {
+        "precision": 0.7461368653421634,
+        "recall": 0.8535353535353535,
+        "f1-score": 0.7962308598351001,
+        "support": 792.0
+      },
+      "accuracy": 0.8426731005599308,
+      "macro avg": {
+        "precision": 0.7312996333633728,
+        "recall": 0.7517368252528281,
+        "f1-score": 0.7404532364977698,
+        "support": 43934.0
+      },
+      "weighted avg": {
+        "precision": 0.8457087013017416,
+        "recall": 0.8426731005599308,
+        "f1-score": 0.8438232524420599,
+        "support": 43934.0
+      }
+    },
+    "confusion": {
+      "Banka hesabı": {
+        "Banka hesabı": 2726,
+        "Bireysel kredi": 24,
+        "Borç tahsilatı": 36,
+        "Konut kredisi": 24,
+        "Kredi kartı": 240,
+        "Kredi raporu": 86,
+        "Para transferi": 304,
+        "Taşıt kredisi": 13,
+        "Öğrenci kredisi": 2
+      },
+      "Bireysel kredi": {
+        "Banka hesabı": 13,
+        "Bireysel kredi": 251,
+        "Borç tahsilatı": 52,
+        "Konut kredisi": 18,
+        "Kredi kartı": 24,
+        "Kredi raporu": 75,
+        "Para transferi": 11,
+        "Taşıt kredisi": 29,
+        "Öğrenci kredisi": 9
+      },
+      "Borç tahsilatı": {
+        "Banka hesabı": 47,
+        "Bireysel kredi": 73,
+        "Borç tahsilatı": 3762,
+        "Konut kredisi": 27,
+        "Kredi kartı": 125,
+        "Kredi raporu": 1415,
+        "Para transferi": 26,
+        "Taşıt kredisi": 54,
+        "Öğrenci kredisi": 13
+      },
+      "Konut kredisi": {
+        "Banka hesabı": 30,
+        "Bireysel kredi": 19,
+        "Borç tahsilatı": 51,
+        "Konut kredisi": 1454,
+        "Kredi kartı": 10,
+        "Kredi raporu": 138,
+        "Para transferi": 9,
+        "Taşıt kredisi": 21,
+        "Öğrenci kredisi": 8
+      },
+      "Kredi kartı": {
+        "Banka hesabı": 281,
+        "Bireysel kredi": 51,
+        "Borç tahsilatı": 124,
+        "Konut kredisi": 21,
+        "Kredi kartı": 2717,
+        "Kredi raporu": 446,
+        "Para transferi": 71,
+        "Taşıt kredisi": 29,
+        "Öğrenci kredisi": 12
+      },
+      "Kredi raporu": {
+        "Banka hesabı": 64,
+        "Bireysel kredi": 77,
+        "Borç tahsilatı": 1037,
+        "Konut kredisi": 61,
+        "Kredi kartı": 389,
+        "Kredi raporu": 23664,
+        "Para transferi": 21,
+        "Taşıt kredisi": 120,
+        "Öğrenci kredisi": 63
+      },
+      "Para transferi": {
+        "Banka hesabı": 282,
+        "Bireysel kredi": 20,
+        "Borç tahsilatı": 22,
+        "Konut kredisi": 3,
+        "Kredi kartı": 100,
+        "Kredi raporu": 10,
+        "Para transferi": 1174,
+        "Taşıt kredisi": 3,
+        "Öğrenci kredisi": 1
+      },
+      "Taşıt kredisi": {
+        "Banka hesabı": 10,
+        "Bireysel kredi": 26,
+        "Borç tahsilatı": 64,
+        "Konut kredisi": 9,
+        "Kredi kartı": 18,
+        "Kredi raporu": 212,
+        "Para transferi": 1,
+        "Taşıt kredisi": 598,
+        "Öğrenci kredisi": 8
+      },
+      "Öğrenci kredisi": {
+        "Banka hesabı": 4,
+        "Bireysel kredi": 22,
+        "Borç tahsilatı": 22,
+        "Konut kredisi": 13,
+        "Kredi kartı": 16,
+        "Kredi raporu": 142,
+        "Para transferi": 2,
+        "Taşıt kredisi": 9,
+        "Öğrenci kredisi": 676
+      }
+    },
+    "train_seconds": 96.6,
+    "accuracy_by_year": {
+      "2022": 0.848672808537809,
+      "2023": 0.845137179837754,
+      "2024": 0.8442727272727273,
+      "2025": 0.8326363636363636
+    },
+    "split_info": {
+      "train": {
+        "rows": 43893,
+        "date_min": "2017-01-01",
+        "date_max": "2020-12-31",
+        "label_share": {
+          "Kredi raporu": 0.3939,
+          "Borç tahsilatı": 0.2063,
+          "Kredi kartı": 0.1082,
+          "Konut kredisi": 0.0984,
+          "Banka hesabı": 0.0686,
+          "Öğrenci kredisi": 0.0476,
+          "Taşıt kredisi": 0.0286,
+          "Para transferi": 0.0272,
+          "Bireysel kredi": 0.0213
+        }
+      },
+      "valid": {
+        "rows": 10964,
+        "date_min": "2021-01-01",
+        "date_max": "2021-12-31",
+        "label_share": {
+          "Kredi raporu": 0.454,
+          "Borç tahsilatı": 0.1911,
+          "Kredi kartı": 0.0972,
+          "Konut kredisi": 0.0847,
+          "Banka hesabı": 0.0732,
+          "Para transferi": 0.0468,
+          "Taşıt kredisi": 0.0248,
+          "Bireysel kredi": 0.0161,
+          "Öğrenci kredisi": 0.0119
+        }
+      },
+      "test": {
+        "rows": 43934,
+        "date_min": "2022-01-01",
+        "date_max": "2025-12-31",
+        "label_share": {
+          "Kredi raporu": 0.5961,
+          "Borç tahsilatı": 0.1177,
+          "Kredi kartı": 0.0828,
+          "Banka hesabı": 0.0787,
+          "Konut kredisi": 0.0371,
+          "Para transferi": 0.0369,
+          "Taşıt kredisi": 0.0199,
+          "Öğrenci kredisi": 0.018,
+          "Bireysel kredi": 0.0128
+        }
+      }
+    },
+    "leakage": {
+      "valid": {
+        "shared_complaint_ids": 0,
+        "exact_text_in_train": 0,
+        "near_duplicate_cosine_ge_0.9": 167,
+        "max_cosine_median": 0.1598424966693067
+      },
+      "test": {
+        "shared_complaint_ids": 0,
+        "exact_text_in_train": 0,
+        "near_duplicate_cosine_ge_0.9": 104,
+        "max_cosine_median": 0.163784900036692
+      },
+      "date_order_ok": true
+    }
+  },
+  "random_split": {
+    "n_train": 43893,
+    "n_test": 43934,
+    "accuracy": 0.829699094095689,
+    "macro_f1": 0.7648108029098564,
+    "ece": 0.05236611871679081,
+    "selective": {
+      "threshold": 0.8784121967168724,
+      "coverage": 0.4609186507033277,
+      "auto_error": 0.05041975308641975,
+      "to_expert": 0.5390813492966723
+    },
+    "per_class": {
+      "Banka hesabı": {
+        "precision": 0.7617009132420092,
+        "recall": 0.8255490256727498,
+        "f1-score": 0.7923408045123942,
+        "support": 3233.0
+      },
+      "Bireysel kredi": {
+        "precision": 0.5666199158485273,
+        "recall": 0.5415549597855228,
+        "f1-score": 0.5538039753255655,
+        "support": 746.0
+      },
+      "Borç tahsilatı": {
+        "precision": 0.7532110091743119,
+        "recall": 0.7919250378944468,
+        "f1-score": 0.7720830254584536,
+        "support": 7257.0
+      },
+      "Konut kredisi": {
+        "precision": 0.8395355760643048,
+        "recall": 0.9218698921216084,
+        "f1-score": 0.8787784356497351,
+        "support": 3059.0
+      },
+      "Kredi kartı": {
+        "precision": 0.7287336618812942,
+        "recall": 0.8089914367269267,
+        "f1-score": 0.7667681208431969,
+        "support": 4204.0
+      },
+      "Kredi raporu": {
+        "precision": 0.9294624746450304,
+        "recall": 0.8506125858548357,
+        "f1-score": 0.8882911699137346,
+        "support": 21548.0
+      },
+      "Para transferi": {
+        "precision": 0.7494908350305499,
+        "recall": 0.7464503042596349,
+        "f1-score": 0.7479674796747967,
+        "support": 1479.0
+      },
+      "Taşıt kredisi": {
+        "precision": 0.5906344410876133,
+        "recall": 0.7315247895229187,
+        "f1-score": 0.6535729210196406,
+        "support": 1069.0
+      },
+      "Öğrenci kredisi": {
+        "precision": 0.7746113989637305,
+        "recall": 0.8932038834951457,
+        "f1-score": 0.8296912937911898,
+        "support": 1339.0
+      },
+      "accuracy": 0.829699094095689,
+      "macro avg": {
+        "precision": 0.7437778028819302,
+        "recall": 0.7901868794815322,
+        "f1-score": 0.7648108029098564,
+        "support": 43934.0
+      },
+      "weighted avg": {
+        "precision": 0.8373517702562584,
+        "recall": 0.829699094095689,
+        "f1-score": 0.8318438258229925,
+        "support": 43934.0
+      }
+    },
+    "confusion": {
+      "Banka hesabı": {
+        "Banka hesabı": 2669,
+        "Bireysel kredi": 51,
+        "Borç tahsilatı": 66,
+        "Konut kredisi": 39,
+        "Kredi kartı": 281,
+        "Kredi raporu": 117,
+        "Para transferi": 259,
+        "Taşıt kredisi": 15,
+        "Öğrenci kredisi": 7
+      },
+      "Bireysel kredi": {
+        "Banka hesabı": 11,
+        "Bireysel kredi": 404,
+        "Borç tahsilatı": 80,
+        "Konut kredisi": 25,
+        "Kredi kartı": 25,
+        "Kredi raporu": 94,
+        "Para transferi": 3,
+        "Taşıt kredisi": 48,
+        "Öğrenci kredisi": 23
+      },
+      "Borç tahsilatı": {
+        "Banka hesabı": 35,
+        "Bireysel kredi": 82,
+        "Borç tahsilatı": 5747,
+        "Konut kredisi": 45,
+        "Kredi kartı": 136,
+        "Kredi raporu": 1483,
+        "Para transferi": 22,
+        "Taşıt kredisi": 56,
+        "Öğrenci kredisi": 24
+      },
+      "Konut kredisi": {
+        "Banka hesabı": 26,
+        "Bireysel kredi": 35,
+        "Borç tahsilatı": 118,
+        "Konut kredisi": 2820,
+        "Kredi kartı": 15,
+        "Kredi raporu": 287,
+        "Para transferi": 10,
+        "Taşıt kredisi": 29,
+        "Öğrenci kredisi": 19
+      },
+      "Kredi kartı": {
+        "Banka hesabı": 204,
+        "Bireysel kredi": 59,
+        "Borç tahsilatı": 188,
+        "Konut kredisi": 28,
+        "Kredi kartı": 3401,
+        "Kredi raporu": 667,
+        "Para transferi": 68,
+        "Taşıt kredisi": 34,
+        "Öğrenci kredisi": 18
+      },
+      "Kredi raporu": {
+        "Banka hesabı": 41,
+        "Bireysel kredi": 45,
+        "Borç tahsilatı": 843,
+        "Konut kredisi": 76,
+        "Kredi kartı": 245,
+        "Kredi raporu": 18329,
+        "Para transferi": 13,
+        "Taşıt kredisi": 86,
+        "Öğrenci kredisi": 42
+      },
+      "Para transferi": {
+        "Banka hesabı": 238,
+        "Bireysel kredi": 15,
+        "Borç tahsilatı": 27,
+        "Konut kredisi": 2,
+        "Kredi kartı": 72,
+        "Kredi raporu": 9,
+        "Para transferi": 1104,
+        "Taşıt kredisi": 5,
+        "Öğrenci kredisi": 1
+      },
+      "Taşıt kredisi": {
+        "Banka hesabı": 7,
+        "Bireysel kredi": 38,
+        "Borç tahsilatı": 113,
+        "Konut kredisi": 10,
+        "Kredi kartı": 26,
+        "Kredi raporu": 339,
+        "Para transferi": 0,
+        "Taşıt kredisi": 782,
+        "Öğrenci kredisi": 9
+      },
+      "Öğrenci kredisi": {
+        "Banka hesabı": 2,
+        "Bireysel kredi": 17,
+        "Borç tahsilatı": 75,
+        "Konut kredisi": 14,
+        "Kredi kartı": 3,
+        "Kredi raporu": 223,
+        "Para transferi": 0,
+        "Taşıt kredisi": 14,
+        "Öğrenci kredisi": 1196
+      }
+    }
+  }
+}

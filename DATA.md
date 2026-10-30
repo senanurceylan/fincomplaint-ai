@@ -75,3 +75,20 @@ dcc75521581b124f13d6d4b62c2947ccd06a017a09b1dfa7ddeb2d73548554fa  CCDB_Export_12
 aafebbaaf0962c3d29532411ac2133c01bae830b7ea6ed1931a6e42278437d18  CCDB_Export_20_July_2026.zip
 c64b8147b499d6236d7d591bfdbe8db45af80694a1afb6bd6a739f2789b8b2b1  CCDB_Export_21_August_2026.zip
 ```
+
+## Veri sürümleri
+
+| Sürüm | Dosya | SHA256 | Satır | Etiket kuralı | Sonuçlar |
+|---|---|---|---|---|---|
+| v1 | `data/subset.parquet` | `b65b750eabca50daa6302288f5eb25096622cda17e559d22d510ede2b1ea50ca` | 99.000 | `PRODUCT_MAP` | `reports/baseline/`, `reports/phase2/`, `reports/validation/` |
+| v2 | `data/subset_v2.parquet` | `19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46` | 98.791 | `PRODUCT_MAP` + `SUB_PRODUCT_OVERRIDES_V2` | `reports/v2/` |
+
+v2, v1'in aynı satırlarından `python scripts/relabel_subset.py` ile üretilir (ayrıntı: `reports/v2/data_manifest.json`).
+v2 modeli `reports/v2/baseline/model.joblib` SHA256 `1fbfe7db5633c615f6e676453f4f07b8603102cec898f2444152cc2a92de2e25`.
+
+v1 sonuçlarını yeniden üretmek için betiklere v1 argümanları verilir, örneğin:
+`python scripts/train_baseline.py --data data/subset.parquet --label-version v1 --out reports/baseline`.
+Betiklerin varsayılanları artık v2'dir ve çıktıları `reports/v2/` altına yazar; v1 çıktılarının üzerine yazmaz.
+
+Bilinçli olarak değiştirilmeyen eşlemeler: ön ödemeli kartlar kredi kartı sınıfında; "Vehicle loan or lease / Title loan"
+(29 kayıt) taşıt kredisinde; "Credit reporting… / Conventional home mortgage" (1 kayıt) kredi raporunda.
