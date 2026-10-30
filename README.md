@@ -1,0 +1,28 @@
+# FinComplaint AI
+
+CFPB (ABD Tüketici Finansal Koruma Bürosu) şikâyet metinlerinden şikâyetin hangi finansal ürünle ilgili olduğunu tahmin eden, emin olmadığı durumlarda uzmana yönlendiren sistem. Fırat Üniversitesi Yazılım Mühendisliği bitirme projesi.
+
+## Aşama 1: CFPB verisi ve temel model
+
+Sonuçlar: [reports/ASAMA1_SONUCLAR.md](reports/ASAMA1_SONUCLAR.md) · Doğrulama: [reports/ASAMA1_DOGRULAMA.md](reports/ASAMA1_DOGRULAMA.md) · Veri kaynağı ve sürümü: [DATA.md](DATA.md)
+
+```bash
+pip install -r requirements.txt
+python scripts/fetch_archive.py          # CFPB FOIA metin arşivi, 21 zip (~1,4 GB) -> data/raw/
+python scripts/build_dataset.py          # metinli 3,85 milyon kayıt -> data/narratives_all.parquet
+python scripts/make_subset.py            # tekrar temizliği + 2017-2025, yıl başına 11.000 -> data/subset.parquet
+python scripts/train_baseline.py         # TF-IDF + Lojistik Regresyon, zaman ve rastgele bölme
+curl -o data/complaints_current.csv.zip https://files.consumerfinance.gov/ccdb/complaints.csv.zip
+python scripts/check_label_changes.py    # arşiv etiketleri güncel dökümle aynı mı?
+python scripts/validate_phase1.py        # sayılar, kümeler arası tekrar, yıl bazlı sonuç, kaydet/yükle testi
+python -m pytest -q                      # duman testleri (yapay veri, sonuç üretmez)
+```
+
+`scripts/download.py` (arama API'si) artık metin döndürmüyor; CFPB 14 Ağustos 2026'da metin yayımını durdurdu.
+`scripts/cfpb_ornek_hazirla.py` arşiv zip'leri elle indirildiğinde yerel makinede örneklem çıkarmak için.
+
+Ölçülenler:
+- **Doğruluk, macro-F1:** az görülen ürünlerde de başarılı mı?
+- **ECE (kalibrasyon hatası):** model "%90 eminim" dediğinde gerçekten %90 doğru mu?
+- **Kapsam:** hata ≤ %5 kalacak şekilde şikâyetlerin yüzde kaçı otomatik yönlendirilebiliyor, kaçı uzmana gidiyor? Eşik doğrulama yılında (2021) seçilir, testte (2022-2025) ölçülür.
+- **Zaman kayması:** aynı model rastgele bölmede ve "geçmişle eğit, geleceği test et" bölmesinde karşılaştırılır; yıllara göre doğruluk raporlanır.

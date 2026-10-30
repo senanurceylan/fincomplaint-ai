@@ -1,0 +1,171 @@
+{
+  "source": "CFPB Consumer Complaint Database Narratives Archive (FOIA)",
+  "source_page": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+  "files": [
+    {
+      "file": "CCDB_Export_1_December_2011_through_April_2018.zip",
+      "rows": 1031863,
+      "with_narrative": 291574,
+      "date_min": "2015-03-19",
+      "date_max": "2018-04-30"
+    },
+    {
+      "file": "CCDB_Export_2_May_2018_through_April_2021.zip",
+      "rows": 1041632,
+      "with_narrative": 439860,
+      "date_min": "2018-05-01",
+      "date_max": "2021-04-30"
+    },
+    {
+      "file": "CCDB_Export_3_May_2021_through_October_2022.zip",
+      "rows": 977426,
+      "with_narrative": 408046,
+      "date_min": "2021-05-01",
+      "date_max": "2022-10-31"
+    },
+    {
+      "file": "CCDB_Export_4_November_2022_through_August_2023.zip",
+      "rows": 987495,
+      "with_narrative": 388495,
+      "date_min": "2022-11-01",
+      "date_max": "2023-08-31"
+    },
+    {
+      "file": "CCDB_Export_5_September_2023_through_March_2024.zip",
+      "rows": 945532,
+      "with_narrative": 318804,
+      "date_min": "2023-09-01",
+      "date_max": "2024-03-31"
+    },
+    {
+      "file": "CCDB_Export_6_April_2024_through_July_2024.zip",
+      "rows": 839903,
+      "with_narrative": 276332,
+      "date_min": "2024-04-01",
+      "date_max": "2024-07-31"
+    },
+    {
+      "file": "CCDB_Export_7_August_2024_through_October_2024.zip",
+      "rows": 824514,
+      "with_narrative": 229944,
+      "date_min": "2024-08-01",
+      "date_max": "2024-10-31"
+    },
+    {
+      "file": "CCDB_Export_8_November_2024_through_December_2024.zip",
+      "rows": 591058,
+      "with_narrative": 154916,
+      "date_min": "2024-11-01",
+      "date_max": "2024-12-31"
+    },
+    {
+      "file": "CCDB_Export_9_January_2025_through_February_2025.zip",
+      "rows": 811019,
+      "with_narrative": 265405,
+      "date_min": "2025-01-01",
+      "date_max": "2025-02-28"
+    },
+    {
+      "file": "CCDB_Export_10_March_2025_through_April_2025.zip",
+      "rows": 803073,
+      "with_narrative": 210147,
+      "date_min": "2025-03-01",
+      "date_max": "2025-04-30"
+    },
+    {
+      "file": "CCDB_Export_11_May_2025_through_June_2025.zip",
+      "rows": 827343,
+      "with_narrative": 219632,
+      "date_min": "2025-05-01",
+      "date_max": "2025-06-30"
+    },
+    {
+      "file": "CCDB_Export_12_July_2025_through_August_2025.zip",
+      "rows": 968761,
+      "with_narrative": 234404,
+      "date_min": "2025-07-01",
+      "date_max": "2025-08-31"
+    },
+    {
+      "file": "CCDB_Export_13_September_2025_through_October_2025.zip",
+      "rows": 1023636,
+      "with_narrative": 157821,
+      "date_min": "2025-09-01",
+      "date_max": "2025-10-31"
+    },
+    {
+      "file": "CCDB_Export_14_November_2025_through_December_2025.zip",
+      "rows": 1009132,
+      "with_narrative": 134641,
+      "date_min": "2025-11-01",
+      "date_max": "2025-12-31"
+    },
+    {
+      "file": "CCDB_Export_15_January_2026_through_February_2026.zip",
+      "rows": 1038383,
+      "with_narrative": 34351,
+      "date_min": "2026-01-01",
+      "date_max": "2026-02-28"
+    },
+    {
+      "file": "CCDB_Export_16_March_2026.zip",
+      "rows": 614945,
+      "with_narrative": 21640,
+      "date_min": "2026-03-01",
+      "date_max": "2026-03-31"
+    },
+    {
+      "file": "CCDB_Export_17_April_2026.zip",
+      "rows": 618293,
+      "with_narrative": 21052,
+      "date_min": "2026-04-01",
+      "date_max": "2026-04-30"
+    },
+    {
+      "file": "CCDB_Export_18_May_2026.zip",
+      "rows": 619940,
+      "with_narrative": 17528,
+      "date_min": "2026-05-01",
+      "date_max": "2026-05-31"
+    },
+    {
+      "file": "CCDB_Export_19_June_2026.zip",
+      "rows": 620794,
+      "with_narrative": 16820,
+      "date_min": "2026-06-01",
+      "date_max": "2026-06-30"
+    },
+    {
+      "file": "CCDB_Export_20_July_2026.zip",
+      "rows": 672036,
+      "with_narrative": 10002,
+      "date_min": "2026-07-01",
+      "date_max": "2026-07-29"
+    },
+    {
+      "file": "CCDB_Export_21_August_2026.zip",
+      "rows": 667140,
+      "with_narrative": 1,
+      "date_min": "2026-08-11",
+      "date_max": "2026-08-11"
+    }
+  ],
+  "total_rows": 17533918,
+  "total_with_narrative": 3851415,
+  "unique_complaint_ids_with_narrative": 3851415,
+  "missing_ratio_all_rows": {
+    "date_received": 0.0,
+    "product": 0.0,
+    "sub_product": 0.0134,
+    "issue": 0.0,
+    "sub_issue": 0.0532,
+    "narrative": 0.7803,
+    "company": 0.0,
+    "state": 0.0036,
+    "company_response": 0.0,
+    "timely": 0.0,
+    "complaint_id": 0.0
+  },
+  "date_min": "2015-03-19",
+  "date_max": "2026-08-11"
+}

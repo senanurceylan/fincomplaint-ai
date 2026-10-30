@@ -1,0 +1,14 @@
+{
+  "current_dump_rows": 18792616,
+  "current_dump_has_narrative_column": false,
+  "subset_rows": 99000,
+  "found_in_current": 99000,
+  "missing_in_current": 0,
+  "product_changed": 0,
+  "sub_product_changed": 0,
+  "issue_changed": 0,
+  "sub_issue_changed": 0,
+  "class_label_changed": 0,
+  "class_label_change_pairs": {},
+  "issue_change_pairs": {}
+}
