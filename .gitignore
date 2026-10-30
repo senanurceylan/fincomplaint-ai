@@ -1,6 +1,6 @@
 data/
-reports/*/model.joblib
+reports/**/model.joblib
 __pycache__/
 .pytest_cache/
 reports/data_profile/examples.md
-reports/*/decision_policy.joblib
+reports/**/decision_policy.joblib
