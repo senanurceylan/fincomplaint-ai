@@ -71,7 +71,9 @@ tahminleri **birebir aynı**, güven değerlerindeki en büyük fark 0,0. Ayrıc
 ## 8. Yeniden üretilebilirlik ve testler
 
 Tohumlar, veri sürümü, SHA256 değerleri ve paket sürümleri: [DATA.md](../DATA.md#yeniden-üretilebilirlik), `requirements-lock.txt`.
-Alt küme aynı tohumla sıfırdan yeniden üretildi ve ilkiyle karşılaştırıldı (sonuç aşağıda).
+Alt küme aynı tohumla (42) sıfırdan yeniden üretildi: 99.000 satır, aynı Complaint ID'ler aynı sırada, `DataFrame.equals` doğru ve iki dosyanın SHA256 değeri birebir aynı (`b65b750e…50ca`). Model eğitimi yeniden çalıştırılmadı; kayıtlı model dosyasıyla test sonuçları birebir yeniden hesaplandı (madde 3).
+
+Testler: `python -m pytest -q` → **5 passed** (yapay veriyle duman testleri; gerçek sonuç üretmez).
 
 ## Çalıştırılan komutlar
 
