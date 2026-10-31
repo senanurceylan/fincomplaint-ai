@@ -66,6 +66,20 @@ Sonuçlar: [reports/phase3/ASAMA3_SONUCLAR.md](reports/phase3/ASAMA3_SONUCLAR.md
 python scripts/phase3_issue.py           # sorun uyumlaştırma, ürün -> sorun modeli, düz model karşılaştırması
 ```
 
+## Aşama 4: Uçtan uca iki aşamalı karar (ürün + sorun birlikte)
+
+Sonuçlar: [reports/phase4/ASAMA4_SONUCLAR.md](reports/phase4/ASAMA4_SONUCLAR.md)
+
+```bash
+python scripts/build_valid2021.py        # 2021'in tamamı (164.087 kayıt), yalnızca kalibrasyon ve eşik seçimi için
+python scripts/check_issue_mapping.py    # sorun adı eşlemelerinin tarih ve alt ürün kanıtı
+python scripts/phase4_joint_decision.py  # A/B/C/D yöntemleri, yıl bazında test, duyarlılık analizi
+```
+
+Sonuç: ürün + sorun çiftinde %5 hata hedefi 2021 doğrulamasında hiçbir yöntemle sağlanamadı. Bu yüzden seçilen
+politika tüm şikâyetleri uzmana gönderiyor. En iyi kalibre edilen ortak güven C2 (meta-model): testte ECE 0,024.
+Eski ürün politikasının otomatik yönlendirdiği kayıtlarda ortak hata %44,1.
+
 Ölçülenler:
 - **Doğruluk, macro-F1:** az görülen ürünlerde de başarılı mı?
 - **ECE (kalibrasyon hatası):** model "%90 eminim" dediğinde gerçekten %90 doğru mu?

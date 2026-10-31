@@ -92,3 +92,26 @@ Betiklerin varsayılanları artık v2'dir ve çıktıları `reports/v2/` altına
 
 Bilinçli olarak değiştirilmeyen eşlemeler: ön ödemeli kartlar kredi kartı sınıfında; "Vehicle loan or lease / Title loan"
 (29 kayıt) taşıt kredisinde; "Credit reporting… / Conventional home mortgage" (1 kayıt) kredi raporunda.
+
+## Genişletilmiş doğrulama verisi: val2021_full (Aşama 4)
+
+Yalnızca kalibrasyon ve eşik/yöntem seçimi için. Eğitim (2017–2020 alt kümesi) ve test (2022–2025 alt kümesi)
+değişmedi. Üretim: `python scripts/build_valid2021.py`; ayrıntılar `reports/phase4/valid2021_manifest.json`.
+
+| Adım | Kayıt |
+|---|---|
+| Arşivde 2021 tarihli metinli kayıt | 203.570 |
+| v2 etiketiyle eşlenen ve temiz metni ≥ 20 karakter | 203.041 |
+| Tekrar temizliği (2017–2025 havuzunda aynı temiz metnin en erken kaydı tutulur) | −38.883 (3.883'ü 2017–2020'deki bir metnin kopyası) |
+| Eğitim/test alt kümesiyle çakışma (Complaint ID, ham metin, temiz metin, yalnız harf/rakam metin) | −71 (hepsi yalnız harf/rakam ölçütünde; diğer üç ölçütte 0) |
+| **Sonuç** | **164.087** |
+
+- Kaynak `data/narratives_all.parquet` SHA256 `df140118653ca94ebfa978c484d8ad36868edae4d7ae65ddc9fdfd89d58e15f1`
+- `data/val2021_full.parquet` SHA256 `f9028a7e2f3fae65c7b5b17df36d1b510f3db885df1afa41139bd00cb8088a43`
+- Eğitim/test için kullanılan `data/subset_v2.parquet` SHA256 `19ecbf9d…1c46` (değişmedi)
+- Eski 11.000'lik 2021 doğrulamasının 10.957 kaydı yeni kümede de var. Kalan 7 kayıt, v2 etiketiyle havuza giren
+  daha erken bir kaydın metin kopyası olduğu için düştü.
+- Eksik alan: ürün, alt ürün, sorun ve metin %0; alt sorun %14,9 (bazı ürünlerde CFPB alt sorun sormuyor).
+- Sınıf dağılımı eski 2021 örneklemiyle neredeyse aynı (en büyük fark 0,23 puan: banka hesabı %7,32 → %7,55).
+- Aşama 4'te bu küme ürün katmanlı olarak rastgele ikiye bölünür (seed 42): A yarısı (82.043) kalibratörler,
+  B yarısı (82.044) eşik seçimi.

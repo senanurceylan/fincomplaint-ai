@@ -27,3 +27,4 @@ def test_no_large_files_tracked():
 
 def test_raw_examples_not_tracked():
     assert not any(p.name == "examples.md" for p in tracked_files())
+    assert not any(p.name.endswith("_local.md") for p in tracked_files())   # metin alıntılı yerel raporlar

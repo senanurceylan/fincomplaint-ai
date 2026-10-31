@@ -7,3 +7,4 @@ reports/**/decision_policy.joblib
 *.joblib
 *.parquet
 *.zip
+reports/phase4/mapping_examples_local.md

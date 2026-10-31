@@ -1,0 +1,26 @@
+target,method,threshold,val_B_coverage,val_B_ucb,test_all_coverage,test_all_error,test_2022_coverage,test_2022_error,test_2023_coverage,test_2023_error,test_2024_coverage,test_2024_error,test_2025_coverage,test_2025_error
+0.1,A_product_only,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.1,B_two_thresholds,"(inf, inf)",0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.1,C1_joint_product,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.1,C2_joint_meta,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.1,C_class,"{""Banka hesab\u0131"": Infinity, ""Bireysel kredi"": Infinity, ""Bor\u00e7 tahsilat\u0131"": Infinity, ""Konut kredisi"": Infinity, ""Kredi kart\u0131"": Infinity, ""Kredi raporu"": Infinity, ""Para transferi"": Infinity, ""Ta\u015f\u0131t kredisi"": Infinity, ""\u00d6\u011frenci kredisi"": Infinity}",0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.15,A_product_only,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.15,B_two_thresholds,"(0.53, 0.91)",0.0199,0.1497,0.013,0.1239,0.0154,0.1006,0.0168,0.163,0.0106,0.1026,0.0094,0.1165
+0.15,C1_joint_product,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.15,C2_joint_meta,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.15,C_class,"{""Banka hesab\u0131"": Infinity, ""Bireysel kredi"": Infinity, ""Bor\u00e7 tahsilat\u0131"": Infinity, ""Konut kredisi"": 0.745, ""Kredi kart\u0131"": Infinity, ""Kredi raporu"": Infinity, ""Para transferi"": Infinity, ""Ta\u015f\u0131t kredisi"": Infinity, ""\u00d6\u011frenci kredisi"": Infinity}",0.0294,,0.0117,0.1189,0.0162,0.118,0.0132,0.1655,0.0104,0.0877,0.0069,0.0789
+0.2,A_product_only,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.2,B_two_thresholds,"(0.57, 0.83)",0.1342,0.1969,0.1195,0.2288,0.1111,0.1847,0.1113,0.1998,0.1198,0.2269,0.1356,0.2902
+0.2,C1_joint_product,0.805,0.0391,0.1974,0.0353,0.254,0.0327,0.2061,0.0302,0.2175,0.0395,0.2535,0.0388,0.3232
+0.2,C2_joint_meta,0.745,0.125,0.192,0.1059,0.2137,0.1037,0.1803,0.1036,0.1829,0.1051,0.2085,0.111,0.2785
+0.2,C_class,"{""Banka hesab\u0131"": Infinity, ""Bireysel kredi"": Infinity, ""Bor\u00e7 tahsilat\u0131"": Infinity, ""Konut kredisi"": 0.67, ""Kredi kart\u0131"": 0.815, ""Kredi raporu"": 0.845, ""Para transferi"": Infinity, ""Ta\u015f\u0131t kredisi"": Infinity, ""\u00d6\u011frenci kredisi"": Infinity}",0.0747,,0.0475,0.1914,0.0543,0.1664,0.0465,0.1745,0.0486,0.1869,0.0405,0.2494
+0.25,A_product_only,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.25,B_two_thresholds,"(0.55, 0.75)",0.211,0.2494,0.1848,0.2609,0.1729,0.2173,0.1743,0.2265,0.1853,0.2635,0.2068,0.324
+0.25,C1_joint_product,0.715,0.1135,0.2426,0.1329,0.2826,0.1157,0.2374,0.1196,0.2431,0.1367,0.2846,0.1595,0.343
+0.25,C2_joint_meta,0.67,0.1946,0.2275,0.1867,0.2502,0.1722,0.2087,0.1767,0.2212,0.1881,0.2533,0.2095,0.3059
+0.25,C_class,"{""Banka hesab\u0131"": Infinity, ""Bireysel kredi"": Infinity, ""Bor\u00e7 tahsilat\u0131"": Infinity, ""Konut kredisi"": 0.59, ""Kredi kart\u0131"": 0.67, ""Kredi raporu"": 0.675, ""Para transferi"": Infinity, ""Ta\u015f\u0131t kredisi"": Infinity, ""\u00d6\u011frenci kredisi"": 0.63}",0.1785,,0.1663,0.253,0.1574,0.2097,0.1573,0.2173,0.1674,0.258,0.1829,0.3161
+0.3,A_product_only,inf,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,
+0.3,B_two_thresholds,"(0.55, 0.67)",0.3471,0.2999,0.3313,0.3161,0.3073,0.2698,0.3219,0.2891,0.3359,0.3288,0.3599,0.3678
+0.3,C1_joint_product,0.625,0.2195,0.2965,0.2635,0.3287,0.2353,0.2822,0.2487,0.2936,0.2784,0.3465,0.2915,0.379
+0.3,C2_joint_meta,0.59,0.3625,0.298,0.3567,0.3215,0.3342,0.2871,0.347,0.291,0.3671,0.3361,0.3785,0.3655
+0.3,C_class,"{""Banka hesab\u0131"": Infinity, ""Bireysel kredi"": Infinity, ""Bor\u00e7 tahsilat\u0131"": 0.745, ""Konut kredisi"": 0.46, ""Kredi kart\u0131"": 0.505, ""Kredi raporu"": 0.67, ""Para transferi"": Infinity, ""Ta\u015f\u0131t kredisi"": Infinity, ""\u00d6\u011frenci kredisi"": 0.59}",0.2353,,0.2077,0.278,0.2013,0.2533,0.2012,0.2447,0.208,0.278,0.2204,0.3309

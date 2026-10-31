@@ -1,0 +1,116 @@
+{
+  "source": {
+    "pool": "data/narratives_all.parquet",
+    "pool_sha256": "df140118653ca94ebfa978c484d8ad36868edae4d7ae65ddc9fdfd89d58e15f1",
+    "archive": "CFPB Consumer Complaint Database Narratives Archive (FOIA), 21 CCDB_Export zip"
+  },
+  "pool_2017_2025": 3597532,
+  "pool_year_raw": 203570,
+  "after_label_v2": 3589721,
+  "after_short_text": 3587689,
+  "year_records_before_dedup": 203041,
+  "year_removed_dup_of_earlier_year": 3883,
+  "year_removed_dup_total": 38883,
+  "year_after_dedup": 164158,
+  "overlap_before_removal": {
+    "train_2017_2020": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 35
+    },
+    "test_2022_2025": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 36
+    }
+  },
+  "removed_overlap": 71,
+  "rows": 164087,
+  "contains_old_subset_valid_rows": 10957,
+  "old_subset_valid_rows": 10964,
+  "missing_ratio": {
+    "date_received": 0.0,
+    "product": 0.0,
+    "sub_product": 0.0,
+    "issue": 0.0,
+    "sub_issue": 0.1494,
+    "narrative": 0.0
+  },
+  "label_counts": {
+    "Kredi raporu": 74197,
+    "Borç tahsilatı": 31154,
+    "Kredi kartı": 16115,
+    "Konut kredisi": 14014,
+    "Banka hesabı": 12384,
+    "Para transferi": 7547,
+    "Taşıt kredisi": 4123,
+    "Bireysel kredi": 2451,
+    "Öğrenci kredisi": 2102
+  },
+  "label_share": {
+    "Kredi raporu": 0.4522,
+    "Borç tahsilatı": 0.1899,
+    "Kredi kartı": 0.0982,
+    "Konut kredisi": 0.0854,
+    "Banka hesabı": 0.0755,
+    "Para transferi": 0.046,
+    "Taşıt kredisi": 0.0251,
+    "Bireysel kredi": 0.0149,
+    "Öğrenci kredisi": 0.0128
+  },
+  "old_subset_valid_label_share": {
+    "Kredi raporu": 0.454,
+    "Borç tahsilatı": 0.1911,
+    "Kredi kartı": 0.0972,
+    "Konut kredisi": 0.0847,
+    "Banka hesabı": 0.0732,
+    "Para transferi": 0.0468,
+    "Taşıt kredisi": 0.0248,
+    "Bireysel kredi": 0.0161,
+    "Öğrenci kredisi": 0.0119
+  },
+  "train_label_share": {
+    "Kredi raporu": 0.3939,
+    "Borç tahsilatı": 0.2063,
+    "Kredi kartı": 0.1082,
+    "Konut kredisi": 0.0984,
+    "Banka hesabı": 0.0686,
+    "Öğrenci kredisi": 0.0476,
+    "Taşıt kredisi": 0.0286,
+    "Para transferi": 0.0272,
+    "Bireysel kredi": 0.0213
+  },
+  "by_month": {
+    "1": 12970,
+    "2": 12849,
+    "3": 15278,
+    "4": 13645,
+    "5": 13267,
+    "6": 13651,
+    "7": 14073,
+    "8": 13404,
+    "9": 13164,
+    "10": 13178,
+    "11": 14321,
+    "12": 14287
+  },
+  "n_issue_raw": 77,
+  "n_issue_harmonized": 73,
+  "narrative_words": {
+    "count": 164087.0,
+    "mean": 203.6,
+    "std": 252.3,
+    "min": 2.0,
+    "25%": 73.0,
+    "50%": 131.0,
+    "75%": 237.0,
+    "max": 5547.0
+  },
+  "output": {
+    "path": "data/val2021_full.parquet",
+    "sha256": "f9028a7e2f3fae65c7b5b17df36d1b510f3db885df1afa41139bd00cb8088a43"
+  },
+  "subset_sha256": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46"
+}

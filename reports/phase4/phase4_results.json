@@ -1,0 +1,1644 @@
+{
+  "settings": {
+    "data": "data/subset_v2.parquet",
+    "valid": "data/val2021_full.parquet",
+    "model": "reports/v2/baseline/model.joblib",
+    "old_policy": "reports/v2/decision_main/decision_policy.joblib",
+    "max_error": 0.05,
+    "alpha": 0.05,
+    "min_n": 30,
+    "min_count": 30,
+    "max_features": 100000,
+    "seed": 42,
+    "out": "reports/phase4",
+    "grid_1d": [
+      0.005,
+      0.995,
+      199
+    ],
+    "grid_b": [
+      0.5,
+      0.99,
+      50
+    ]
+  },
+  "rows": {
+    "train": 43893,
+    "val_full": 164087,
+    "val_A": 82043,
+    "val_B": 82044,
+    "test": 43934
+  },
+  "other_share": {
+    "train": 0.0180210967580252,
+    "val": 0.009494963037900626,
+    "test": 0.010447489415942096
+  },
+  "issue_stage_train_seconds": 127.6,
+  "selection_val_B": {
+    "target": 0.05,
+    "A_product_only": {
+      "threshold": Infinity,
+      "n_auto": 0,
+      "errors": 0,
+      "ucb": null,
+      "coverage": 0.0,
+      "level": 0.999748743718593
+    },
+    "B_two_thresholds": {
+      "threshold": [
+        Infinity,
+        Infinity
+      ],
+      "n_auto": 0,
+      "errors": 0,
+      "ucb": null,
+      "coverage": 0.0,
+      "level": 0.99998
+    },
+    "C1_joint": {
+      "threshold": Infinity,
+      "n_auto": 0,
+      "errors": 0,
+      "ucb": null,
+      "coverage": 0.0,
+      "level": 0.9998743718592965
+    },
+    "C2_joint": {
+      "threshold": Infinity,
+      "n_auto": 0,
+      "errors": 0,
+      "ucb": null,
+      "coverage": 0.0,
+      "level": 0.9998743718592965
+    },
+    "C_main": "C2",
+    "C_class": {
+      "Banka hesabı": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Bireysel kredi": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Borç tahsilatı": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Konut kredisi": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Kredi kartı": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Kredi raporu": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Para transferi": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Taşıt kredisi": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      },
+      "Öğrenci kredisi": {
+        "threshold": Infinity,
+        "n_auto": 0,
+        "errors": 0,
+        "ucb": null,
+        "level": 0.9999720826353993,
+        "coverage_within_group": 0.0
+      }
+    }
+  },
+  "val_B_error_of_most_confident": {
+    "A": {
+      "top_30": 0.4666666666666667,
+      "top_100": 0.41,
+      "top_1000": 0.367,
+      "top_4102": 0.3644563627498781
+    },
+    "naive": {
+      "top_30": 0.23333333333333334,
+      "top_100": 0.15,
+      "top_1000": 0.121,
+      "top_4102": 0.14822038030229157
+    },
+    "C1": {
+      "top_30": 0.26666666666666666,
+      "top_100": 0.12,
+      "top_1000": 0.152,
+      "top_4102": 0.1847879083373964
+    },
+    "C2": {
+      "top_30": 0.1,
+      "top_100": 0.12,
+      "top_1000": 0.114,
+      "top_4102": 0.13822525597269625
+    }
+  },
+  "evaluation": {
+    "A0_old_product_policy": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 29146,
+          "coverage": 0.3552484032957925,
+          "expert_load": 52898,
+          "auto_joint_error": 0.386776916214918,
+          "auto_joint_error_ci95": [
+            0.3811801657655385,
+            0.39239624392043876
+          ],
+          "auto_product_error": 0.04082893021340836,
+          "joint_accuracy_all": 0.5072522061332944,
+          "joint_macro_f1_all": 0.2755699168122512,
+          "joint_macro_f1_auto": 0.329220993325314,
+          "ece_joint": 0.22031027625980384,
+          "brier_joint": 0.29051871071182606
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 17230,
+          "coverage": 0.3921791778576956,
+          "expert_load": 26704,
+          "auto_joint_error": 0.44062681369704004,
+          "auto_joint_error_ci95": [
+            0.4331953792171912,
+            0.44807829701498003
+          ],
+          "auto_product_error": 0.03586767266395821,
+          "joint_accuracy_all": 0.48789092730004097,
+          "joint_macro_f1_all": 0.26473359535487134,
+          "joint_macro_f1_auto": 0.3211331341345277,
+          "ece_joint": 0.25860288703837536,
+          "brier_joint": 0.3118913733904456
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 4571,
+          "coverage": 0.41694791571650097,
+          "expert_load": 6392,
+          "auto_joint_error": 0.4458542988405163,
+          "auto_joint_error_ci95": [
+            0.43137382356490817,
+            0.4604040092204689
+          ],
+          "auto_product_error": 0.0266900021877051,
+          "joint_accuracy_all": 0.4981300738848855,
+          "joint_macro_f1_all": 0.28890173162639615,
+          "joint_macro_f1_auto": 0.34588247531900046,
+          "ece_joint": 0.25416480006257347,
+          "brier_joint": 0.311904661582435
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 4251,
+          "coverage": 0.38747607328411265,
+          "expert_load": 6720,
+          "auto_joint_error": 0.42131263232180666,
+          "auto_joint_error_ci95": [
+            0.4064102040914258,
+            0.4363232950086856
+          ],
+          "auto_product_error": 0.03128675605739826,
+          "joint_accuracy_all": 0.49886063257679336,
+          "joint_macro_f1_all": 0.2757745110567598,
+          "joint_macro_f1_auto": 0.36354047054462124,
+          "ece_joint": 0.2467132840993203,
+          "brier_joint": 0.304649443852999
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 4313,
+          "coverage": 0.3920909090909091,
+          "expert_load": 6687,
+          "auto_joint_error": 0.4382100626014375,
+          "auto_joint_error_ci95": [
+            0.42333254945025406,
+            0.4531713360531757
+          ],
+          "auto_product_error": 0.04080686297240899,
+          "joint_accuracy_all": 0.49363636363636365,
+          "joint_macro_f1_all": 0.26974210441222035,
+          "joint_macro_f1_auto": 0.3569588801296884,
+          "ece_joint": 0.2554123274784491,
+          "brier_joint": 0.3115101558834737
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 4095,
+          "coverage": 0.37227272727272726,
+          "expert_load": 6905,
+          "auto_joint_error": 0.45738705738705737,
+          "auto_joint_error_ci95": [
+            0.44204159092233436,
+            0.472793376260463
+          ],
+          "auto_product_error": 0.04566544566544566,
+          "joint_accuracy_all": 0.461,
+          "joint_macro_f1_all": 0.2542350810678157,
+          "joint_macro_f1_auto": 0.33976407338664044,
+          "ece_joint": 0.2780748630855823,
+          "brier_joint": 0.3194821845798308
+        }
+      }
+    },
+    "A_product_only": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.5078616352201258,
+          "joint_macro_f1_all": 0.2792544687006929,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.21674713460090955,
+          "brier_joint": 0.28855558704077605
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4879364501297401,
+          "joint_macro_f1_all": 0.26358448516649047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.2556332507859438,
+          "brier_joint": 0.3093053340076009
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4981300738848855,
+          "joint_macro_f1_all": 0.2891833808038967,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.25123867289458035,
+          "brier_joint": 0.3091147828356436
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4995898277276456,
+          "joint_macro_f1_all": 0.27780724133129464,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.24358241322101068,
+          "brier_joint": 0.3032767132910487
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49454545454545457,
+          "joint_macro_f1_all": 0.2701675290732957,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.2525394232656728,
+          "brier_joint": 0.3093670677691395
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.45954545454545453,
+          "joint_macro_f1_all": 0.2484598894001899,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.2751259416105692,
+          "brier_joint": 0.31544623755328605
+        }
+      }
+    },
+    "B_two_thresholds": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.5078616352201258,
+          "joint_macro_f1_all": 0.2792544687006929,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.05459635714170397,
+          "brier_joint": 0.22058701305521336
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4879364501297401,
+          "joint_macro_f1_all": 0.26358448516649047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.03262191764349375,
+          "brier_joint": 0.22303101341285617
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4981300738848855,
+          "joint_macro_f1_all": 0.2891833808038967,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.04539764509789715,
+          "brier_joint": 0.22098774315371333
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4995898277276456,
+          "joint_macro_f1_all": 0.27780724133129464,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.047628247222204656,
+          "brier_joint": 0.22242447796827347
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49454545454545457,
+          "joint_macro_f1_all": 0.2701675290732957,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.031809143820167196,
+          "brier_joint": 0.22706967523708277
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.45954545454545453,
+          "joint_macro_f1_all": 0.2484598894001899,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.023186771002915184,
+          "brier_joint": 0.22163368542622058
+        }
+      }
+    },
+    "C1_joint_product": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.509202379211155,
+          "joint_macro_f1_all": 0.2736720289268495,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.007784267957429825,
+          "brier_joint": 0.2265523492921096
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4874129375882005,
+          "joint_macro_f1_all": 0.26095735669480047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.045473790338519046,
+          "brier_joint": 0.23235173734158537
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4999543920459728,
+          "joint_macro_f1_all": 0.2866315050471911,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.038305725563937514,
+          "brier_joint": 0.22936277298867902
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.500501321666211,
+          "joint_macro_f1_all": 0.26888616244676516,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.0300376449126151,
+          "brier_joint": 0.22997632166494805
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49418181818181817,
+          "joint_macro_f1_all": 0.26373829693116413,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.05170905473049558,
+          "brier_joint": 0.23538049997477908
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4550909090909091,
+          "joint_macro_f1_all": 0.24650479886797558,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.08170232725002145,
+          "brier_joint": 0.23467103848923707
+        }
+      }
+    },
+    "C2_joint_meta": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.509202379211155,
+          "joint_macro_f1_all": 0.2736720289268495,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.0060179806393523,
+          "brier_joint": 0.21600056376664087
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4874129375882005,
+          "joint_macro_f1_all": 0.26095735669480047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.024274237535766997,
+          "brier_joint": 0.22065859008778183
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4999543920459728,
+          "joint_macro_f1_all": 0.2866315050471911,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.016843560136710897,
+          "brier_joint": 0.21748146662438622
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.500501321666211,
+          "joint_macro_f1_all": 0.26888616244676516,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.014503714884512228,
+          "brier_joint": 0.21815807632674342
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49418181818181817,
+          "joint_macro_f1_all": 0.26373829693116413,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.02935463177797617,
+          "brier_joint": 0.2250215239512206
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4550909090909091,
+          "joint_macro_f1_all": 0.24650479886797558,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.05987991099329447,
+          "brier_joint": 0.22195601449721197
+        }
+      }
+    },
+    "C_class": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.509202379211155,
+          "joint_macro_f1_all": 0.2736720289268495,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.0060179806393523,
+          "brier_joint": 0.21600056376664087
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4874129375882005,
+          "joint_macro_f1_all": 0.26095735669480047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.024274237535766997,
+          "brier_joint": 0.22065859008778183
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4999543920459728,
+          "joint_macro_f1_all": 0.2866315050471911,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.016843560136710897,
+          "brier_joint": 0.21748146662438622
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.500501321666211,
+          "joint_macro_f1_all": 0.26888616244676516,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.014503714884512228,
+          "brier_joint": 0.21815807632674342
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49418181818181817,
+          "joint_macro_f1_all": 0.26373829693116413,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.02935463177797617,
+          "brier_joint": 0.2250215239512206
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4550909090909091,
+          "joint_macro_f1_all": 0.24650479886797558,
+          "joint_macro_f1_auto": null,
+          "ece_joint": 0.05987991099329447,
+          "brier_joint": 0.22195601449721197
+        }
+      }
+    },
+    "D_all_human": {
+      "val_B": {
+        "all": {
+          "rows": 82044,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 82044,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.509202379211155,
+          "joint_macro_f1_all": 0.2736720289268495,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 43934,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4874129375882005,
+          "joint_macro_f1_all": 0.26095735669480047,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        },
+        "2022": {
+          "rows": 10963,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10963,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4999543920459728,
+          "joint_macro_f1_all": 0.2866315050471911,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        },
+        "2023": {
+          "rows": 10971,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 10971,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.500501321666211,
+          "joint_macro_f1_all": 0.26888616244676516,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        },
+        "2024": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.49418181818181817,
+          "joint_macro_f1_all": 0.26373829693116413,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        },
+        "2025": {
+          "rows": 11000,
+          "n_auto": 0,
+          "coverage": 0.0,
+          "expert_load": 11000,
+          "auto_joint_error": null,
+          "auto_joint_error_ci95": null,
+          "auto_product_error": null,
+          "joint_accuracy_all": 0.4550909090909091,
+          "joint_macro_f1_all": 0.24650479886797558,
+          "joint_macro_f1_auto": null,
+          "ece_joint": null,
+          "brier_joint": null
+        }
+      }
+    }
+  },
+  "sensitivity_targets": [
+    {
+      "target": 0.1,
+      "method": "A_product_only",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.1,
+      "method": "B_two_thresholds",
+      "threshold": "(inf, inf)",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.1,
+      "method": "C1_joint_product",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.1,
+      "method": "C2_joint_meta",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.1,
+      "method": "C_class",
+      "threshold": "{\"Banka hesab\\u0131\": Infinity, \"Bireysel kredi\": Infinity, \"Bor\\u00e7 tahsilat\\u0131\": Infinity, \"Konut kredisi\": Infinity, \"Kredi kart\\u0131\": Infinity, \"Kredi raporu\": Infinity, \"Para transferi\": Infinity, \"Ta\\u015f\\u0131t kredisi\": Infinity, \"\\u00d6\\u011frenci kredisi\": Infinity}",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.15,
+      "method": "A_product_only",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.15,
+      "method": "B_two_thresholds",
+      "threshold": "(0.53, 0.91)",
+      "val_B_coverage": 0.01992833113938862,
+      "val_B_ucb": 0.1497367380935273,
+      "test_all_coverage": 0.013042290708790458,
+      "test_all_error": 0.12390924956369982,
+      "test_2022_coverage": 0.015415488461187631,
+      "test_2022_error": 0.10059171597633136,
+      "test_2023_coverage": 0.016771488469601678,
+      "test_2023_error": 0.16304347826086957,
+      "test_2024_coverage": 0.010636363636363637,
+      "test_2024_error": 0.10256410256410256,
+      "test_2025_coverage": 0.009363636363636364,
+      "test_2025_error": 0.11650485436893204
+    },
+    {
+      "target": 0.15,
+      "method": "C1_joint_product",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.15,
+      "method": "C2_joint_meta",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.15,
+      "method": "C_class",
+      "threshold": "{\"Banka hesab\\u0131\": Infinity, \"Bireysel kredi\": Infinity, \"Bor\\u00e7 tahsilat\\u0131\": Infinity, \"Konut kredisi\": 0.745, \"Kredi kart\\u0131\": Infinity, \"Kredi raporu\": Infinity, \"Para transferi\": Infinity, \"Ta\\u015f\\u0131t kredisi\": Infinity, \"\\u00d6\\u011frenci kredisi\": Infinity}",
+      "val_B_coverage": 0.02941104773048608,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.011676605817817636,
+      "test_all_error": 0.1189083820662768,
+      "test_2022_coverage": 0.016236431633676912,
+      "test_2022_error": 0.11797752808988764,
+      "test_2023_coverage": 0.013216662109196973,
+      "test_2023_error": 0.16551724137931034,
+      "test_2024_coverage": 0.010363636363636363,
+      "test_2024_error": 0.08771929824561403,
+      "test_2025_coverage": 0.006909090909090909,
+      "test_2025_error": 0.07894736842105263
+    },
+    {
+      "target": 0.2,
+      "method": "A_product_only",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.2,
+      "method": "B_two_thresholds",
+      "threshold": "(0.57, 0.83)",
+      "val_B_coverage": 0.13419628492028668,
+      "val_B_ucb": 0.1969359199399529,
+      "test_all_coverage": 0.11947466654527246,
+      "test_all_error": 0.22880548675938273,
+      "test_2022_coverage": 0.11110097601021618,
+      "test_2022_error": 0.18472906403940886,
+      "test_2023_coverage": 0.11129340989882418,
+      "test_2023_error": 0.19983619983619982,
+      "test_2024_coverage": 0.11981818181818182,
+      "test_2024_error": 0.2268588770864947,
+      "test_2025_coverage": 0.13563636363636364,
+      "test_2025_error": 0.2902144772117963
+    },
+    {
+      "target": 0.2,
+      "method": "C1_joint_product",
+      "threshold": "0.805",
+      "val_B_coverage": 0.039064404465896346,
+      "val_B_ucb": 0.19741243036882616,
+      "test_all_coverage": 0.03530295443164747,
+      "test_all_error": 0.2540296582849774,
+      "test_2022_coverage": 0.032746510991516924,
+      "test_2022_error": 0.20612813370473537,
+      "test_2023_coverage": 0.030170449366511712,
+      "test_2023_error": 0.2175226586102719,
+      "test_2024_coverage": 0.03945454545454546,
+      "test_2024_error": 0.2534562211981567,
+      "test_2025_coverage": 0.03881818181818182,
+      "test_2025_error": 0.3231850117096019
+    },
+    {
+      "target": 0.2,
+      "method": "C2_joint_meta",
+      "threshold": "0.745",
+      "val_B_coverage": 0.1249573399639218,
+      "val_B_ucb": 0.19198209534653,
+      "test_all_coverage": 0.10586334046524332,
+      "test_all_error": 0.21371748011180391,
+      "test_2022_coverage": 0.10371248745781264,
+      "test_2022_error": 0.1802990325417766,
+      "test_2023_coverage": 0.10363686081487558,
+      "test_2023_error": 0.18293755496921724,
+      "test_2024_coverage": 0.1050909090909091,
+      "test_2024_error": 0.20847750865051903,
+      "test_2025_coverage": 0.111,
+      "test_2025_error": 0.2784602784602785
+    },
+    {
+      "target": 0.2,
+      "method": "C_class",
+      "threshold": "{\"Banka hesab\\u0131\": Infinity, \"Bireysel kredi\": Infinity, \"Bor\\u00e7 tahsilat\\u0131\": Infinity, \"Konut kredisi\": 0.67, \"Kredi kart\\u0131\": 0.815, \"Kredi raporu\": 0.845, \"Para transferi\": Infinity, \"Ta\\u015f\\u0131t kredisi\": Infinity, \"\\u00d6\\u011frenci kredisi\": Infinity}",
+      "val_B_coverage": 0.07466725171859002,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.04745754996130559,
+      "test_all_error": 0.19136690647482013,
+      "test_2022_coverage": 0.05427346529234699,
+      "test_2022_error": 0.16638655462184873,
+      "test_2023_coverage": 0.046486190866830736,
+      "test_2023_error": 0.17450980392156862,
+      "test_2024_coverage": 0.04863636363636364,
+      "test_2024_error": 0.18691588785046728,
+      "test_2025_coverage": 0.04045454545454545,
+      "test_2025_error": 0.24943820224719102
+    },
+    {
+      "target": 0.25,
+      "method": "A_product_only",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.25,
+      "method": "B_two_thresholds",
+      "threshold": "(0.55, 0.75)",
+      "val_B_coverage": 0.2109599726975769,
+      "val_B_ucb": 0.2493611458967446,
+      "test_all_coverage": 0.18484544999317157,
+      "test_all_error": 0.2609284570865657,
+      "test_2022_coverage": 0.17294536167107544,
+      "test_2022_error": 0.21729957805907174,
+      "test_2023_coverage": 0.17427764105368698,
+      "test_2023_error": 0.22646443514644352,
+      "test_2024_coverage": 0.18527272727272728,
+      "test_2024_error": 0.2634936211972522,
+      "test_2025_coverage": 0.20681818181818182,
+      "test_2025_error": 0.32395604395604394
+    },
+    {
+      "target": 0.25,
+      "method": "C1_joint_product",
+      "threshold": "0.715",
+      "val_B_coverage": 0.11350007313149042,
+      "val_B_ucb": 0.24257335158689197,
+      "test_all_coverage": 0.1329039013065052,
+      "test_all_error": 0.2825826340126734,
+      "test_2022_coverage": 0.11566177141293442,
+      "test_2022_error": 0.23738170347003154,
+      "test_2023_coverage": 0.11958800473976848,
+      "test_2023_error": 0.24314024390243902,
+      "test_2024_coverage": 0.13672727272727273,
+      "test_2024_error": 0.2845744680851064,
+      "test_2025_coverage": 0.15954545454545455,
+      "test_2025_error": 0.34301994301994304
+    },
+    {
+      "target": 0.25,
+      "method": "C2_joint_meta",
+      "threshold": "0.67",
+      "val_B_coverage": 0.194590707425284,
+      "val_B_ucb": 0.2274513554622821,
+      "test_all_coverage": 0.18666636318113533,
+      "test_all_error": 0.250213388611145,
+      "test_2022_coverage": 0.1722156344066405,
+      "test_2022_error": 0.2086864406779661,
+      "test_2023_coverage": 0.17673867468781332,
+      "test_2023_error": 0.22124806601340896,
+      "test_2024_coverage": 0.1880909090909091,
+      "test_2024_error": 0.2532624456259062,
+      "test_2025_coverage": 0.20954545454545453,
+      "test_2025_error": 0.30585683297180044
+    },
+    {
+      "target": 0.25,
+      "method": "C_class",
+      "threshold": "{\"Banka hesab\\u0131\": Infinity, \"Bireysel kredi\": Infinity, \"Bor\\u00e7 tahsilat\\u0131\": Infinity, \"Konut kredisi\": 0.59, \"Kredi kart\\u0131\": 0.67, \"Kredi raporu\": 0.675, \"Para transferi\": Infinity, \"Ta\\u015f\\u0131t kredisi\": Infinity, \"\\u00d6\\u011frenci kredisi\": 0.63}",
+      "val_B_coverage": 0.17853834527814344,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.1662721354759412,
+      "test_all_error": 0.25297741273100616,
+      "test_2022_coverage": 0.15743865730183343,
+      "test_2022_error": 0.20973348783314022,
+      "test_2023_coverage": 0.15732385379637226,
+      "test_2023_error": 0.21726535341830822,
+      "test_2024_coverage": 0.16736363636363635,
+      "test_2024_error": 0.25801195002715915,
+      "test_2025_coverage": 0.1829090909090909,
+      "test_2025_error": 0.31610337972166996
+    },
+    {
+      "target": 0.3,
+      "method": "A_product_only",
+      "threshold": "inf",
+      "val_B_coverage": 0.0,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.0,
+      "test_all_error": null,
+      "test_2022_coverage": 0.0,
+      "test_2022_error": null,
+      "test_2023_coverage": 0.0,
+      "test_2023_error": null,
+      "test_2024_coverage": 0.0,
+      "test_2024_error": null,
+      "test_2025_coverage": 0.0,
+      "test_2025_error": null
+    },
+    {
+      "target": 0.3,
+      "method": "B_two_thresholds",
+      "threshold": "(0.55, 0.67)",
+      "val_B_coverage": 0.3471308078591975,
+      "val_B_ucb": 0.29993182529178036,
+      "test_all_coverage": 0.3312923931351573,
+      "test_all_error": 0.31611130195809,
+      "test_2022_coverage": 0.3073063942351546,
+      "test_2022_error": 0.26981300089047194,
+      "test_2023_coverage": 0.321939659101267,
+      "test_2023_error": 0.2890713476783692,
+      "test_2024_coverage": 0.33590909090909093,
+      "test_2024_error": 0.32882273342354534,
+      "test_2025_coverage": 0.3599090909090909,
+      "test_2025_error": 0.36776963879767616
+    },
+    {
+      "target": 0.3,
+      "method": "C1_joint_product",
+      "threshold": "0.625",
+      "val_B_coverage": 0.21951635707669057,
+      "val_B_ucb": 0.29650370072989196,
+      "test_all_coverage": 0.26348613829835665,
+      "test_all_error": 0.3286973047684865,
+      "test_2022_coverage": 0.23533704278026088,
+      "test_2022_error": 0.28217054263565894,
+      "test_2023_coverage": 0.24865554644061616,
+      "test_2023_error": 0.2936217008797654,
+      "test_2024_coverage": 0.27836363636363637,
+      "test_2024_error": 0.3465055519268452,
+      "test_2025_coverage": 0.29145454545454547,
+      "test_2025_error": 0.3789769182782283
+    },
+    {
+      "target": 0.3,
+      "method": "C2_joint_meta",
+      "threshold": "0.59",
+      "val_B_coverage": 0.3624884208473502,
+      "val_B_ucb": 0.2979965318341807,
+      "test_all_coverage": 0.35673965493695087,
+      "test_all_error": 0.32150832642123395,
+      "test_2022_coverage": 0.3342150871111922,
+      "test_2022_error": 0.287117903930131,
+      "test_2023_coverage": 0.347005742411813,
+      "test_2023_error": 0.2910428158655109,
+      "test_2024_coverage": 0.3670909090909091,
+      "test_2024_error": 0.33605745418524025,
+      "test_2025_coverage": 0.3785454545454545,
+      "test_2025_error": 0.3655139289145053
+    },
+    {
+      "target": 0.3,
+      "method": "C_class",
+      "threshold": "{\"Banka hesab\\u0131\": Infinity, \"Bireysel kredi\": Infinity, \"Bor\\u00e7 tahsilat\\u0131\": 0.745, \"Konut kredisi\": 0.46, \"Kredi kart\\u0131\": 0.505, \"Kredi raporu\": 0.67, \"Para transferi\": Infinity, \"Ta\\u015f\\u0131t kredisi\": Infinity, \"\\u00d6\\u011frenci kredisi\": 0.59}",
+      "val_B_coverage": 0.23528838184388864,
+      "val_B_ucb": null,
+      "test_all_coverage": 0.20772067191696636,
+      "test_all_error": 0.2779969318430857,
+      "test_2022_coverage": 0.20131350907598286,
+      "test_2022_error": 0.2532850022655188,
+      "test_2023_coverage": 0.2011667122413636,
+      "test_2023_error": 0.24467603081105574,
+      "test_2024_coverage": 0.208,
+      "test_2024_error": 0.27797202797202797,
+      "test_2025_coverage": 0.22036363636363637,
+      "test_2025_error": 0.33085808580858084
+    }
+  ],
+  "top5pct_val_B_errors": {
+    "n_top": 4102,
+    "n_wrong": 567,
+    "product_wrong": 87,
+    "issue_wrong_product_right": 480,
+    "top_issue_confusions": [
+      {
+        "product": "Kredi raporu",
+        "true": "Incorrect information on your report",
+        "pred": "Improper use of your report",
+        "n": 97
+      },
+      {
+        "product": "Kredi raporu",
+        "true": "Problem with a company's investigation into an existing problem",
+        "pred": "Improper use of your report",
+        "n": 37
+      },
+      {
+        "product": "Kredi raporu",
+        "true": "Incorrect information on your report",
+        "pred": "Problem with a company's investigation into an existing problem",
+        "n": 35
+      },
+      {
+        "product": "Borç tahsilatı",
+        "true": "Attempts to collect debt not owed",
+        "pred": "Communication tactics",
+        "n": 33
+      },
+      {
+        "product": "Konut kredisi",
+        "true": "Closing on a mortgage",
+        "pred": "Applying for a mortgage or refinancing an existing mortgage",
+        "n": 21
+      },
+      {
+        "product": "Konut kredisi",
+        "true": "Trouble during payment process",
+        "pred": "Struggling to pay mortgage",
+        "n": 21
+      },
+      {
+        "product": "Banka hesabı",
+        "true": "Managing an account",
+        "pred": "Problem caused by your funds being low",
+        "n": 20
+      },
+      {
+        "product": "Banka hesabı",
+        "true": "Managing an account",
+        "pred": "Opening an account",
+        "n": 18
+      },
+      {
+        "product": "Borç tahsilatı",
+        "true": "Threatened to contact someone or share information improperly",
+        "pred": "Communication tactics",
+        "n": 18
+      },
+      {
+        "product": "Kredi kartı",
+        "true": "Other features, terms, or problems",
+        "pred": "Advertising and marketing, including promotional offers",
+        "n": 16
+      }
+    ]
+  },
+  "calibration": {
+    "val_B": {
+      "product_conf_vs_product_correct": 0.08516769710857358,
+      "product_conf_vs_joint_correct": 0.21674713460090955,
+      "naive_product_x_issue_vs_joint": 0.05459635714170397,
+      "C1_vs_joint": 0.007784267957429825,
+      "C2_vs_joint": 0.0060179806393523,
+      "mean_conf": {
+        "product": 0.7246087698210354,
+        "naive": 0.45341453907507445,
+        "C1": 0.5123306927670557,
+        "C2": 0.5120353927526348
+      },
+      "accuracy": {
+        "cascade_joint": 0.5078616352201258,
+        "joint_decode": 0.509202379211155,
+        "cascade_product": 0.8087977182974989,
+        "joint_decode_product": 0.798608063965677
+      },
+      "joint_decode_changes_product": 0.07910389547072302
+    },
+    "test": {
+      "product_conf_vs_product_correct": 0.10702207091249681,
+      "product_conf_vs_joint_correct": 0.2556332507859438,
+      "naive_product_x_issue_vs_joint": 0.03262191764349375,
+      "C1_vs_joint": 0.045473790338519046,
+      "C2_vs_joint": 0.024274237535766997,
+      "mean_conf": {
+        "product": 0.7435697009156839,
+        "naive": 0.4571409496772206,
+        "C1": 0.5328613960664083,
+        "C2": 0.5105432213474929
+      },
+      "accuracy": {
+        "cascade_joint": 0.4879364501297401,
+        "joint_decode": 0.4874129375882005,
+        "cascade_product": 0.8498884690672373,
+        "joint_decode_product": 0.8404197204898256
+      },
+      "joint_decode_changes_product": 0.05906587153457459
+    }
+  },
+  "per_class_most_confident": [
+    {
+      "split": "val_B",
+      "product": "Banka hesabı",
+      "n_pred": 7331,
+      "true_rows": 6192,
+      "top30_error": 0.26666666666666666,
+      "top30_ucb95": 0.42993393380629297,
+      "top100_error": 0.25,
+      "top100_ucb95": 0.33132155374566175,
+      "top300_error": 0.29,
+      "top300_ucb95": 0.33619205650841494,
+      "top1000_error": 0.302,
+      "top1000_ucb95": 0.3267942491081006
+    },
+    {
+      "split": "val_B",
+      "product": "Bireysel kredi",
+      "n_pred": 598,
+      "true_rows": 1225,
+      "top30_error": 0.23333333333333334,
+      "top30_ucb95": 0.3939474225223633,
+      "top100_error": 0.32,
+      "top100_ucb95": 0.4050825473793857,
+      "top300_error": 0.5166666666666667,
+      "top300_ucb95": 0.5655082211617486
+    },
+    {
+      "split": "val_B",
+      "product": "Borç tahsilatı",
+      "n_pred": 10773,
+      "true_rows": 15577,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.17,
+      "top100_ucb95": 0.24401675622436267,
+      "top300_error": 0.18,
+      "top300_ucb95": 0.2204708785916898,
+      "top1000_error": 0.231,
+      "top1000_ucb95": 0.2539967887179934
+    },
+    {
+      "split": "val_B",
+      "product": "Konut kredisi",
+      "n_pred": 7425,
+      "true_rows": 7007,
+      "top30_error": 0.06666666666666667,
+      "top30_ucb95": 0.19532604365492595,
+      "top100_error": 0.08,
+      "top100_ucb95": 0.13971711921304591,
+      "top300_error": 0.08,
+      "top300_ucb95": 0.11066419078421269,
+      "top1000_error": 0.086,
+      "top1000_ucb95": 0.10200676812671344
+    },
+    {
+      "split": "val_B",
+      "product": "Kredi kartı",
+      "n_pred": 6617,
+      "true_rows": 8058,
+      "top30_error": 0.13333333333333333,
+      "top30_ucb95": 0.2796151658934821,
+      "top100_error": 0.1,
+      "top100_ucb95": 0.16371762327581477,
+      "top300_error": 0.10666666666666667,
+      "top300_ucb95": 0.14061623424213543,
+      "top1000_error": 0.145,
+      "top1000_ucb95": 0.1645899117657066
+    },
+    {
+      "split": "val_B",
+      "product": "Kredi raporu",
+      "n_pred": 43406,
+      "true_rows": 37099,
+      "top30_error": 0.06666666666666667,
+      "top30_ucb95": 0.19532604365492595,
+      "top100_error": 0.18,
+      "top100_ucb95": 0.2551448808894621,
+      "top300_error": 0.15666666666666668,
+      "top300_ucb95": 0.19536991491998507,
+      "top1000_error": 0.148,
+      "top1000_ucb95": 0.16773868485085516
+    },
+    {
+      "split": "val_B",
+      "product": "Para transferi",
+      "n_pred": 3221,
+      "true_rows": 3774,
+      "top30_error": 0.16666666666666666,
+      "top30_ucb95": 0.31897118194731505,
+      "top100_error": 0.19,
+      "top100_ucb95": 0.2662047288865405,
+      "top300_error": 0.32666666666666666,
+      "top300_ucb95": 0.3740206657169537,
+      "top1000_error": 0.462,
+      "top1000_ucb95": 0.48849028321141846
+    },
+    {
+      "split": "val_B",
+      "product": "Taşıt kredisi",
+      "n_pred": 1625,
+      "true_rows": 2061,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.18,
+      "top100_ucb95": 0.2551448808894621,
+      "top300_error": 0.25333333333333335,
+      "top300_ucb95": 0.29802497853734927,
+      "top1000_error": 0.429,
+      "top1000_ucb95": 0.4553745104395632
+    },
+    {
+      "split": "val_B",
+      "product": "Öğrenci kredisi",
+      "n_pred": 1048,
+      "true_rows": 1051,
+      "top30_error": 0.03333333333333333,
+      "top30_ucb95": 0.14859606865911312,
+      "top100_error": 0.07,
+      "top100_ucb95": 0.12745801558297026,
+      "top300_error": 0.12333333333333334,
+      "top300_ucb95": 0.15903943715255797,
+      "top1000_error": 0.387,
+      "top1000_ucb95": 0.41305792497296
+    },
+    {
+      "split": "test",
+      "product": "Banka hesabı",
+      "n_pred": 3675,
+      "true_rows": 3457,
+      "top30_error": 0.23333333333333334,
+      "top30_ucb95": 0.3939474225223633,
+      "top100_error": 0.21,
+      "top100_ucb95": 0.2881349155406023,
+      "top300_error": 0.23333333333333334,
+      "top300_ucb95": 0.27704834381684634,
+      "top1000_error": 0.284,
+      "top1000_ucb95": 0.3084088671178534
+    },
+    {
+      "split": "test",
+      "product": "Bireysel kredi",
+      "n_pred": 275,
+      "true_rows": 563,
+      "top30_error": 0.3333333333333333,
+      "top30_ucb95": 0.49943869717595263,
+      "top100_error": 0.51,
+      "top100_ucb95": 0.5961349605812964
+    },
+    {
+      "split": "test",
+      "product": "Borç tahsilatı",
+      "n_pred": 3638,
+      "true_rows": 5170,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.14,
+      "top100_ucb95": 0.2101739253131604,
+      "top300_error": 0.18333333333333332,
+      "top300_ucb95": 0.22403765721820432,
+      "top1000_error": 0.348,
+      "top1000_ucb95": 0.3735865485982286
+    },
+    {
+      "split": "test",
+      "product": "Konut kredisi",
+      "n_pred": 1764,
+      "true_rows": 1630,
+      "top30_error": 0.06666666666666667,
+      "top30_ucb95": 0.19532604365492595,
+      "top100_error": 0.07,
+      "top100_ucb95": 0.12745801558297026,
+      "top300_error": 0.07666666666666666,
+      "top300_ucb95": 0.10686950711426674,
+      "top1000_error": 0.211,
+      "top1000_ucb95": 0.23334301797198276
+    },
+    {
+      "split": "test",
+      "product": "Kredi kartı",
+      "n_pred": 2897,
+      "true_rows": 3639,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.14,
+      "top100_ucb95": 0.2101739253131604,
+      "top300_error": 0.12,
+      "top300_ucb95": 0.15537026710682542,
+      "top1000_error": 0.214,
+      "top1000_ucb95": 0.23644575760764913
+    },
+    {
+      "split": "test",
+      "product": "Kredi raporu",
+      "n_pred": 28986,
+      "true_rows": 26188,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.1,
+      "top100_ucb95": 0.16371762327581477,
+      "top300_error": 0.18,
+      "top300_ucb95": 0.2204708785916898,
+      "top1000_error": 0.241,
+      "top1000_ucb95": 0.2642973220816013
+    },
+    {
+      "split": "test",
+      "product": "Para transferi",
+      "n_pred": 1283,
+      "true_rows": 1619,
+      "top30_error": 0.1,
+      "top30_ucb95": 0.23859785729325092,
+      "top100_error": 0.19,
+      "top100_ucb95": 0.2662047288865405,
+      "top300_error": 0.36666666666666664,
+      "top300_ucb95": 0.4149391889479394,
+      "top1000_error": 0.612,
+      "top1000_ucb95": 0.6375776944236671
+    },
+    {
+      "split": "test",
+      "product": "Taşıt kredisi",
+      "n_pred": 645,
+      "true_rows": 876,
+      "top30_error": 0.06666666666666667,
+      "top30_ucb95": 0.19532604365492595,
+      "top100_error": 0.21,
+      "top100_ucb95": 0.2881349155406023,
+      "top300_error": 0.35333333333333333,
+      "top300_ucb95": 0.4013382892381457
+    },
+    {
+      "split": "test",
+      "product": "Öğrenci kredisi",
+      "n_pred": 771,
+      "true_rows": 792,
+      "top30_error": 0.03333333333333333,
+      "top30_ucb95": 0.14859606865911312,
+      "top100_error": 0.06,
+      "top100_ucb95": 0.1149852556079209,
+      "top300_error": 0.09666666666666666,
+      "top300_ucb95": 0.129460694055819
+    }
+  ],
+  "support": {
+    "train_by_class": {
+      "Kredi raporu": 17288,
+      "Borç tahsilatı": 9054,
+      "Kredi kartı": 4749,
+      "Konut kredisi": 4319,
+      "Banka hesabı": 3010,
+      "Öğrenci kredisi": 2088,
+      "Taşıt kredisi": 1255,
+      "Para transferi": 1193,
+      "Bireysel kredi": 937
+    },
+    "val_B_by_class": {
+      "Kredi raporu": 37099,
+      "Borç tahsilatı": 15577,
+      "Kredi kartı": 8058,
+      "Konut kredisi": 7007,
+      "Banka hesabı": 6192,
+      "Para transferi": 3774,
+      "Taşıt kredisi": 2061,
+      "Bireysel kredi": 1225,
+      "Öğrenci kredisi": 1051
+    },
+    "test_by_class": {
+      "Kredi raporu": 26188,
+      "Borç tahsilatı": 5170,
+      "Kredi kartı": 3639,
+      "Banka hesabı": 3457,
+      "Konut kredisi": 1630,
+      "Para transferi": 1619,
+      "Taşıt kredisi": 876,
+      "Öğrenci kredisi": 792,
+      "Bireysel kredi": 563
+    }
+  },
+  "seconds_total": 721.6
+}

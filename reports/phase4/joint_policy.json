@@ -1,0 +1,7 @@
+{
+  "method": "C2_joint_meta",
+  "threshold": Infinity,
+  "max_error": 0.05,
+  "alpha": 0.05,
+  "selected_on": "val2021_full B"
+}
