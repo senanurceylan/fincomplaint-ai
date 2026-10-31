@@ -1,0 +1,1315 @@
+{
+  "settings": {
+    "data": "data/subset_v2.parquet",
+    "label_version": "v2",
+    "model": "reports/v2/baseline/model.joblib",
+    "max_error": 0.05,
+    "alpha": 0.05,
+    "min_n": 30,
+    "seed": 42,
+    "out": "reports/v2/class_thresholds",
+    "main_out": "reports/v2/decision_main"
+  },
+  "methods": {
+    "isotonic": {
+      "global_ucb": {
+        "thresholds": {
+          "Banka hesabı": 0.83,
+          "Bireysel kredi": 0.83,
+          "Borç tahsilatı": 0.83,
+          "Konut kredisi": 0.83,
+          "Kredi kartı": 0.83,
+          "Kredi raporu": 0.83,
+          "Para transferi": 0.83,
+          "Taşıt kredisi": 0.83,
+          "Öğrenci kredisi": 0.83
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.34923385625684056,
+          "auto_error": 0.038391224862888484,
+          "selective_macro_f1": 0.8964635766352047,
+          "human_review": 7135,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8194271481942715,
+              "auto_share_of_true": 0.16811955168119552,
+              "auto_predicted": 144,
+              "auto_error_of_predicted": 0.10416666666666667
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4463276836158192,
+              "auto_share_of_true": 0.12429378531073447,
+              "auto_predicted": 17,
+              "auto_error_of_predicted": 0.23529411764705882
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.6420047732696897,
+              "auto_share_of_true": 0.19236276849642006,
+              "auto_predicted": 338,
+              "auto_error_of_predicted": 0.01775147928994083
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9397201291711518,
+              "auto_share_of_true": 0.6393972012917115,
+              "auto_predicted": 606,
+              "auto_error_of_predicted": 0.024752475247524754
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7551594746716698,
+              "auto_share_of_true": 0.21575984990619138,
+              "auto_predicted": 220,
+              "auto_error_of_predicted": 0.045454545454545456
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8989554037766171,
+              "auto_share_of_true": 0.4519887505022097,
+              "auto_predicted": 2304,
+              "auto_error_of_predicted": 0.03342013888888889
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.732943469785575,
+              "auto_share_of_true": 0.24171539961013644,
+              "auto_predicted": 122,
+              "auto_error_of_predicted": 0.05737704918032787
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6102941176470589,
+              "auto_share_of_true": 0.15073529411764705,
+              "auto_predicted": 45,
+              "auto_error_of_predicted": 0.17777777777777778
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7099236641221374,
+              "auto_share_of_true": 0.22900763358778625,
+              "auto_predicted": 33,
+              "auto_error_of_predicted": 0.15151515151515152
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.3921791778576956,
+          "auto_error": 0.03586767266395821,
+          "selective_macro_f1": 0.887892025906949,
+          "human_review": 26704,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7894127856522997,
+              "auto_share_of_true": 0.17356089094590685,
+              "auto_predicted": 601,
+              "auto_error_of_predicted": 0.06988352745424292
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.413854351687389,
+              "auto_share_of_true": 0.12078152753108348,
+              "auto_predicted": 42,
+              "auto_error_of_predicted": 0.11904761904761904
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.6133462282398453,
+              "auto_share_of_true": 0.2218568665377176,
+              "auto_predicted": 924,
+              "auto_error_of_predicted": 0.044372294372294376
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.9159509202453988,
+              "auto_share_of_true": 0.6404907975460122,
+              "auto_predicted": 1074,
+              "auto_error_of_predicted": 0.04189944134078212
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7175048090134653,
+              "auto_share_of_true": 0.23632866172025283,
+              "auto_predicted": 759,
+              "auto_error_of_predicted": 0.04084321475625823
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.946234916755766,
+              "auto_share_of_true": 0.4931648083091492,
+              "auto_predicted": 13265,
+              "auto_error_of_predicted": 0.031209950998869206
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7473749227918468,
+              "auto_share_of_true": 0.14700432365657815,
+              "auto_predicted": 252,
+              "auto_error_of_predicted": 0.1388888888888889
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.6141552511415526,
+              "auto_share_of_true": 0.1495433789954338,
+              "auto_predicted": 99,
+              "auto_error_of_predicted": 0.030303030303030304
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.7297979797979798,
+              "auto_share_of_true": 0.2866161616161616,
+              "auto_predicted": 214,
+              "auto_error_of_predicted": 0.009345794392523364
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.41694791571650097,
+            "auto_error": 0.0266900021877051,
+            "selective_macro_f1": 0.8988245085298678,
+            "human_review": 6392
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.38747607328411265,
+            "auto_error": 0.03128675605739826,
+            "selective_macro_f1": 0.9032490432808183,
+            "human_review": 6720
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.3920909090909091,
+            "auto_error": 0.04080686297240899,
+            "selective_macro_f1": 0.8739200418284346,
+            "human_review": 6687
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.37227272727272726,
+            "auto_error": 0.04566544566544566,
+            "selective_macro_f1": 0.8700027889393029,
+            "human_review": 6905
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 144,
+          "Bireysel kredi": 17,
+          "Borç tahsilatı": 338,
+          "Konut kredisi": 606,
+          "Kredi kartı": 220,
+          "Kredi raporu": 2304,
+          "Para transferi": 122,
+          "Taşıt kredisi": 45,
+          "Öğrenci kredisi": 33
+        }
+      },
+      "class_ucb": {
+        "thresholds": {
+          "Banka hesabı": 1.0,
+          "Bireysel kredi": 1.0,
+          "Borç tahsilatı": 1.0,
+          "Konut kredisi": 1.0,
+          "Kredi kartı": 1.0,
+          "Kredi raporu": 0.84,
+          "Para transferi": 1.0,
+          "Taşıt kredisi": 1.0,
+          "Öğrenci kredisi": 1.0
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.20010944910616563,
+          "auto_error": 0.030537830446672742,
+          "selective_macro_f1": 0.12306179125202499,
+          "human_review": 8770,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8194271481942715,
+              "auto_share_of_true": 0.0024906600249066002,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4463276836158192,
+              "auto_share_of_true": 0.005649717514124294,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.6420047732696897,
+              "auto_share_of_true": 0.02100238663484487,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9397201291711518,
+              "auto_share_of_true": 0.002152852529601722,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7551594746716698,
+              "auto_share_of_true": 0.01125703564727955,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8989554037766171,
+              "auto_share_of_true": 0.42728003214142224,
+              "auto_predicted": 2194,
+              "auto_error_of_predicted": 0.030537830446672742
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.732943469785575,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6102941176470589,
+              "auto_share_of_true": 0.014705882352941176,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7099236641221374,
+              "auto_share_of_true": 0.015267175572519083,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.2839941730777985,
+          "auto_error": 0.029895006812535065,
+          "selective_macro_f1": 0.12310320979618404,
+          "human_review": 31457,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7894127856522997,
+              "auto_share_of_true": 0.0017356089094590686,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.413854351687389,
+              "auto_share_of_true": 0.028419182948490232,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.6133462282398453,
+              "auto_share_of_true": 0.03926499032882012,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.9159509202453988,
+              "auto_share_of_true": 0.0049079754601227,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7175048090134653,
+              "auto_share_of_true": 0.027480076944215445,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.946234916755766,
+              "auto_share_of_true": 0.462196425843898,
+              "auto_predicted": 12477,
+              "auto_error_of_predicted": 0.029895006812535065
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7473749227918468,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.6141552511415526,
+              "auto_share_of_true": 0.030821917808219176,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.7297979797979798,
+              "auto_share_of_true": 0.016414141414141416,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.29307671257867374,
+            "auto_error": 0.017117958294428883,
+            "selective_macro_f1": 0.1416238760454739,
+            "human_review": 7750
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.2687995624829095,
+            "auto_error": 0.025771447948457104,
+            "selective_macro_f1": 0.12336825833047063,
+            "human_review": 8022
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.2949090909090909,
+            "auto_error": 0.03514180024660912,
+            "selective_macro_f1": 0.12276435519297145,
+            "human_review": 7756
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.2791818181818182,
+            "auto_error": 0.04168023445131879,
+            "selective_macro_f1": 0.12233954107083472,
+            "human_review": 7929
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 0,
+          "Bireysel kredi": 0,
+          "Borç tahsilatı": 0,
+          "Konut kredisi": 0,
+          "Kredi kartı": 0,
+          "Kredi raporu": 2194,
+          "Para transferi": 0,
+          "Taşıt kredisi": 0,
+          "Öğrenci kredisi": 0
+        }
+      },
+      "class_empirical_UNSAFE": {
+        "thresholds": {
+          "Banka hesabı": 0.89,
+          "Bireysel kredi": 0.88,
+          "Borç tahsilatı": 0.75,
+          "Konut kredisi": 0.72,
+          "Kredi kartı": 0.76,
+          "Kredi raporu": 0.79,
+          "Para transferi": 0.88,
+          "Taşıt kredisi": 0.92,
+          "Öğrenci kredisi": 0.95
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.41216709230207954,
+          "auto_error": 0.049568488603673376,
+          "selective_macro_f1": 0.8101467597174802,
+          "human_review": 6445,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8194271481942715,
+              "auto_share_of_true": 0.0921544209215442,
+              "auto_predicted": 65,
+              "auto_error_of_predicted": 0.046153846153846156
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4463276836158192,
+              "auto_share_of_true": 0.11299435028248588,
+              "auto_predicted": 9,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.6420047732696897,
+              "auto_share_of_true": 0.27971360381861576,
+              "auto_predicted": 502,
+              "auto_error_of_predicted": 0.049800796812749
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9397201291711518,
+              "auto_share_of_true": 0.8320775026910656,
+              "auto_predicted": 808,
+              "auto_error_of_predicted": 0.04950495049504951
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7551594746716698,
+              "auto_share_of_true": 0.34803001876172607,
+              "auto_predicted": 363,
+              "auto_error_of_predicted": 0.049586776859504134
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8989554037766171,
+              "auto_share_of_true": 0.5188830855765367,
+              "auto_predicted": 2682,
+              "auto_error_of_predicted": 0.049962714392244596
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.732943469785575,
+              "auto_share_of_true": 0.16374269005847952,
+              "auto_predicted": 80,
+              "auto_error_of_predicted": 0.05
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6102941176470589,
+              "auto_share_of_true": 0.06985294117647059,
+              "auto_predicted": 6,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7099236641221374,
+              "auto_share_of_true": 0.06870229007633588,
+              "auto_predicted": 4,
+              "auto_error_of_predicted": 0.0
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.4541357490781627,
+          "auto_error": 0.042852846832397755,
+          "selective_macro_f1": 0.7236156278758555,
+          "human_review": 23982,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7894127856522997,
+              "auto_share_of_true": 0.09430141741394273,
+              "auto_predicted": 274,
+              "auto_error_of_predicted": 0.032846715328467155
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.413854351687389,
+              "auto_share_of_true": 0.12078152753108348,
+              "auto_predicted": 21,
+              "auto_error_of_predicted": 0.09523809523809523
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.6133462282398453,
+              "auto_share_of_true": 0.31025145067698257,
+              "auto_predicted": 1348,
+              "auto_error_of_predicted": 0.06899109792284866
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.9159509202453988,
+              "auto_share_of_true": 0.7944785276073619,
+              "auto_predicted": 1368,
+              "auto_error_of_predicted": 0.06652046783625731
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7175048090134653,
+              "auto_share_of_true": 0.36575982412750757,
+              "auto_predicted": 1242,
+              "auto_error_of_predicted": 0.06280193236714976
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.946234916755766,
+              "auto_share_of_true": 0.5759890025966091,
+              "auto_predicted": 15532,
+              "auto_error_of_predicted": 0.03637651300540819
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7473749227918468,
+              "auto_share_of_true": 0.09203211859172329,
+              "auto_predicted": 151,
+              "auto_error_of_predicted": 0.11258278145695365
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.6141552511415526,
+              "auto_share_of_true": 0.06621004566210045,
+              "auto_predicted": 5,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.7297979797979798,
+              "auto_share_of_true": 0.04671717171717172,
+              "auto_predicted": 11,
+              "auto_error_of_predicted": 0.0
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.4816199945270455,
+            "auto_error": 0.032196969696969696,
+            "selective_macro_f1": 0.755229527174716,
+            "human_review": 5683
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.4510983501959712,
+            "auto_error": 0.036775106082036775,
+            "selective_macro_f1": 0.7480709895939057,
+            "human_review": 6022
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.45945454545454545,
+            "auto_error": 0.050257222002374355,
+            "selective_macro_f1": 0.7242432711315206,
+            "human_review": 5946
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.4244545454545455,
+            "auto_error": 0.05333047761833369,
+            "selective_macro_f1": 0.6773205742035884,
+            "human_review": 6331
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 65,
+          "Bireysel kredi": 9,
+          "Borç tahsilatı": 502,
+          "Konut kredisi": 808,
+          "Kredi kartı": 363,
+          "Kredi raporu": 2682,
+          "Para transferi": 80,
+          "Taşıt kredisi": 6,
+          "Öğrenci kredisi": 4
+        }
+      }
+    },
+    "temperature": {
+      "global_ucb": {
+        "thresholds": {
+          "Banka hesabı": 0.99,
+          "Bireysel kredi": 0.99,
+          "Borç tahsilatı": 0.99,
+          "Konut kredisi": 0.99,
+          "Kredi kartı": 0.99,
+          "Kredi raporu": 0.99,
+          "Para transferi": 0.99,
+          "Taşıt kredisi": 0.99,
+          "Öğrenci kredisi": 0.99
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.11419190076614374,
+          "auto_error": 0.029552715654952075,
+          "selective_macro_f1": 0.9628605152476286,
+          "human_review": 9712,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8181818181818182,
+              "auto_share_of_true": 0.0460772104607721,
+              "auto_predicted": 37,
+              "auto_error_of_predicted": 0.02702702702702703
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4689265536723164,
+              "auto_share_of_true": 0.005649717514124294,
+              "auto_predicted": 1,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.7427207637231503,
+              "auto_share_of_true": 0.08305489260143198,
+              "auto_predicted": 151,
+              "auto_error_of_predicted": 0.019867549668874173
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9289558665231432,
+              "auto_share_of_true": 0.21205597416576966,
+              "auto_predicted": 203,
+              "auto_error_of_predicted": 0.029556650246305417
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7823639774859287,
+              "auto_share_of_true": 0.051594746716697934,
+              "auto_predicted": 57,
+              "auto_error_of_predicted": 0.03508771929824561
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8316593009240659,
+              "auto_share_of_true": 0.13840899959823222,
+              "auto_predicted": 700,
+              "auto_error_of_predicted": 0.027142857142857142
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.7348927875243665,
+              "auto_share_of_true": 0.08966861598440545,
+              "auto_predicted": 46,
+              "auto_error_of_predicted": 0.021739130434782608
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6985294117647058,
+              "auto_share_of_true": 0.05514705882352941,
+              "auto_predicted": 19,
+              "auto_error_of_predicted": 0.21052631578947367
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7709923664122137,
+              "auto_share_of_true": 0.2900763358778626,
+              "auto_predicted": 38,
+              "auto_error_of_predicted": 0.02631578947368421
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.11551418036145127,
+          "auto_error": 0.019901477832512317,
+          "selective_macro_f1": 0.9468423813860944,
+          "human_review": 38859,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7885449811975701,
+              "auto_share_of_true": 0.03991900491755858,
+              "auto_predicted": 138,
+              "auto_error_of_predicted": 0.028985507246376812
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.44582593250444047,
+              "auto_share_of_true": 0.007104795737122558,
+              "auto_predicted": 3,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.7276595744680852,
+              "auto_share_of_true": 0.07756286266924564,
+              "auto_predicted": 402,
+              "auto_error_of_predicted": 0.07960199004975124
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.8920245398773006,
+              "auto_share_of_true": 0.21411042944785277,
+              "auto_predicted": 357,
+              "auto_error_of_predicted": 0.025210084033613446
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7466336905743336,
+              "auto_share_of_true": 0.06128057158560044,
+              "auto_predicted": 214,
+              "auto_error_of_predicted": 0.018691588785046728
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.9036199786161601,
+              "auto_share_of_true": 0.14204979379868643,
+              "auto_predicted": 3711,
+              "auto_error_of_predicted": 0.010239827539746699
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7251389746757257,
+              "auto_share_of_true": 0.03644224830142063,
+              "auto_predicted": 62,
+              "auto_error_of_predicted": 0.08064516129032258
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.682648401826484,
+              "auto_share_of_true": 0.045662100456621,
+              "auto_predicted": 44,
+              "auto_error_of_predicted": 0.13636363636363635
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.8535353535353535,
+              "auto_share_of_true": 0.17803030303030304,
+              "auto_predicted": 144,
+              "auto_error_of_predicted": 0.020833333333333332
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.09687129435373529,
+            "auto_error": 0.010357815442561206,
+            "selective_macro_f1": 0.9877934264454589,
+            "human_review": 9901
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.0992616899097621,
+            "auto_error": 0.030303030303030304,
+            "selective_macro_f1": 0.9392800001374003,
+            "human_review": 9882
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.10727272727272727,
+            "auto_error": 0.02457627118644068,
+            "selective_macro_f1": 0.8437315771258327,
+            "human_review": 9820
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.15854545454545454,
+            "auto_error": 0.016055045871559634,
+            "selective_macro_f1": 0.9665425262189326,
+            "human_review": 9256
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 37,
+          "Bireysel kredi": 1,
+          "Borç tahsilatı": 151,
+          "Konut kredisi": 203,
+          "Kredi kartı": 57,
+          "Kredi raporu": 700,
+          "Para transferi": 46,
+          "Taşıt kredisi": 19,
+          "Öğrenci kredisi": 38
+        }
+      },
+      "class_ucb": {
+        "thresholds": {
+          "Banka hesabı": 1.0,
+          "Bireysel kredi": 1.0,
+          "Borç tahsilatı": 1.0,
+          "Konut kredisi": 1.0,
+          "Kredi kartı": 1.0,
+          "Kredi raporu": 0.98,
+          "Para transferi": 1.0,
+          "Taşıt kredisi": 1.0,
+          "Öğrenci kredisi": 1.0
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.10142283838015323,
+          "auto_error": 0.025179856115107913,
+          "selective_macro_f1": 0.24681238615664844,
+          "human_review": 9852,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8181818181818182,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4689265536723164,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.7427207637231503,
+              "auto_share_of_true": 0.011933174224343675,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9289558665231432,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7823639774859287,
+              "auto_share_of_true": 0.001876172607879925,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8316593009240659,
+              "auto_share_of_true": 0.21775813579750905,
+              "auto_predicted": 1112,
+              "auto_error_of_predicted": 0.025179856115107913
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.7348927875243665,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6985294117647058,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7709923664122137,
+              "auto_share_of_true": 0.007633587786259542,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.1418946601720763,
+          "auto_error": 0.014757779916586462,
+          "selective_macro_f1": 0.14179517961030566,
+          "human_review": 37700,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7885449811975701,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.44582593250444047,
+              "auto_share_of_true": 0.0053285968028419185,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.7276595744680852,
+              "auto_share_of_true": 0.01160541586073501,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.8920245398773006,
+              "auto_share_of_true": 0.0006134969325153375,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7466336905743336,
+              "auto_share_of_true": 0.005496015388843089,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.9036199786161601,
+              "auto_share_of_true": 0.23453490148159462,
+              "auto_predicted": 6234,
+              "auto_error_of_predicted": 0.014757779916586462
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7251389746757257,
+              "auto_share_of_true": 0.0,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.682648401826484,
+              "auto_share_of_true": 0.00684931506849315,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.8535353535353535,
+              "auto_share_of_true": 0.0025252525252525255,
+              "auto_predicted": 0,
+              "auto_error_of_predicted": null
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.11018881692967253,
+            "auto_error": 0.009105960264900662,
+            "selective_macro_f1": 0.3318087318087318,
+            "human_review": 9755
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.11922340716434236,
+            "auto_error": 0.010703363914373088,
+            "selective_macro_f1": 0.1657699205739175,
+            "human_review": 9663
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.13445454545454547,
+            "auto_error": 0.018931710615280595,
+            "selective_macro_f1": 0.2476109215017065,
+            "human_review": 9521
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.20354545454545456,
+            "auto_error": 0.017418490397498883,
+            "selective_macro_f1": 0.16520237290681083,
+            "human_review": 8761
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 0,
+          "Bireysel kredi": 0,
+          "Borç tahsilatı": 0,
+          "Konut kredisi": 0,
+          "Kredi kartı": 0,
+          "Kredi raporu": 1112,
+          "Para transferi": 0,
+          "Taşıt kredisi": 0,
+          "Öğrenci kredisi": 0
+        }
+      },
+      "class_empirical_UNSAFE": {
+        "thresholds": {
+          "Banka hesabı": 0.99,
+          "Bireysel kredi": 0.94,
+          "Borç tahsilatı": 0.97,
+          "Konut kredisi": 0.92,
+          "Kredi kartı": 0.97,
+          "Kredi raporu": 0.97,
+          "Para transferi": 0.98,
+          "Taşıt kredisi": 1.0,
+          "Öğrenci kredisi": 0.98
+        },
+        "valid_oof": {
+          "n": 10964,
+          "coverage": 0.25018241517694273,
+          "auto_error": 0.04921618665694495,
+          "selective_macro_f1": 0.9468519650885566,
+          "human_review": 8221,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 803,
+              "recall": 0.8181818181818182,
+              "auto_share_of_true": 0.0547945205479452,
+              "auto_predicted": 43,
+              "auto_error_of_predicted": 0.046511627906976744
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 177,
+              "recall": 0.4689265536723164,
+              "auto_share_of_true": 0.06779661016949153,
+              "auto_predicted": 12,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 2095,
+              "recall": 0.7427207637231503,
+              "auto_share_of_true": 0.23914081145584726,
+              "auto_predicted": 440,
+              "auto_error_of_predicted": 0.05
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 929,
+              "recall": 0.9289558665231432,
+              "auto_share_of_true": 0.5565123789020452,
+              "auto_predicted": 544,
+              "auto_error_of_predicted": 0.04963235294117647
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 1066,
+              "recall": 0.7823639774859287,
+              "auto_share_of_true": 0.1275797373358349,
+              "auto_predicted": 140,
+              "auto_error_of_predicted": 0.05
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 4978,
+              "recall": 0.8316593009240659,
+              "auto_share_of_true": 0.28565689031739655,
+              "auto_predicted": 1451,
+              "auto_error_of_predicted": 0.04962095106822881
+            },
+            {
+              "class": "Para transferi",
+              "support": 513,
+              "recall": 0.7348927875243665,
+              "auto_share_of_true": 0.12085769980506822,
+              "auto_predicted": 64,
+              "auto_error_of_predicted": 0.046875
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 272,
+              "recall": 0.6985294117647058,
+              "auto_share_of_true": 0.014705882352941176,
+              "auto_predicted": 3,
+              "auto_error_of_predicted": 0.0
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 131,
+              "recall": 0.7709923664122137,
+              "auto_share_of_true": 0.3435114503816794,
+              "auto_predicted": 46,
+              "auto_error_of_predicted": 0.043478260869565216
+            }
+          ]
+        },
+        "test": {
+          "n": 43934,
+          "coverage": 0.25422224245459096,
+          "auto_error": 0.031336735607485004,
+          "selective_macro_f1": 0.9054871323468602,
+          "human_review": 32765,
+          "per_class": [
+            {
+              "class": "Banka hesabı",
+              "support": 3457,
+              "recall": 0.7885449811975701,
+              "auto_share_of_true": 0.051200462829042524,
+              "auto_predicted": 166,
+              "auto_error_of_predicted": 0.03614457831325301
+            },
+            {
+              "class": "Bireysel kredi",
+              "support": 563,
+              "recall": 0.44582593250444047,
+              "auto_share_of_true": 0.046181172291296625,
+              "auto_predicted": 23,
+              "auto_error_of_predicted": 0.08695652173913043
+            },
+            {
+              "class": "Borç tahsilatı",
+              "support": 5170,
+              "recall": 0.7276595744680852,
+              "auto_share_of_true": 0.2241779497098646,
+              "auto_predicted": 1155,
+              "auto_error_of_predicted": 0.09437229437229437
+            },
+            {
+              "class": "Konut kredisi",
+              "support": 1630,
+              "recall": 0.8920245398773006,
+              "auto_share_of_true": 0.5257668711656441,
+              "auto_predicted": 904,
+              "auto_error_of_predicted": 0.05420353982300885
+            },
+            {
+              "class": "Kredi kartı",
+              "support": 3639,
+              "recall": 0.7466336905743336,
+              "auto_share_of_true": 0.15278922780983786,
+              "auto_predicted": 535,
+              "auto_error_of_predicted": 0.044859813084112146
+            },
+            {
+              "class": "Kredi raporu",
+              "support": 26188,
+              "recall": 0.9036199786161601,
+              "auto_share_of_true": 0.3087291889414999,
+              "auto_predicted": 8081,
+              "auto_error_of_predicted": 0.017819576785051354
+            },
+            {
+              "class": "Para transferi",
+              "support": 1619,
+              "recall": 0.7251389746757257,
+              "auto_share_of_true": 0.06053119209388511,
+              "auto_predicted": 102,
+              "auto_error_of_predicted": 0.09803921568627451
+            },
+            {
+              "class": "Taşıt kredisi",
+              "support": 876,
+              "recall": 0.682648401826484,
+              "auto_share_of_true": 0.026255707762557076,
+              "auto_predicted": 13,
+              "auto_error_of_predicted": 0.07692307692307693
+            },
+            {
+              "class": "Öğrenci kredisi",
+              "support": 792,
+              "recall": 0.8535353535353535,
+              "auto_share_of_true": 0.23737373737373738,
+              "auto_predicted": 190,
+              "auto_error_of_predicted": 0.02631578947368421
+            }
+          ]
+        },
+        "test_by_year": {
+          "2022": {
+            "n": 10963,
+            "coverage": 0.2236614065493022,
+            "auto_error": 0.02202283849918434,
+            "selective_macro_f1": 0.9556707207762712,
+            "human_review": 8511
+          },
+          "2023": {
+            "n": 10971,
+            "coverage": 0.23562118311913227,
+            "auto_error": 0.03288201160541586,
+            "selective_macro_f1": 0.9201447816089705,
+            "human_review": 8386
+          },
+          "2024": {
+            "n": 11000,
+            "coverage": 0.24381818181818182,
+            "auto_error": 0.03467561521252797,
+            "selective_macro_f1": 0.8189279283537305,
+            "human_review": 8318
+          },
+          "2025": {
+            "n": 11000,
+            "coverage": 0.31363636363636366,
+            "auto_error": 0.034202898550724635,
+            "selective_macro_f1": 0.8741552786846277,
+            "human_review": 7550
+          }
+        },
+        "valid_auto_n_per_class": {
+          "Banka hesabı": 43,
+          "Bireysel kredi": 12,
+          "Borç tahsilatı": 440,
+          "Konut kredisi": 544,
+          "Kredi kartı": 140,
+          "Kredi raporu": 1451,
+          "Para transferi": 64,
+          "Taşıt kredisi": 3,
+          "Öğrenci kredisi": 46
+        }
+      }
+    }
+  }
+}

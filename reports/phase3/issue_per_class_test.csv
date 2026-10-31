@@ -1,0 +1,71 @@
+product,issue,test_support,train_support,recall,precision
+Banka hesabı,Managing an account,1938,1483,0.693,0.7387
+Banka hesabı,Closing an account,507,373,0.6233,0.5653
+Banka hesabı,Problem with a lender or other company charging your account,452,321,0.5,0.4147
+Banka hesabı,Opening an account,283,308,0.6608,0.6585
+Banka hesabı,Problem caused by your funds being low,259,250,0.5792,0.6466
+Banka hesabı,Diğer,18,20,0.0,0.0
+Bireysel kredi,Diğer,173,219,0.5665,0.4495
+Bireysel kredi,Charged fees or interest you didn't expect,142,241,0.6127,0.5273
+Bireysel kredi,Problem when making payments,78,89,0.3462,0.4821
+Bireysel kredi,Struggling to pay your loan,63,143,0.3968,0.4464
+Bireysel kredi,Getting the loan,38,57,0.2105,0.3333
+Bireysel kredi,Problem with the payoff process at the end of the loan,35,83,0.1714,0.2727
+Bireysel kredi,Incorrect information on your report,27,32,0.2593,0.3889
+Bireysel kredi,Can't contact lender or servicer,7,40,0.1429,0.3333
+Borç tahsilatı,Attempts to collect debt not owed,2463,3971,0.6533,0.6879
+Borç tahsilatı,Written notification about debt,957,1658,0.5622,0.3859
+Borç tahsilatı,False statements or representation,667,943,0.2369,0.3198
+Borç tahsilatı,Took or threatened to take negative or legal action,529,961,0.3308,0.4137
+Borç tahsilatı,Communication tactics,454,1053,0.6035,0.6075
+Borç tahsilatı,Threatened to contact someone or share information improperly,100,227,0.28,0.56
+Konut kredisi,Trouble during payment process,830,1788,0.8133,0.8222
+Konut kredisi,Struggling to pay mortgage,397,1040,0.7557,0.6711
+Konut kredisi,Applying for a mortgage or refinancing an existing mortgage,198,527,0.5657,0.5864
+Konut kredisi,Closing on a mortgage,129,360,0.4341,0.5
+Konut kredisi,Incorrect information on your report,43,89,0.3721,0.3478
+Konut kredisi,Problem with a company's investigation into an existing problem,20,32,0.0,0.0
+Konut kredisi,Diğer,13,34,0.0,
+Kredi kartı,Problem with a purchase shown on your statement,918,1070,0.8279,0.7608
+Kredi kartı,"Other features, terms, or problems",437,569,0.3341,0.3914
+Kredi kartı,Getting a credit card,403,347,0.6998,0.6184
+Kredi kartı,Fees or interest,358,559,0.7263,0.6753
+Kredi kartı,Trouble using your card,296,259,0.6081,0.636
+Kredi kartı,Problem when making payments,256,373,0.4727,0.5284
+Kredi kartı,Closing your account,248,338,0.5685,0.5222
+Kredi kartı,"Advertising and marketing, including promotional offers",154,327,0.526,0.5
+Kredi kartı,Incorrect information on your report,153,133,0.4118,0.2877
+Kredi kartı,Problem with a purchase or transfer,116,115,0.2328,0.36
+Kredi kartı,Problem with a company's investigation into an existing problem,111,66,0.036,0.5
+Kredi kartı,Unexpected or other fees,56,72,0.0714,0.1429
+Kredi kartı,Diğer,49,310,0.1224,0.0583
+Kredi kartı,Problem getting a card or closing an account,45,73,0.1111,0.2778
+Kredi kartı,Struggling to pay your bill,39,88,0.4872,0.6129
+Kredi raporu,Incorrect information on your report,11604,9100,0.6859,0.5983
+Kredi raporu,Improper use of your report,7848,2034,0.3686,0.7034
+Kredi raporu,Problem with a company's investigation into an existing problem,6044,5046,0.5647,0.4148
+Kredi raporu,Unable to get your credit report or credit score,292,446,0.5137,0.5263
+Kredi raporu,Credit monitoring or identity theft protection services,213,271,0.0751,0.1702
+Kredi raporu,Problem with fraud alerts or security freezes,186,388,0.5269,0.5939
+Kredi raporu,Diğer,1,3,0.0,
+Para transferi,Other transaction problem,515,217,0.2214,0.4145
+Para transferi,Fraud or scam,486,350,0.7551,0.5578
+Para transferi,Unauthorized transactions or other transaction problem,165,115,0.3697,0.1753
+Para transferi,Diğer,141,108,0.1702,0.3692
+Para transferi,Money was not available when promised,109,200,0.4312,0.3456
+Para transferi,"Managing, opening, or closing your mobile wallet account",85,77,0.5529,0.3615
+Para transferi,Confusing or missing disclosures,51,35,0.0,0.0
+Para transferi,Other service problem,42,60,0.0,0.0
+Para transferi,Unexpected or other fees,25,31,0.04,1.0
+Taşıt kredisi,Managing the loan or lease,309,456,0.5631,0.635
+Taşıt kredisi,Struggling to pay your loan,201,225,0.592,0.6919
+Taşıt kredisi,Problems at the end of the loan or lease,145,224,0.6069,0.5466
+Taşıt kredisi,Getting a loan or lease,122,134,0.7213,0.5301
+Taşıt kredisi,Incorrect information on your report,51,88,0.3333,0.2099
+Taşıt kredisi,Problem with a company's investigation into an existing problem,26,57,0.0385,0.1667
+Taşıt kredisi,Diğer,22,71,0.1818,0.25
+Öğrenci kredisi,Dealing with your lender or servicer,573,1440,0.9581,0.7776
+Öğrenci kredisi,Struggling to repay your loan,121,517,0.281,0.5397
+Öğrenci kredisi,Diğer,42,26,0.0,
+Öğrenci kredisi,Incorrect information on your report,37,65,0.3514,0.5652
+Öğrenci kredisi,Getting a loan,19,40,0.0,

@@ -1,0 +1,772 @@
+{
+  "settings": {
+    "data": "data/subset_v2.parquet",
+    "label_version": "v2",
+    "policy": "reports/v2/decision_main/decision_policy.joblib",
+    "min_count": 30,
+    "max_features": 100000,
+    "out": "reports/phase3"
+  },
+  "taxonomy": {
+    "raw_issues": 151,
+    "harmonized_issues": 132,
+    "product_issue_pairs_raw": 208,
+    "product_issue_pairs_harmonized": 183,
+    "classes_per_product": {
+      "Banka hesabı": 10,
+      "Bireysel kredi": 9,
+      "Borç tahsilatı": 10,
+      "Konut kredisi": 11,
+      "Kredi kartı": 16,
+      "Kredi raporu": 7,
+      "Para transferi": 9,
+      "Taşıt kredisi": 7,
+      "Öğrenci kredisi": 5
+    },
+    "total_issue_classes": 84,
+    "unseen_in_train_raw": {
+      "valid": 0.0,
+      "test": 0.08000637319615787
+    },
+    "unseen_in_train_harmonized": {
+      "valid": 0.0,
+      "test": 0.0020940501661583285
+    },
+    "other_share": {
+      "train": 0.0180210967580252,
+      "valid": 0.009668004377964246,
+      "test": 0.010447489415942096
+    },
+    "other_share_test_by_product": {
+      "Banka hesabı": 0.005206826728377205,
+      "Bireysel kredi": 0.30728241563055064,
+      "Borç tahsilatı": 0.0,
+      "Konut kredisi": 0.007975460122699387,
+      "Kredi kartı": 0.013465237702665568,
+      "Kredi raporu": 3.81854284405071e-05,
+      "Para transferi": 0.08709079678814083,
+      "Taşıt kredisi": 0.02511415525114155,
+      "Öğrenci kredisi": 0.05303030303030303
+    },
+    "issue_counts_train": [
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Account opening, closing, or management",
+        "n": 124
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Closing an account",
+        "n": 373
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Deposits and withdrawals",
+        "n": 68
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Diğer",
+        "n": 20
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Making/receiving payments, sending money",
+        "n": 31
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Managing an account",
+        "n": 1483
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Opening an account",
+        "n": 308
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Problem caused by your funds being low",
+        "n": 250
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Problem with a lender or other company charging your account",
+        "n": 321
+      },
+      {
+        "label": "Banka hesabı",
+        "issue_y": "Using a debit or ATM card",
+        "n": 32
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Can't contact lender or servicer",
+        "n": 40
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Charged fees or interest you didn't expect",
+        "n": 241
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Diğer",
+        "n": 219
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Getting the loan",
+        "n": 57
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Incorrect information on your report",
+        "n": 32
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Managing the loan or lease",
+        "n": 33
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Problem when making payments",
+        "n": 89
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Problem with the payoff process at the end of the loan",
+        "n": 83
+      },
+      {
+        "label": "Bireysel kredi",
+        "issue_y": "Struggling to pay your loan",
+        "n": 143
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Attempts to collect debt not owed",
+        "n": 3971
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Communication tactics",
+        "n": 1053
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Disclosure verification of debt",
+        "n": 146
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "False statements or representation",
+        "n": 943
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Improper contact or sharing of info",
+        "n": 54
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Taking/threatening an illegal action",
+        "n": 41
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Threatened to contact someone or share information improperly",
+        "n": 227
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Took or threatened to take negative or legal action",
+        "n": 961
+      },
+      {
+        "label": "Borç tahsilatı",
+        "issue_y": "Written notification about debt",
+        "n": 1658
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Application, originator, mortgage broker",
+        "n": 56
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Applying for a mortgage or refinancing an existing mortgage",
+        "n": 527
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Closing on a mortgage",
+        "n": 360
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Diğer",
+        "n": 34
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Incorrect information on your report",
+        "n": 89
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Loan modification,collection,foreclosure",
+        "n": 128
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Loan servicing, payments, escrow account",
+        "n": 233
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Problem with a company's investigation into an existing problem",
+        "n": 32
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Settlement process and costs",
+        "n": 32
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Struggling to pay mortgage",
+        "n": 1040
+      },
+      {
+        "label": "Konut kredisi",
+        "issue_y": "Trouble during payment process",
+        "n": 1788
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Advertising and marketing, including promotional offers",
+        "n": 327
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Billing disputes",
+        "n": 50
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Closing your account",
+        "n": 338
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Diğer",
+        "n": 310
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Fees or interest",
+        "n": 559
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Getting a credit card",
+        "n": 347
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Incorrect information on your report",
+        "n": 133
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Other features, terms, or problems",
+        "n": 569
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Problem getting a card or closing an account",
+        "n": 73
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Problem when making payments",
+        "n": 373
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Problem with a company's investigation into an existing problem",
+        "n": 66
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Problem with a purchase or transfer",
+        "n": 115
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Problem with a purchase shown on your statement",
+        "n": 1070
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Struggling to pay your bill",
+        "n": 88
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Trouble using your card",
+        "n": 259
+      },
+      {
+        "label": "Kredi kartı",
+        "issue_y": "Unexpected or other fees",
+        "n": 72
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Credit monitoring or identity theft protection services",
+        "n": 271
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Diğer",
+        "n": 3
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Improper use of your report",
+        "n": 2034
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Incorrect information on your report",
+        "n": 9100
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Problem with a company's investigation into an existing problem",
+        "n": 5046
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Problem with fraud alerts or security freezes",
+        "n": 388
+      },
+      {
+        "label": "Kredi raporu",
+        "issue_y": "Unable to get your credit report or credit score",
+        "n": 446
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Confusing or missing disclosures",
+        "n": 35
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Diğer",
+        "n": 108
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Fraud or scam",
+        "n": 350
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Managing, opening, or closing your mobile wallet account",
+        "n": 77
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Money was not available when promised",
+        "n": 200
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Other service problem",
+        "n": 60
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Other transaction problem",
+        "n": 217
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Unauthorized transactions or other transaction problem",
+        "n": 115
+      },
+      {
+        "label": "Para transferi",
+        "issue_y": "Unexpected or other fees",
+        "n": 31
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Diğer",
+        "n": 71
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Getting a loan or lease",
+        "n": 134
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Incorrect information on your report",
+        "n": 88
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Managing the loan or lease",
+        "n": 456
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Problem with a company's investigation into an existing problem",
+        "n": 57
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Problems at the end of the loan or lease",
+        "n": 224
+      },
+      {
+        "label": "Taşıt kredisi",
+        "issue_y": "Struggling to pay your loan",
+        "n": 225
+      },
+      {
+        "label": "Öğrenci kredisi",
+        "issue_y": "Dealing with your lender or servicer",
+        "n": 1440
+      },
+      {
+        "label": "Öğrenci kredisi",
+        "issue_y": "Diğer",
+        "n": 26
+      },
+      {
+        "label": "Öğrenci kredisi",
+        "issue_y": "Getting a loan",
+        "n": 40
+      },
+      {
+        "label": "Öğrenci kredisi",
+        "issue_y": "Incorrect information on your report",
+        "n": 65
+      },
+      {
+        "label": "Öğrenci kredisi",
+        "issue_y": "Struggling to repay your loan",
+        "n": 517
+      }
+    ]
+  },
+  "stage2_train_seconds": 133.6,
+  "flat_train_seconds": 385.8,
+  "valid": {
+    "rows": 10964,
+    "majority_given_true_product": {
+      "issue": {
+        "accuracy": 0.4725465158701204,
+        "macro_f1": 0.10186094089276053
+      },
+      "joint": {
+        "accuracy": 0.4725465158701204,
+        "macro_f1": 0.07687200311160261
+      }
+    },
+    "stage2_given_true_product": {
+      "issue": {
+        "accuracy": 0.6163808828894564,
+        "macro_f1": 0.4640668416244472
+      },
+      "joint": {
+        "accuracy": 0.6163808828894564,
+        "macro_f1": 0.4048139934370072
+      },
+      "by_year": {
+        "2021": {
+          "accuracy": 0.6163808828894564,
+          "macro_f1": 0.4640668416244472
+        }
+      }
+    },
+    "stage2_per_product": {
+      "Banka hesabı": {
+        "rows": 803,
+        "n_classes": 10,
+        "accuracy": 0.638854296388543,
+        "macro_f1": 0.4205305833009262,
+        "majority_accuracy": 0.5529265255292652
+      },
+      "Bireysel kredi": {
+        "rows": 177,
+        "n_classes": 9,
+        "accuracy": 0.4858757062146893,
+        "macro_f1": 0.3915565040893295,
+        "majority_accuracy": 0.22598870056497175
+      },
+      "Borç tahsilatı": {
+        "rows": 2095,
+        "n_classes": 10,
+        "accuracy": 0.6023866348448688,
+        "macro_f1": 0.4210812920333747,
+        "majority_accuracy": 0.5116945107398568
+      },
+      "Konut kredisi": {
+        "rows": 929,
+        "n_classes": 11,
+        "accuracy": 0.7179763186221744,
+        "macro_f1": 0.39375378848238446,
+        "majority_accuracy": 0.45532831001076424
+      },
+      "Kredi kartı": {
+        "rows": 1066,
+        "n_classes": 16,
+        "accuracy": 0.6069418386491557,
+        "macro_f1": 0.430389947122962,
+        "majority_accuracy": 0.2673545966228893
+      },
+      "Kredi raporu": {
+        "rows": 4978,
+        "n_classes": 7,
+        "accuracy": 0.6231418240257132,
+        "macro_f1": 0.572227185129821,
+        "majority_accuracy": 0.5146645239051828
+      },
+      "Para transferi": {
+        "rows": 513,
+        "n_classes": 9,
+        "accuracy": 0.43859649122807015,
+        "macro_f1": 0.27113107836036354,
+        "majority_accuracy": 0.341130604288499
+      },
+      "Taşıt kredisi": {
+        "rows": 272,
+        "n_classes": 7,
+        "accuracy": 0.6066176470588235,
+        "macro_f1": 0.4277594053642676,
+        "majority_accuracy": 0.33455882352941174
+      },
+      "Öğrenci kredisi": {
+        "rows": 131,
+        "n_classes": 5,
+        "accuracy": 0.6946564885496184,
+        "macro_f1": 0.32982683982683986,
+        "majority_accuracy": 0.6793893129770993
+      }
+    },
+    "two_stage": {
+      "product": {
+        "accuracy": 0.8166727471725648,
+        "macro_f1": 0.7503495068019953
+      },
+      "joint": {
+        "accuracy": 0.5105800802626779,
+        "macro_f1": 0.30241528904318193
+      },
+      "joint_by_year": {
+        "2021": {
+          "accuracy": 0.5105800802626779,
+          "macro_f1": 0.30241528904318193
+        }
+      },
+      "issue_correct_given_product_correct": 0.6251954433772615,
+      "auto_route_product": {
+        "coverage": 0.35114921561473916,
+        "product_error": 0.035844155844155845,
+        "joint_accuracy_on_auto": 0.6184415584415585
+      }
+    },
+    "flat": {
+      "joint": {
+        "accuracy": 0.48677489967165266,
+        "macro_f1": 0.2785421464451183
+      },
+      "joint_by_year": {
+        "2021": {
+          "accuracy": 0.48677489967165266,
+          "macro_f1": 0.2785421464451183
+        }
+      },
+      "product_from_joint": {
+        "accuracy": 0.7779095220722364,
+        "macro_f1": 0.7030626316981926
+      }
+    }
+  },
+  "test": {
+    "rows": 43934,
+    "majority_given_true_product": {
+      "issue": {
+        "accuracy": 0.4384531342468248,
+        "macro_f1": 0.10146638481657798
+      },
+      "joint": {
+        "accuracy": 0.4384531342468248,
+        "macro_f1": 0.07544663333656881
+      }
+    },
+    "stage2_given_true_product": {
+      "issue": {
+        "accuracy": 0.5644375654390676,
+        "macro_f1": 0.42080257330749826
+      },
+      "joint": {
+        "accuracy": 0.5644375654390676,
+        "macro_f1": 0.36218306914090603
+      },
+      "by_year": {
+        "2022": {
+          "accuracy": 0.5737480616619538,
+          "macro_f1": 0.4416729883362421
+        },
+        "2023": {
+          "accuracy": 0.5748792270531401,
+          "macro_f1": 0.4195698671989899
+        },
+        "2024": {
+          "accuracy": 0.5660909090909091,
+          "macro_f1": 0.4315485222678529
+        },
+        "2025": {
+          "accuracy": 0.5430909090909091,
+          "macro_f1": 0.414120141031755
+        }
+      }
+    },
+    "stage2_per_product": {
+      "Banka hesabı": {
+        "rows": 3457,
+        "n_classes": 10,
+        "accuracy": 0.6427538328030084,
+        "macro_f1": 0.4331375787613931,
+        "majority_accuracy": 0.5606016777552791
+      },
+      "Bireysel kredi": {
+        "rows": 563,
+        "n_classes": 9,
+        "accuracy": 0.46003552397868563,
+        "macro_f1": 0.31898990017350715,
+        "majority_accuracy": 0.2522202486678508
+      },
+      "Borç tahsilatı": {
+        "rows": 5170,
+        "n_classes": 10,
+        "accuracy": 0.5381044487427467,
+        "macro_f1": 0.3433124295843003,
+        "majority_accuracy": 0.47640232108317215
+      },
+      "Konut kredisi": {
+        "rows": 1630,
+        "n_classes": 11,
+        "accuracy": 0.7110429447852761,
+        "macro_f1": 0.325411450280373,
+        "majority_accuracy": 0.50920245398773
+      },
+      "Kredi kartı": {
+        "rows": 3639,
+        "n_classes": 16,
+        "accuracy": 0.5768068150590822,
+        "macro_f1": 0.41680430559018533,
+        "majority_accuracy": 0.2522671063478978
+      },
+      "Kredi raporu": {
+        "rows": 26188,
+        "n_classes": 7,
+        "accuracy": 0.5547960898121277,
+        "macro_f1": 0.397669310042063,
+        "majority_accuracy": 0.4431037116236444
+      },
+      "Para transferi": {
+        "rows": 1619,
+        "n_classes": 9,
+        "accuracy": 0.40827671402100063,
+        "macro_f1": 0.25542758978354796,
+        "majority_accuracy": 0.30018529956763434
+      },
+      "Taşıt kredisi": {
+        "rows": 876,
+        "n_classes": 7,
+        "accuracy": 0.5605022831050228,
+        "macro_f1": 0.42169411567197285,
+        "majority_accuracy": 0.3527397260273973
+      },
+      "Öğrenci kredisi": {
+        "rows": 792,
+        "n_classes": 5,
+        "accuracy": 0.7525252525252525,
+        "macro_f1": 0.3322763481433638,
+        "majority_accuracy": 0.7234848484848485
+      }
+    },
+    "two_stage": {
+      "product": {
+        "accuracy": 0.8499795147266354,
+        "macro_f1": 0.7396819609279492
+      },
+      "joint": {
+        "accuracy": 0.48789092730004097,
+        "macro_f1": 0.26473359535487134
+      },
+      "joint_by_year": {
+        "2022": {
+          "accuracy": 0.4981300738848855,
+          "macro_f1": 0.28890173162639615
+        },
+        "2023": {
+          "accuracy": 0.49886063257679336,
+          "macro_f1": 0.2757745110567598
+        },
+        "2024": {
+          "accuracy": 0.49363636363636365,
+          "macro_f1": 0.26974210441222035
+        },
+        "2025": {
+          "accuracy": 0.461,
+          "macro_f1": 0.2542350810678157
+        }
+      },
+      "issue_correct_given_product_correct": 0.5740031598960983,
+      "auto_route_product": {
+        "coverage": 0.3921791778576956,
+        "product_error": 0.03586767266395821,
+        "joint_accuracy_on_auto": 0.55937318630296
+      }
+    },
+    "flat": {
+      "joint": {
+        "accuracy": 0.47357399735967587,
+        "macro_f1": 0.24169460458965794
+      },
+      "joint_by_year": {
+        "2022": {
+          "accuracy": 0.49548481255130894,
+          "macro_f1": 0.2705707855252011
+        },
+        "2023": {
+          "accuracy": 0.48473247652903106,
+          "macro_f1": 0.26073891603551563
+        },
+        "2024": {
+          "accuracy": 0.4699090909090909,
+          "macro_f1": 0.24364931745239699
+        },
+        "2025": {
+          "accuracy": 0.44427272727272726,
+          "macro_f1": 0.2316071991331914
+        }
+      },
+      "product_from_joint": {
+        "accuracy": 0.8235307506714618,
+        "macro_f1": 0.7102103439710427
+      }
+    }
+  },
+  "seconds_total": 607.8
+}

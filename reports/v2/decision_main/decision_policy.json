@@ -1,0 +1,9 @@
+{
+  "threshold": 0.83,
+  "method": "isotonic",
+  "threshold_rule": "conservative_ucb (global)",
+  "max_error": 0.05,
+  "model": "reports/v2/baseline/model.joblib",
+  "selected_on": "validation 2021 (5-fold OOF)",
+  "decision": "Sena, 31 Ekim 2026: ana yöntem isotonic; temperature karşılaştırma modeli"
+}

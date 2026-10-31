@@ -31,7 +31,7 @@ python scripts/phase2_calibration.py     # 4 kalibrasyon yöntemi, eşik seçimi
 
 ```python
 from fincomplaint.decision import DecisionPolicy
-policy = DecisionPolicy.load("reports/v2/phase2/decision_policy.joblib")
+policy = DecisionPolicy.load("reports/v2/decision_main/decision_policy.joblib")  # isotonic, eşik 0,83
 policy.decide(["My car loan servicer charged me a late fee although I paid on time"])
 # -> label, confidence, decision (AUTO_ROUTE veya HUMAN_REVIEW)
 ```
@@ -46,6 +46,24 @@ python scripts/train_baseline.py         # -> reports/v2/baseline
 python scripts/validate_phase1.py        # -> reports/v2/validation
 python scripts/phase2_calibration.py     # önceden tanımlı seçim ölçütü -> reports/v2/phase2
 python scripts/compare_versions.py       # v1 ↔ v2 -> reports/v2/comparison_v1_v2.json
+```
+
+## Kalibrasyon kararı ve sınıf başına eşik deneyi
+
+Ana yöntem isotonic (global temkinli eşik 0,83), temperature karşılaştırma modeli. Sınıf başına eşik yalnızca deney:
+[reports/v2/class_thresholds/SINIF_ESIK_DENEYI.md](reports/v2/class_thresholds/SINIF_ESIK_DENEYI.md).
+Git geçmişi incelemesi: [reports/GIT_GECMISI_INCELEME.md](reports/GIT_GECMISI_INCELEME.md).
+
+```bash
+python scripts/class_threshold_experiment.py   # -> reports/v2/class_thresholds, ana politika reports/v2/decision_main
+```
+
+## Aşama 3: Sorun (Issue) ve iki aşamalı sınıflandırma
+
+Sonuçlar: [reports/phase3/ASAMA3_SONUCLAR.md](reports/phase3/ASAMA3_SONUCLAR.md)
+
+```bash
+python scripts/phase3_issue.py           # sorun uyumlaştırma, ürün -> sorun modeli, düz model karşılaştırması
 ```
 
 Ölçülenler:

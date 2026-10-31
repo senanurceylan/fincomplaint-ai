@@ -57,3 +57,42 @@ def threshold_ucb(confidence: np.ndarray, correct: np.ndarray, max_error: float,
         if upper <= max_error:
             chosen = min(chosen, float(thr))
     return chosen
+
+
+def class_thresholds_ucb(confidence: np.ndarray, pred: np.ndarray, correct: np.ndarray, n_classes: int,
+                         max_error: float, alpha: float = 0.05, grid: np.ndarray | None = None,
+                         min_n: int = 30) -> np.ndarray:
+    """Deneysel: tahmin edilen her sınıf için ayrı temkinli eşik.
+
+    Sınıf c için eşik, c olarak tahmin edilip eşiği geçen doğrulama kayıtlarında hatanın Clopper-Pearson üst
+    sınırının <= max_error olduğu en düşük değerdir. Bonferroni düzeltmesi sınıf × eşik testlerinin tamamına
+    uygulanır. Eşiği geçen kayıt sayısı min_n'den azsa o eşik kabul edilmez; hiçbir eşik uygun değilse sınıfın
+    eşiği 1,0 olur (o sınıf hiç otomatik yönlendirilmez). Böylece az örnekli sınıflarda yanlış güven oluşmaz.
+    """
+    from scipy.stats import beta
+
+    grid = np.round(np.arange(0.99, 0.0, -0.01), 2) if grid is None else np.asarray(grid)
+    level = 1 - alpha / (len(grid) * n_classes)
+    out = np.ones(n_classes)
+    for c in range(n_classes):
+        is_c = pred == c
+        for thr in grid:
+            auto = is_c & (confidence >= thr)
+            n, k = int(auto.sum()), int((~correct[auto]).sum())
+            if n < min_n:
+                continue
+            upper = 1.0 if k == n else float(beta.ppf(level, k + 1, n - k))
+            if upper <= max_error:
+                out[c] = min(out[c], float(thr))
+    return out
+
+
+def class_thresholds_empirical(confidence: np.ndarray, pred: np.ndarray, correct: np.ndarray, n_classes: int,
+                               max_error: float) -> np.ndarray:
+    """Karşılaştırma için güvencesiz sürüm: her sınıfta gözlenen hata <= max_error olan en düşük eşik."""
+    out = np.ones(n_classes)
+    for c in range(n_classes):
+        is_c = pred == c
+        if is_c.any():
+            out[c] = threshold_for_error(confidence[is_c], correct[is_c], max_error)
+    return out

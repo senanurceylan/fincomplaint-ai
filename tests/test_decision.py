@@ -89,3 +89,21 @@ def test_threshold_one_sends_everything_to_review(trained):
     model, valid = trained
     policy = DecisionPolicy(fit_calibrator(model, None, None, "none"), threshold=1.01)
     assert (policy.decide(valid["narrative"])["decision"] == HUMAN_REVIEW).all()
+
+
+def test_class_thresholds_protect_small_classes():
+    from fincomplaint.metrics import class_thresholds_empirical, class_thresholds_ucb
+
+    rng = np.random.default_rng(1)
+    n = 20000
+    pred = np.where(rng.uniform(size=n) < 0.995, 0, 1)          # sınıf 1 çok az örnekli
+    conf = rng.uniform(0.3, 1, n)
+    correct = rng.uniform(size=n) < conf
+    correct[pred == 1] = True                                   # az örnekli sınıf gözlemde hatasız
+    ucb = class_thresholds_ucb(conf, pred, correct, 2, 0.05, min_n=200)
+    emp = class_thresholds_empirical(conf, pred, correct, 2, 0.05)
+    assert ucb[1] == 1.0                                        # ~100 kayıtla güvence verilmez
+    assert emp[1] < 0.5                                         # güvencesiz sürüm yanlış güven veriyor
+    assert ucb[0] < 1.0
+    auto = conf >= ucb[pred]
+    assert (~correct[auto]).mean() <= 0.05
