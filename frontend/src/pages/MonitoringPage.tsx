@@ -16,7 +16,7 @@ import { useModelInfo } from "../api/queries";
 import { ErrorBox, Spinner } from "../components/Feedback";
 import { PageHeader } from "../components/Layout";
 import { Card, Stat } from "../components/ui";
-import research from "../data/research-results.json";
+import research from "../content/research-results.json";
 import { fmtDec2, fmtDec3, fmtNum, fmtPct } from "../lib/format";
 
 const R = research;

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "frontend" / "src" / "data" / "research-results.json"
+OUT = ROOT / "frontend" / "src" / "content" / "research-results.json"
 
 
 def test_research_json_is_up_to_date_with_reports():
@@ -27,3 +27,13 @@ def test_research_json_keeps_scientific_scope():
     assert [r["year"] for r in d["product_policy"]["by_year"]] == ["2022", "2023", "2024", "2025"]
     for src in d["sources"]:
         assert (ROOT / src["path"]).is_file()
+
+
+def test_frontend_sources_are_not_gitignored():
+    """Kök .gitignore'daki data/ kuralı bir kez frontend kaynaklarını dışarıda bırakmıştı; tekrarlanmasın."""
+    files = [p.relative_to(ROOT).as_posix() for p in (ROOT / "frontend" / "src").rglob("*") if p.is_file()]
+    r = subprocess.run(["git", "check-ignore", "--no-index", *files], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode == 128:
+        import pytest
+        pytest.skip("git deposu değil")
+    assert r.stdout.strip() == "", f"frontend/src altında gitignore'a takılan dosyalar: {r.stdout}"

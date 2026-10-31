@@ -54,7 +54,7 @@ GitHub Actions'ta `frontend` işi bu dört adımı çalıştırır (`.github/wor
 | Dashboard | hepsi | `/model/info`; uzman/admin: `/queues`; intake/admin: `/complaints/mine` |
 | Şikâyet Analizi | hepsi (kaydetme: intake/admin) | `POST /analyze`, `POST /complaints` |
 | Uzman İnceleme | expert, admin | `/review/product-queue`, `/queues`, `/queues/{ürün}`, `/complaints/{id}`, `/complaints/{id}/issue-suggestions`, `POST /complaints/{id}/product`, `POST /complaints/{id}/issue`, `/complaints/{id}/history` |
-| Model İzleme | hepsi | `/model/info` + statik `frontend/src/data/research-results.json` |
+| Model İzleme | hepsi | `/model/info` + statik `frontend/src/content/research-results.json` |
 
 Aşama 6'da backend'e eklenenler (testleri `tests/test_api.py`):
 - `GET /me`: tokenın kullanıcı adı ve rolü. Arayüz yalnızca görünümü seçer, yetkiyi her uç nokta yine kendisi denetler.
@@ -74,7 +74,7 @@ Aşama 6'da backend'e eklenenler (testleri `tests/test_api.py`):
   `tests/test_research_json.py`, JSON raporlardan farklılaşırsa CI'ı kırar. Raporlar değişince:
   `python scripts/build_research_json.py`.
 - Aşama 4'ün %5 ortak hata hedefinin sağlanamadığı ayrı, kırmızı bir bölümde gösterilir.
-- Analiz ekranındaki örnek metinler elle yazılmıştır (`frontend/src/data/demoTexts.ts`); gerçek şikâyet ya da ölçüm değildir.
+- Analiz ekranındaki örnek metinler elle yazılmıştır (`frontend/src/content/demoTexts.ts`); gerçek şikâyet ya da ölçüm değildir.
 
 ## Güvenlik
 

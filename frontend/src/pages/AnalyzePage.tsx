@@ -7,7 +7,7 @@ import { ErrorBox } from "../components/Feedback";
 import { IssueSuggestionList } from "../components/IssueSuggestions";
 import { PageHeader } from "../components/Layout";
 import { Button, Card, ConfidenceBar, DecisionBadge, StatusBadge } from "../components/ui";
-import { DEMO_TEXTS } from "../data/demoTexts";
+import { DEMO_TEXTS } from "../content/demoTexts";
 import { fmtDec2, fmtPct } from "../lib/format";
 import { MAX_CHARS, MAX_REF, validateNarrative } from "../lib/validation";
 

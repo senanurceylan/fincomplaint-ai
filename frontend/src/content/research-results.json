@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "kind": "OFFLINE_EXPERIMENT",
+  "generated_by": "scripts/build_research_json.py",
+  "disclaimer": "Çevrimdışı deney sonuçları: CFPB alt kümesi, eğitim 2017–2020, eşik seçimi yalnızca 2021 doğrulamasında, test 2022–2025 hiçbir seçimde kullanılmadı. Canlı operasyon verisi değildir.",
+  "sources": [
+    {
+      "path": "reports/v2/baseline/metrics.json",
+      "sha256": "2c0e42d5130066349c14e9fe8846c5128722f3f9530416e2badb9808f8e05d29"
+    },
+    {
+      "path": "reports/phase3/phase3_results.json",
+      "sha256": "6cb75177eccd52415efa32663111c8e973d528c85e600dcc88bf0bfff245d6cb"
+    },
+    {
+      "path": "reports/phase4/phase4_results.json",
+      "sha256": "0099bddd2c3f0776eda354910f0552a02342dfaa09a3da06934985d99ef45291"
+    },
+    {
+      "path": "reports/phase5/phase5_eval.json",
+      "sha256": "7cc19d1c254a98ab7ea2439dde378729f894e7612d5dcc8c2c562cc28d3eea80"
+    },
+    {
+      "path": "reports/phase5/issue_topk_by_product_test.csv",
+      "sha256": "da3140b9a8961a3c1ed8199a07e4b94bcf13bf80803877f1a78235c7e4ca3b0f"
+    }
+  ],
+  "reports": [
+    {
+      "title": "Aşama 1",
+      "path": "reports/ASAMA1_SONUCLAR.md"
+    },
+    {
+      "title": "Aşama 2",
+      "path": "reports/ASAMA2_SONUCLAR.md"
+    },
+    {
+      "title": "Etiket v2",
+      "path": "reports/v2/ETIKET_V2_SONUCLAR.md"
+    },
+    {
+      "title": "Eşik kararı",
+      "path": "reports/v2/class_thresholds/SINIF_ESIK_DENEYI.md"
+    },
+    {
+      "title": "Aşama 3",
+      "path": "reports/phase3/ASAMA3_SONUCLAR.md"
+    },
+    {
+      "title": "Aşama 4",
+      "path": "reports/phase4/ASAMA4_SONUCLAR.md"
+    },
+    {
+      "title": "Aşama 5",
+      "path": "reports/phase5/ASAMA5_SONUCLAR.md"
+    }
+  ],
+  "dataset": {
+    "label_version": "v2",
+    "train_rows": 43893,
+    "test_rows": 43934,
+    "train_years": "2017–2020",
+    "validation_year": "2021",
+    "test_years": "2022–2025"
+  },
+  "phase1_product_model": {
+    "model": "TF-IDF + Lojistik Regresyon (kalibrasyonsuz), veri v2",
+    "time_split": {
+      "accuracy": 0.8427,
+      "macro_f1": 0.7405,
+      "ece": 0.0625
+    },
+    "random_split": {
+      "accuracy": 0.8297,
+      "macro_f1": 0.7648,
+      "ece": 0.0524
+    },
+    "accuracy_by_year": [
+      {
+        "year": "2022",
+        "accuracy": 0.8487
+      },
+      {
+        "year": "2023",
+        "accuracy": 0.8451
+      },
+      {
+        "year": "2024",
+        "accuracy": 0.8443
+      },
+      {
+        "year": "2025",
+        "accuracy": 0.8326
+      }
+    ],
+    "per_class": [
+      {
+        "product": "Kredi raporu",
+        "precision": 0.9281,
+        "recall": 0.9036,
+        "f1": 0.9157,
+        "support": 26188
+      },
+      {
+        "product": "Konut kredisi",
+        "precision": 0.8356,
+        "recall": 0.892,
+        "f1": 0.8629,
+        "support": 1630
+      },
+      {
+        "product": "Öğrenci kredisi",
+        "precision": 0.7461,
+        "recall": 0.8535,
+        "f1": 0.7962,
+        "support": 792
+      },
+      {
+        "product": "Banka hesabı",
+        "precision": 0.789,
+        "recall": 0.7885,
+        "f1": 0.7888,
+        "support": 3457
+      },
+      {
+        "product": "Kredi kartı",
+        "precision": 0.7241,
+        "recall": 0.7466,
+        "f1": 0.7352,
+        "support": 3639
+      },
+      {
+        "product": "Para transferi",
+        "precision": 0.7269,
+        "recall": 0.7251,
+        "f1": 0.726,
+        "support": 1619
+      },
+      {
+        "product": "Borç tahsilatı",
+        "precision": 0.6788,
+        "recall": 0.7277,
+        "f1": 0.7024,
+        "support": 5170
+      },
+      {
+        "product": "Taşıt kredisi",
+        "precision": 0.6321,
+        "recall": 0.6826,
+        "f1": 0.6564,
+        "support": 876
+      },
+      {
+        "product": "Bireysel kredi",
+        "precision": 0.5207,
+        "recall": 0.4458,
+        "f1": 0.4804,
+        "support": 563
+      }
+    ]
+  },
+  "product_policy": {
+    "scope": "Yalnızca ürün sınıflandırması. Eşik ve %5 hedefi sorun önerileri için geçerli değildir.",
+    "method": "isotonic (Aşama 2-3)",
+    "threshold": 0.83,
+    "target_error": 0.05,
+    "meaning": "Güven ≥ eşik ise şikâyet yalnızca ürün kuyruğuna otomatik atanır; sorunu yine uzman seçer.",
+    "test_all": {
+      "split": "all",
+      "rows": 43934,
+      "auto_share": 0.3922,
+      "auto_count": 17230,
+      "product_error_in_auto": 0.0359,
+      "product_error_ci95": [
+        0.0331,
+        0.0388
+      ],
+      "product_review_load": 26704,
+      "issue_review_load": 43934
+    },
+    "by_year": [
+      {
+        "year": "2022",
+        "split": "2022",
+        "rows": 10963,
+        "auto_share": 0.4169,
+        "auto_count": 4571,
+        "product_error_in_auto": 0.0267,
+        "product_error_ci95": [
+          0.0222,
+          0.0318
+        ],
+        "product_review_load": 6392,
+        "issue_review_load": 10963
+      },
+      {
+        "year": "2023",
+        "split": "2023",
+        "rows": 10971,
+        "auto_share": 0.3875,
+        "auto_count": 4251,
+        "product_error_in_auto": 0.0313,
+        "product_error_ci95": [
+          0.0263,
+          0.037
+        ],
+        "product_review_load": 6720,
+        "issue_review_load": 10971
+      },
+      {
+        "year": "2024",
+        "split": "2024",
+        "rows": 11000,
+        "auto_share": 0.3921,
+        "auto_count": 4313,
+        "product_error_in_auto": 0.0408,
+        "product_error_ci95": [
+          0.0351,
+          0.0471
+        ],
+        "product_review_load": 6687,
+        "issue_review_load": 11000
+      },
+      {
+        "year": "2025",
+        "split": "2025",
+        "rows": 11000,
+        "auto_share": 0.3723,
+        "auto_count": 4095,
+        "product_error_in_auto": 0.0457,
+        "product_error_ci95": [
+          0.0395,
+          0.0525
+        ],
+        "product_review_load": 6905,
+        "issue_review_load": 11000
+      }
+    ],
+    "val_B": {
+      "split": "val_B",
+      "rows": 76602,
+      "auto_share": 0.3553,
+      "auto_count": 27218,
+      "product_error_in_auto": 0.0413,
+      "product_error_ci95": [
+        0.0389,
+        0.0437
+      ],
+      "product_review_load": 49384,
+      "issue_review_load": 76602
+    }
+  },
+  "issue_suggestions": {
+    "scope": "Top-1/Top-3 isabeti: uzmanın seçtiği sorunun önerilen ilk 1/3 içinde olma oranı. Öneri skorları kalibre olasılık değildir; sorun hiçbir zaman otomatik atanmaz.",
+    "issue_classes_total": 84,
+    "test_all": {
+      "split": "all",
+      "rows": 43934,
+      "true_product_top1": 0.5644,
+      "true_product_top3": 0.9288,
+      "pred_product_top1": 0.4879,
+      "pred_product_top3": 0.8024
+    },
+    "by_year": [
+      {
+        "year": "2022",
+        "split": "2022",
+        "rows": 10963,
+        "true_product_top1": 0.5737,
+        "true_product_top3": 0.9414,
+        "pred_product_top1": 0.4981,
+        "pred_product_top3": 0.818
+      },
+      {
+        "year": "2023",
+        "split": "2023",
+        "rows": 10971,
+        "true_product_top1": 0.5749,
+        "true_product_top3": 0.9301,
+        "pred_product_top1": 0.4989,
+        "pred_product_top3": 0.8061
+      },
+      {
+        "year": "2024",
+        "split": "2024",
+        "rows": 11000,
+        "true_product_top1": 0.5661,
+        "true_product_top3": 0.9353,
+        "pred_product_top1": 0.4936,
+        "pred_product_top3": 0.815
+      },
+      {
+        "year": "2025",
+        "split": "2025",
+        "rows": 11000,
+        "true_product_top1": 0.5431,
+        "true_product_top3": 0.9085,
+        "pred_product_top1": 0.461,
+        "pred_product_top3": 0.7704
+      }
+    ],
+    "by_group": [
+      {
+        "group": "Ürün kuyruğuna otomatik atanan",
+        "rows": 17230,
+        "true_product_top1": 0.5757,
+        "true_product_top3": 0.9595,
+        "pred_product_top1": 0.5594,
+        "pred_product_top3": 0.9308
+      },
+      {
+        "group": "Ürünü uzmana giden",
+        "rows": 26704,
+        "true_product_top1": 0.5571,
+        "true_product_top3": 0.909,
+        "pred_product_top1": 0.4418,
+        "pred_product_top3": 0.7195
+      }
+    ],
+    "per_product": [
+      {
+        "product": "Kredi raporu",
+        "rows": 26188,
+        "issue_classes": 7,
+        "true_product_top1": 0.5548,
+        "true_product_top3": 0.9745
+      },
+      {
+        "product": "Banka hesabı",
+        "rows": 3457,
+        "issue_classes": 10,
+        "true_product_top1": 0.6428,
+        "true_product_top3": 0.9531
+      },
+      {
+        "product": "Öğrenci kredisi",
+        "rows": 792,
+        "issue_classes": 5,
+        "true_product_top1": 0.7525,
+        "true_product_top3": 0.9482
+      },
+      {
+        "product": "Konut kredisi",
+        "rows": 1630,
+        "issue_classes": 11,
+        "true_product_top1": 0.711,
+        "true_product_top3": 0.9233
+      },
+      {
+        "product": "Taşıt kredisi",
+        "rows": 876,
+        "issue_classes": 7,
+        "true_product_top1": 0.5605,
+        "true_product_top3": 0.879
+      },
+      {
+        "product": "Borç tahsilatı",
+        "rows": 5170,
+        "issue_classes": 10,
+        "true_product_top1": 0.5381,
+        "true_product_top3": 0.8631
+      },
+      {
+        "product": "Kredi kartı",
+        "rows": 3639,
+        "issue_classes": 16,
+        "true_product_top1": 0.5768,
+        "true_product_top3": 0.8046
+      },
+      {
+        "product": "Bireysel kredi",
+        "rows": 563,
+        "issue_classes": 9,
+        "true_product_top1": 0.46,
+        "true_product_top3": 0.7993
+      },
+      {
+        "product": "Para transferi",
+        "rows": 1619,
+        "issue_classes": 9,
+        "true_product_top1": 0.4083,
+        "true_product_top3": 0.6955
+      }
+    ]
+  },
+  "phase3_issue_model": {
+    "given_true_product": {
+      "accuracy": 0.5644,
+      "macro_f1": 0.4208
+    },
+    "majority_baseline": {
+      "accuracy": 0.4385,
+      "macro_f1": 0.1015
+    },
+    "by_year": [
+      {
+        "year": "2022",
+        "issue_accuracy": 0.5737,
+        "joint_accuracy": 0.4981
+      },
+      {
+        "year": "2023",
+        "issue_accuracy": 0.5749,
+        "joint_accuracy": 0.4989
+      },
+      {
+        "year": "2024",
+        "issue_accuracy": 0.5661,
+        "joint_accuracy": 0.4936
+      },
+      {
+        "year": "2025",
+        "issue_accuracy": 0.5431,
+        "joint_accuracy": 0.461
+      }
+    ],
+    "joint_accuracy_all": 0.4879
+  },
+  "phase4_joint_target": {
+    "target_error": 0.05,
+    "achieved": false,
+    "conclusion": "%5 ortak (ürün + sorun) hata hedefi 2021 doğrulamasında (VAL-B) hiçbir yöntemle sağlanamadı. Ürün + sorun çifti otomatikleştirilmiyor; sorunu her zaman uzman seçiyor.",
+    "selection_val_B": [
+      {
+        "method": "A: yalnız ürün güveni",
+        "auto_share_val_B": 0.0,
+        "n_auto": 0,
+        "threshold_found": false
+      },
+      {
+        "method": "B: ürün ve sorun için iki eşik",
+        "auto_share_val_B": 0.0,
+        "n_auto": 0,
+        "threshold_found": false
+      },
+      {
+        "method": "C1: ortak çarpım",
+        "auto_share_val_B": 0.0,
+        "n_auto": 0,
+        "threshold_found": false
+      },
+      {
+        "method": "C2: ortak meta-model",
+        "auto_share_val_B": 0.0,
+        "n_auto": 0,
+        "threshold_found": false
+      },
+      {
+        "method": "C sınıf: ürün başına eşik",
+        "auto_share_val_B": 0.0,
+        "n_auto": 0,
+        "threshold_found": false
+      }
+    ],
+    "val_B_rows": 82044,
+    "most_confident_error_val_B": [
+      {
+        "method": "A ürün güveni",
+        "top_30": 0.4667,
+        "top_100": 0.41,
+        "top_1000": 0.367,
+        "top_5pct": 0.3645
+      },
+      {
+        "method": "B güveni (ürün × sorun)",
+        "top_30": 0.2333,
+        "top_100": 0.15,
+        "top_1000": 0.121,
+        "top_5pct": 0.1482
+      },
+      {
+        "method": "C1",
+        "top_30": 0.2667,
+        "top_100": 0.12,
+        "top_1000": 0.152,
+        "top_5pct": 0.1848
+      },
+      {
+        "method": "C2",
+        "top_30": 0.1,
+        "top_100": 0.12,
+        "top_1000": 0.114,
+        "top_5pct": 0.1382
+      }
+    ],
+    "top5pct_errors": {
+      "n_top": 4102,
+      "n_wrong": 567,
+      "product_wrong": 87,
+      "issue_wrong_product_right": 480
+    },
+    "old_product_policy_by_year": [
+      {
+        "year": "2022",
+        "auto_share": 0.4169,
+        "joint_error": 0.4459,
+        "product_error": 0.0267
+      },
+      {
+        "year": "2023",
+        "auto_share": 0.3875,
+        "joint_error": 0.4213,
+        "product_error": 0.0313
+      },
+      {
+        "year": "2024",
+        "auto_share": 0.3921,
+        "joint_error": 0.4382,
+        "product_error": 0.0408
+      },
+      {
+        "year": "2025",
+        "auto_share": 0.3723,
+        "joint_error": 0.4574,
+        "product_error": 0.0457
+      }
+    ],
+    "old_product_policy_all": {
+      "auto_share": 0.3922,
+      "joint_error": 0.4406,
+      "product_error": 0.0359
+    }
+  },
+  "recalibration_experiment": {
+    "used_in_backend": false,
+    "note": "Ayrı deney: genişletilmiş 2021 ile yeniden kalibrasyon. Backend 0,83 baseline'ı kullanıyor.",
+    "threshold": 0.81,
+    "by_year": [
+      {
+        "year": "2022",
+        "baseline_auto_share": 0.4169,
+        "baseline_error": 0.0267,
+        "recal_auto_share": 0.4547,
+        "recal_error": 0.0291
+      },
+      {
+        "year": "2023",
+        "baseline_auto_share": 0.3875,
+        "baseline_error": 0.0313,
+        "recal_auto_share": 0.4261,
+        "recal_error": 0.0332
+      },
+      {
+        "year": "2024",
+        "baseline_auto_share": 0.3921,
+        "baseline_error": 0.0408,
+        "recal_auto_share": 0.4291,
+        "recal_error": 0.0422
+      },
+      {
+        "year": "2025",
+        "baseline_auto_share": 0.3723,
+        "baseline_error": 0.0457,
+        "recal_auto_share": 0.402,
+        "recal_error": 0.0484
+      }
+    ]
+  }
+}

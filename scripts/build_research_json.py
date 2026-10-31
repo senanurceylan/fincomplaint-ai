@@ -4,7 +4,7 @@ Bu dosyadaki her sayı `reports/` altındaki kayıtlı deney çıktılarından o
 Bunlar ÇEVRİMDIŞI deney sonuçlarıdır (CFPB test 2022–2025). Canlı operasyon verisi değildir ve arayüzde
 ayrı gösterilir.
 
-Çalıştır:  python scripts/build_research_json.py            # frontend/src/data/research-results.json yazar
+Çalıştır:  python scripts/build_research_json.py            # frontend/src/content/research-results.json yazar
            python scripts/build_research_json.py --check    # dosya güncel değilse 1 ile çıkar (CI'da pytest yapar)
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "frontend" / "src" / "data" / "research-results.json"
+OUT = ROOT / "frontend" / "src" / "content" / "research-results.json"
 SCHEMA_VERSION = 1
 YEARS = ["2022", "2023", "2024", "2025"]
 

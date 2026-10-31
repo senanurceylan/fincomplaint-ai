@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import research from "../data/research-results.json";
+import research from "../content/research-results.json";
 import { renderApp } from "../test/render";
 
 describe("Model İzleme", () => {
