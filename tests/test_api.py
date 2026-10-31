@@ -205,3 +205,39 @@ def test_queue_pagination_and_completed_filter(api):
     open_ = api.client.get("/queues/Kredi kartı", headers=api.h("uzman")).json()
     all_ = api.client.get("/queues/Kredi kartı", params={"include_completed": True}, headers=api.h("uzman")).json()
     assert len(open_) == 2 and len(all_) == 3
+
+
+# ------------------------------------------------------------------ Aşama 6: arayüz için eklenen uç noktalar
+
+def test_me_returns_identity_without_token_hash(api):
+    r = api.client.get("/me", headers=api.h("uzman"))
+    assert r.status_code == 200
+    assert r.json() == {"id": r.json()["id"], "username": "uzman", "role": "expert"}
+    assert api.client.get("/me", headers=api.h("giris")).json()["role"] == "intake"
+    assert api.client.get("/me").status_code == 401
+    assert api.client.get("/me", headers={"Authorization": "Bearer yanlis"}).status_code == 401
+
+
+def test_my_complaints_lists_only_own_submissions_without_text(api):
+    a = submit(api, CARD).json()["id"]
+    b = submit(api, AMBIG).json()["id"]
+    submit(api, REPORT, who="giris2")
+    r = api.client.get("/complaints/mine", headers=api.h("giris"))
+    assert r.status_code == 200
+    rows = r.json()
+    assert [x["id"] for x in rows] == [b, a]                                  # en yenisi önce
+    assert all("narrative" not in x for x in rows)
+    assert [x["id"] for x in api.client.get("/complaints/mine", params={"limit": 1},
+                                            headers=api.h("giris")).json()] == [b]
+    assert len(api.client.get("/complaints/mine", headers=api.h("giris2")).json()) == 1
+    # uzman şikâyet göndermediği için bu listeye erişmez
+    assert api.client.get("/complaints/mine", headers=api.h("uzman")).status_code == 403
+    assert api.client.get("/complaints/mine").status_code == 401
+
+
+def test_history_includes_actor_usernames(api):
+    cid = submit(api, AMBIG).json()["id"]
+    api.client.post(f"/complaints/{cid}/product", json={"product": "Kredi kartı"}, headers=api.h("uzman"))
+    h = api.client.get(f"/complaints/{cid}/history", headers=api.h("uzman")).json()
+    assert set(h["actors"].values()) == {"giris", "uzman"}
+    assert h["actors"][str(h["reviews"][0]["reviewer_id"])] == "uzman"

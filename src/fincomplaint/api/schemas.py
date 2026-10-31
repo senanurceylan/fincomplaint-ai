@@ -113,6 +113,16 @@ class HistoryOut(BaseModel):
     predictions: list[PredictionOut]
     reviews: list[ReviewOut]
     events: list[EventOut]
+    actors: dict[int, str] = Field(default_factory=dict,
+                                   description="Geçmişte geçen kullanıcı kimliği -> kullanıcı adı (yalnızca expert/admin)")
+
+
+class MeOut(BaseModel):
+    """Oturumdaki kullanıcı. Arayüz rol bazlı görünüm için kullanır; yetki kararı her uç noktada backend'dedir."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    username: str
+    role: str
 
 
 class UserIn(BaseModel):
