@@ -142,7 +142,7 @@ modeller), elle yazılmış metinlerle gönderildi. Kurulum: [docs/BACKEND_KURUL
 |---|---|
 | `python -m pytest -q` (SQLite, yerel gerçek modellerle) | 65 geçti |
 | `TEST_DATABASE_URL=postgresql+psycopg://… python -m pytest -q` (PostgreSQL 16.15) | 65 geçti |
-| GitHub Actions: SQLite + PostgreSQL 16 servisi | commit sonrası doğrulandı |
+| GitHub Actions: SQLite + PostgreSQL 16 servisi | başarılı (f04df38, run 41212106373) |
 
 API testleri (`tests/test_api.py`, 15 test):
 - Yetki: token yok/yanlış/pasif → 401; rol dışı işlem → 403; intake başkasının kaydını göremez, metni göremez.
