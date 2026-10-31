@@ -80,6 +80,22 @@ Sonuç: ürün + sorun çiftinde %5 hata hedefi 2021 doğrulamasında hiçbir y�
 politika tüm şikâyetleri uzmana gönderiyor. En iyi kalibre edilen ortak güven C2 (meta-model): testte ECE 0,024.
 Eski ürün politikasının otomatik yönlendirdiği kayıtlarda ortak hata %44,1.
 
+## Aşama 5: Kademeli insan denetimli sistem ve backend (FastAPI + PostgreSQL)
+
+Sonuçlar: [reports/phase5/ASAMA5_SONUCLAR.md](reports/phase5/ASAMA5_SONUCLAR.md) ·
+Kurulum: [docs/BACKEND_KURULUM.md](docs/BACKEND_KURULUM.md) ·
+Örnek istekler: [reports/phase5/API_ORNEKLERI.md](reports/phase5/API_ORNEKLERI.md)
+
+Ürün güveni eşiği geçerse şikâyet yalnızca ürün kuyruğuna otomatik atanır; geçmezse ürünü uzman belirler. Sorunu her
+zaman uzman seçer, model Top-3 önerir. Uzman ürünü değiştirirse öneriler yeni ürüne göre yeniden hesaplanır.
+Eşik ve %5 hedefi yalnızca ürün hatası içindir.
+
+```bash
+python scripts/export_models.py          # models/ + SHA256 manifest (GitHub'a gitmez)
+python scripts/phase5_cascade_eval.py    # Top-1/Top-3, ürün kuyruğu, ayrı yeniden kalibrasyon deneyi
+uvicorn fincomplaint.api.main:app        # PYTHONPATH=src, FINCOMPLAINT_DATABASE_URL, FINCOMPLAINT_MODEL_DIR
+```
+
 Ölçülenler:
 - **Doğruluk, macro-F1:** az görülen ürünlerde de başarılı mı?
 - **ECE (kalibrasyon hatası):** model "%90 eminim" dediğinde gerçekten %90 doğru mu?

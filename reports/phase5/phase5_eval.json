@@ -1,0 +1,351 @@
+{
+  "rows": {
+    "val_B_without_old_subset": 76602,
+    "val_A": 82043,
+    "test": 43934
+  },
+  "note": "Ürün otomasyonu ürün kuyruğuna atamadır; sorun her zaman uzman tarafından belirlenir.",
+  "baseline_policy": {
+    "threshold": 0.83,
+    "method": "isotonic (Aşama 2-3)",
+    "evaluation": {
+      "val_B": {
+        "all": {
+          "rows": 76602,
+          "product_queue_auto": 27218,
+          "product_queue_auto_share": 0.3553170935484713,
+          "product_error_in_auto": 0.041259460651039755,
+          "product_error_in_auto_ci95": [
+            0.038927348807510094,
+            0.04369013267772786
+          ],
+          "product_review_load": 49384,
+          "issue_review_load": 76602,
+          "product_accuracy_all": 0.808216495652855,
+          "issue_all": {
+            "rows": 76602,
+            "true_product_top1": 0.6163155009007598,
+            "true_product_top3": 0.9301323725229106,
+            "pred_product_top1": 0.5075846583640113,
+            "pred_product_top3": 0.7616119683559176
+          },
+          "issue_auto": {
+            "rows": 27218,
+            "true_product_top1": 0.6323756337717686,
+            "true_product_top3": 0.949408479682563,
+            "pred_product_top1": 0.6133441105151003,
+            "pred_product_top3": 0.9152399147622896
+          },
+          "issue_human": {
+            "rows": 49384,
+            "true_product_top1": 0.6074639559371456,
+            "true_product_top3": 0.9195083427830877,
+            "pred_product_top1": 0.44929531832172365,
+            "pred_product_top3": 0.6769398995626114
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "rows": 43934,
+          "product_queue_auto": 17230,
+          "product_queue_auto_share": 0.3921791778576956,
+          "product_error_in_auto": 0.03586767266395821,
+          "product_error_in_auto_ci95": [
+            0.03314055868090391,
+            0.03875285398121317
+          ],
+          "product_review_load": 26704,
+          "issue_review_load": 43934,
+          "product_accuracy_all": 0.8499795147266354,
+          "issue_all": {
+            "rows": 43934,
+            "true_product_top1": 0.5644375654390676,
+            "true_product_top3": 0.9288250557654664,
+            "pred_product_top1": 0.48789092730004097,
+            "pred_product_top3": 0.8023626348613829
+          },
+          "issue_auto": {
+            "rows": 17230,
+            "true_product_top1": 0.575739988392339,
+            "true_product_top3": 0.9594892629135229,
+            "pred_product_top1": 0.55937318630296,
+            "pred_product_top3": 0.9307603017991875
+          },
+          "issue_human": {
+            "rows": 26704,
+            "true_product_top1": 0.5571449970041942,
+            "true_product_top3": 0.9090398442180947,
+            "pred_product_top1": 0.4417690233672858,
+            "pred_product_top3": 0.7195176752546435
+          }
+        },
+        "2022": {
+          "rows": 10963,
+          "product_queue_auto": 4571,
+          "product_queue_auto_share": 0.41694791571650097,
+          "product_error_in_auto": 0.0266900021877051,
+          "product_error_in_auto_ci95": [
+            0.022212563067720174,
+            0.03178499720762613
+          ],
+          "product_review_load": 6392,
+          "issue_review_load": 10963,
+          "product_accuracy_all": 0.8576119675271368,
+          "issue_all": {
+            "rows": 10963,
+            "true_product_top1": 0.5737480616619538,
+            "true_product_top3": 0.9414393870290979,
+            "pred_product_top1": 0.4981300738848855,
+            "pred_product_top3": 0.8180242634315424
+          },
+          "issue_auto": {
+            "rows": 4571,
+            "true_product_top1": 0.5666156202143952,
+            "true_product_top3": 0.9652154889520893,
+            "pred_product_top1": 0.5541457011594837,
+            "pred_product_top3": 0.9431196674688253
+          },
+          "issue_human": {
+            "rows": 6392,
+            "true_product_top1": 0.5788485607008761,
+            "true_product_top3": 0.9244367959949937,
+            "pred_product_top1": 0.45807259073842305,
+            "pred_product_top3": 0.728566958698373
+          }
+        },
+        "2023": {
+          "rows": 10971,
+          "product_queue_auto": 4251,
+          "product_queue_auto_share": 0.38747607328411265,
+          "product_error_in_auto": 0.03128675605739826,
+          "product_error_in_auto_ci95": [
+            0.026259969818799127,
+            0.03697035128345554
+          ],
+          "product_review_load": 6720,
+          "issue_review_load": 10971,
+          "product_accuracy_all": 0.8516087868015678,
+          "issue_all": {
+            "rows": 10971,
+            "true_product_top1": 0.5748792270531401,
+            "true_product_top3": 0.9300884149120409,
+            "pred_product_top1": 0.49886063257679336,
+            "pred_product_top3": 0.8061252392671588
+          },
+          "issue_auto": {
+            "rows": 4251,
+            "true_product_top1": 0.589273112208892,
+            "true_product_top3": 0.9585979769466008,
+            "pred_product_top1": 0.5786873676781934,
+            "pred_product_top3": 0.9353093389790638
+          },
+          "issue_human": {
+            "rows": 6720,
+            "true_product_top1": 0.5657738095238095,
+            "true_product_top3": 0.9120535714285715,
+            "pred_product_top1": 0.44836309523809526,
+            "pred_product_top3": 0.7244047619047619
+          }
+        },
+        "2024": {
+          "rows": 11000,
+          "product_queue_auto": 4313,
+          "product_queue_auto_share": 0.3920909090909091,
+          "product_error_in_auto": 0.04080686297240899,
+          "product_error_in_auto_ci95": [
+            0.03509943774673713,
+            0.04714624799955686
+          ],
+          "product_review_load": 6687,
+          "issue_review_load": 11000,
+          "product_accuracy_all": 0.8561818181818182,
+          "issue_all": {
+            "rows": 11000,
+            "true_product_top1": 0.5660909090909091,
+            "true_product_top3": 0.9352727272727273,
+            "pred_product_top1": 0.49363636363636365,
+            "pred_product_top3": 0.815
+          },
+          "issue_auto": {
+            "rows": 4313,
+            "true_product_top1": 0.581034083004869,
+            "true_product_top3": 0.9550197078599583,
+            "pred_product_top1": 0.5617899373985625,
+            "pred_product_top3": 0.9246464178066311
+          },
+          "issue_human": {
+            "rows": 6687,
+            "true_product_top1": 0.5564528189023479,
+            "true_product_top3": 0.9225362643935995,
+            "pred_product_top1": 0.4496784806340661,
+            "pred_product_top3": 0.7442799461641992
+          }
+        },
+        "2025": {
+          "rows": 11000,
+          "product_queue_auto": 4095,
+          "product_queue_auto_share": 0.37227272727272726,
+          "product_error_in_auto": 0.04566544566544566,
+          "product_error_in_auto_ci95": [
+            0.039475685313733896,
+            0.05251330709985232
+          ],
+          "product_review_load": 6905,
+          "issue_review_load": 11000,
+          "product_accuracy_all": 0.8345454545454546,
+          "issue_all": {
+            "rows": 11000,
+            "true_product_top1": 0.5430909090909091,
+            "true_product_top3": 0.9085454545454545,
+            "pred_product_top1": 0.461,
+            "pred_product_top3": 0.7703636363636364
+          },
+          "issue_auto": {
+            "rows": 4095,
+            "true_product_top1": 0.5663003663003663,
+            "true_product_top3": 0.9587301587301588,
+            "pred_product_top1": 0.5426129426129426,
+            "pred_product_top3": 0.9186813186813186
+          },
+          "issue_human": {
+            "rows": 6905,
+            "true_product_top1": 0.5293265749456916,
+            "true_product_top3": 0.878783490224475,
+            "pred_product_top1": 0.41259956553222304,
+            "pred_product_top3": 0.682404055032585
+          }
+        }
+      }
+    }
+  },
+  "experiment_recalibration_val2021_full": {
+    "rule": "ürün hatası %95 üst sınırı <= %5, Bonferroni 99 eşik, en az 30 kayıt (Aşama 2 kuralı)",
+    "fit_on": "VAL-A (82043)",
+    "threshold_selected_on": "VAL-B eski alt küme hariç (76602)",
+    "threshold": 0.81,
+    "results": {
+      "val_B": {
+        "baseline_0.83": {
+          "all": {
+            "coverage": 0.3553170935484713,
+            "n_auto": 27218,
+            "product_error": 0.041259460651039755,
+            "ci95": [
+              0.038927348807510094,
+              0.04369013267772786
+            ]
+          }
+        },
+        "recalibrated": {
+          "all": {
+            "coverage": 0.38347562726821754,
+            "n_auto": 29375,
+            "product_error": 0.04405106382978723,
+            "ci95": [
+              0.04173255346992253,
+              0.04646028010636815
+            ]
+          }
+        }
+      },
+      "test": {
+        "baseline_0.83": {
+          "all": {
+            "coverage": 0.3921791778576956,
+            "n_auto": 17230,
+            "product_error": 0.03586767266395821,
+            "ci95": [
+              0.03314055868090391,
+              0.03875285398121317
+            ]
+          },
+          "2022": {
+            "coverage": 0.41694791571650097,
+            "n_auto": 4571,
+            "product_error": 0.0266900021877051,
+            "ci95": [
+              0.022212563067720174,
+              0.03178499720762613
+            ]
+          },
+          "2023": {
+            "coverage": 0.38747607328411265,
+            "n_auto": 4251,
+            "product_error": 0.03128675605739826,
+            "ci95": [
+              0.026259969818799127,
+              0.03697035128345554
+            ]
+          },
+          "2024": {
+            "coverage": 0.3920909090909091,
+            "n_auto": 4313,
+            "product_error": 0.04080686297240899,
+            "ci95": [
+              0.03509943774673713,
+              0.04714624799955686
+            ]
+          },
+          "2025": {
+            "coverage": 0.37227272727272726,
+            "n_auto": 4095,
+            "product_error": 0.04566544566544566,
+            "ci95": [
+              0.039475685313733896,
+              0.05251330709985232
+            ]
+          }
+        },
+        "recalibrated": {
+          "all": {
+            "coverage": 0.4279601220011836,
+            "n_auto": 18802,
+            "product_error": 0.037921497713009254,
+            "ci95": [
+              0.0352363752591411,
+              0.04075069920111274
+            ]
+          },
+          "2022": {
+            "coverage": 0.4547113016510079,
+            "n_auto": 4985,
+            "product_error": 0.029087261785356068,
+            "ci95": [
+              0.02459936477141676,
+              0.03413722699018078
+            ]
+          },
+          "2023": {
+            "coverage": 0.42612341627928174,
+            "n_auto": 4675,
+            "product_error": 0.033155080213903745,
+            "ci95": [
+              0.028209228532112062,
+              0.038694588480514595
+            ]
+          },
+          "2024": {
+            "coverage": 0.4290909090909091,
+            "n_auto": 4720,
+            "product_error": 0.042161016949152544,
+            "ci95": [
+              0.03660704194296552,
+              0.048289930968135455
+            ]
+          },
+          "2025": {
+            "coverage": 0.402,
+            "n_auto": 4422,
+            "product_error": 0.04839439167797377,
+            "ci95": [
+              0.04225638532606234,
+              0.05513725382182381
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seconds": 212.8
+}
