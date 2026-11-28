@@ -21,7 +21,7 @@ from .db import create_user, hash_token, init_db, make_session_factory
 from .engine import Engine, TextTooShortError, load_engine
 from .models import COMPLETED, NEEDS_ISSUE_REVIEW, NEEDS_PRODUCT_REVIEW, Complaint, User
 from .schemas import (AnalysisOut, ComplaintIn, ComplaintOut, ComplaintSummary, HistoryOut, IssueDecisionIn,
-                      IssueSuggestion, NarrativeIn, ProductDecisionIn, QueueCounts, UserCreatedOut, UserIn)
+                      IssueSuggestion, MeOut, NarrativeIn, ProductDecisionIn, QueueCounts, UserCreatedOut, UserIn)
 
 
 def _session(request: Request) -> Iterator[Session]:
@@ -102,6 +102,11 @@ def create_app(session_factory: sessionmaker | None = None, engine: Engine | Non
     def health(request: Request):
         return {"status": "ok", "model_loaded": request.app.state.engine is not None}
 
+    @app.get("/me", response_model=MeOut)
+    def me(user: User = Depends(ANY)):
+        """Tokenın sahibi ve rolü. Arayüz yalnızca görünümü buna göre seçer; yetki her uç noktada ayrıca denetlenir."""
+        return user
+
     @app.get("/model/info")
     def model_info(eng: Engine = Depends(_engine), _: User = Depends(ANY)):
         return {"model_version": eng.version, "product_threshold": eng.threshold, "products": eng.products,
@@ -128,6 +133,14 @@ def create_app(session_factory: sessionmaker | None = None, engine: Engine | Non
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from e
         return _out(c, with_text=False)
 
+    @app.get("/complaints/mine", response_model=list[ComplaintSummary])
+    def my_complaints(limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0),
+                      db: Session = Depends(_session), user: User = Depends(INTAKE)):
+        """Kullanıcının kendi gönderdiği şikâyetlerin durumu (metin ve uzman geçmişi yok), en yenisi önce."""
+        q = (select(Complaint).where(Complaint.submitted_by == user.id)
+             .order_by(Complaint.created_at.desc(), Complaint.id.desc()).limit(limit).offset(offset))
+        return list(db.scalars(q))
+
     @app.get("/complaints/{cid}", response_model=ComplaintOut)
     def get_complaint(cid: int, db: Session = Depends(_session), user: User = Depends(ANY)):
         c = _get(db, cid)
@@ -138,7 +151,10 @@ def create_app(session_factory: sessionmaker | None = None, engine: Engine | Non
     @app.get("/complaints/{cid}/history", response_model=HistoryOut)
     def history(cid: int, db: Session = Depends(_session), _: User = Depends(EXPERT)):
         c = _get(db, cid)
-        return HistoryOut(complaint_id=c.id, predictions=c.predictions, reviews=c.reviews, events=c.events)
+        ids = {r.reviewer_id for r in c.reviews} | {e.actor_id for e in c.events if e.actor_id is not None}
+        actors = {u.id: u.username for u in db.scalars(select(User).where(User.id.in_(ids)))} if ids else {}
+        return HistoryOut(complaint_id=c.id, predictions=c.predictions, reviews=c.reviews, events=c.events,
+                          actors=actors)
 
     @app.get("/complaints/{cid}/issue-suggestions", response_model=list[IssueSuggestion])
     def issue_suggestions(cid: int, product: str | None = None, db: Session = Depends(_session),

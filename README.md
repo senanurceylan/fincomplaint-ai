@@ -101,3 +101,16 @@ uvicorn fincomplaint.api.main:app        # PYTHONPATH=src, FINCOMPLAINT_DATABASE
 - **ECE (kalibrasyon hatası):** model "%90 eminim" dediğinde gerçekten %90 doğru mu?
 - **Kapsam:** hata ≤ %5 kalacak şekilde şikâyetlerin yüzde kaçı otomatik yönlendirilebiliyor, kaçı uzmana gidiyor? Eşik doğrulama yılında (2021) seçilir, testte (2022-2025) ölçülür.
 - **Zaman kayması:** aynı model rastgele bölmede ve "geçmişle eğit, geleceği test et" bölmesinde karşılaştırılır; yıllara göre doğruluk raporlanır.
+
+## Aşama 6: Web arayüzü (React + TypeScript)
+
+Kurulum, MacBook'ta backend ile birlikte çalıştırma ve güvenlik notları: [docs/FRONTEND_KURULUM.md](docs/FRONTEND_KURULUM.md).
+
+```bash
+cd frontend && npm ci && npm run dev     # http://127.0.0.1:5173, /api -> http://127.0.0.1:8000
+npm run typecheck && npm run lint && npm test && npm run build
+python scripts/build_research_json.py    # Model İzleme ekranının raporlardan üretilen statik JSON'u
+```
+
+Dört ekran: Dashboard (canlı kuyruklar, rol bazlı), Şikâyet Analizi, Uzman İnceleme ve Model İzleme (Aşama 1–5'in
+raporlanmış ölçümleri, canlı veriden ayrı). Arayüz sorun etiketini hiçbir zaman otomatik kesinleştirmez.
