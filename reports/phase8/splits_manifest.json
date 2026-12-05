@@ -1,0 +1,207 @@
+{
+  "amac": {
+    "TRAIN": "DistilBERT ince ayarı (ağırlık güncellemesi)",
+    "D_ES": "epoch sonu doğrulama ve erken durdurma (en iyi checkpoint)",
+    "D_HP": "hiperparametre yapılandırması seçimi",
+    "K": "isotonic kalibrasyon (5 katlı OOF) ve temkinli eşik seçimi (%5 ürün hatası, CP+Bonferroni)",
+    "TEST": "ön kayıttan sonra yalnızca bir kez ölçüm"
+  },
+  "kaynak_sha256": {
+    "subset_v2": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46",
+    "val2021_full": "f9028a7e2f3fae65c7b5b17df36d1b510f3db885df1afa41139bd00cb8088a43"
+  },
+  "seed": 42,
+  "sayilar": {
+    "TRAIN": 43893,
+    "D_ES": 10000,
+    "D_HP": 10000,
+    "K": 10964,
+    "TEST": 43934
+  },
+  "tarih_araliklari": {
+    "TRAIN": [
+      "2017-01-01",
+      "2020-12-31"
+    ],
+    "D_ES": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "D_HP": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "K": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "TEST": [
+      "2022-01-01",
+      "2025-12-31"
+    ]
+  },
+  "sinif_dagilimi": {
+    "TRAIN": {
+      "Banka hesabı": 3010,
+      "Bireysel kredi": 937,
+      "Borç tahsilatı": 9054,
+      "Konut kredisi": 4319,
+      "Kredi kartı": 4749,
+      "Kredi raporu": 17288,
+      "Para transferi": 1193,
+      "Taşıt kredisi": 1255,
+      "Öğrenci kredisi": 2088
+    },
+    "D_ES": {
+      "Banka hesabı": 758,
+      "Bireysel kredi": 149,
+      "Borç tahsilatı": 1901,
+      "Konut kredisi": 857,
+      "Kredi kartı": 986,
+      "Kredi raporu": 4508,
+      "Para transferi": 460,
+      "Taşıt kredisi": 252,
+      "Öğrenci kredisi": 129
+    },
+    "D_HP": {
+      "Banka hesabı": 760,
+      "Bireysel kredi": 149,
+      "Borç tahsilatı": 1903,
+      "Konut kredisi": 859,
+      "Kredi kartı": 988,
+      "Kredi raporu": 4497,
+      "Para transferi": 461,
+      "Taşıt kredisi": 253,
+      "Öğrenci kredisi": 130
+    },
+    "K": {
+      "Banka hesabı": 803,
+      "Bireysel kredi": 177,
+      "Borç tahsilatı": 2095,
+      "Konut kredisi": 929,
+      "Kredi kartı": 1066,
+      "Kredi raporu": 4978,
+      "Para transferi": 513,
+      "Taşıt kredisi": 272,
+      "Öğrenci kredisi": 131
+    },
+    "TEST": {
+      "Banka hesabı": 3457,
+      "Bireysel kredi": 563,
+      "Borç tahsilatı": 5170,
+      "Konut kredisi": 1630,
+      "Kredi kartı": 3639,
+      "Kredi raporu": 26188,
+      "Para transferi": 1619,
+      "Taşıt kredisi": 876,
+      "Öğrenci kredisi": 792
+    }
+  },
+  "d_havuzu": {
+    "val2021_full": 164087,
+    "K_ile_ortak_kimlik": 10957,
+    "TRAIN_K_TEST_ile_harf_rakam_kopyasi": 457,
+    "havuz": 152673
+  },
+  "devralinan_harf_rakam_kopyalari": {
+    "K~TEST": 3,
+    "TRAIN~K": 4,
+    "TRAIN~TEST": 1
+  },
+  "cakisma": {
+    "TRAIN~D_ES": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "TRAIN~D_HP": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "TRAIN~K": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 4
+    },
+    "TRAIN~TEST": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 1
+    },
+    "D_ES~D_HP": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "D_ES~K": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "D_ES~TEST": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "D_HP~K": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "D_HP~TEST": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 0
+    },
+    "K~TEST": {
+      "complaint_id": 0,
+      "raw_sha": 0,
+      "clean_sha": 0,
+      "alnum_sha": 3
+    }
+  },
+  "yakin_kopya_bilgi_ilk200_harf_rakam": {
+    "TRAIN~D_ES": 31,
+    "TRAIN~D_HP": 31,
+    "TRAIN~K": 36,
+    "TRAIN~TEST": 21,
+    "D_ES~D_HP": 191,
+    "D_ES~K": 201,
+    "D_ES~TEST": 27,
+    "D_HP~K": 193,
+    "D_HP~TEST": 26,
+    "K~TEST": 24
+  },
+  "bolme_ici_tekrar_kimlik": {
+    "TRAIN": 0,
+    "D_ES": 0,
+    "D_HP": 0,
+    "K": 0,
+    "TEST": 0
+  },
+  "val2021_text_yeniden_temizleme_farki": 0,
+  "denetimler": {
+    "veri_surumu_sha": true,
+    "temel_bolme_sayilari_ayni (43893/10964/43934)": true,
+    "zaman_araliklari": true,
+    "cakisma_yok (D bolmelerinde 4 olcut; TRAIN/K/TEST arasinda kimlik, ham ve temiz metin)": true,
+    "bolme_icinde_tekrar_yok": true,
+    "etiketler_egitimde_var": true,
+    "val2021_text_clean_text_ile_ayni": true
+  },
+  "splits_dosyasi": {
+    "path": "data/phase8/splits.parquet",
+    "sha256": "9ab49ffa9e9207717cd38a7d43f4133677d37d956d6d7db5b74b4bda346c7512",
+    "icerik_sha256": "45a91c0aa53c67fd898363645094fa9941bce1f4e8a9912e59f4db30465bb75d"
+  }
+}
