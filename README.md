@@ -2,6 +2,26 @@
 
 CFPB (ABD Tüketici Finansal Koruma Bürosu) şikâyet metinlerinden şikâyetin hangi finansal ürünle ilgili olduğunu tahmin eden, emin olmadığı durumlarda uzmana yönlendiren sistem. Fırat Üniversitesi Yazılım Mühendisliği bitirme projesi.
 
+## Resmî model sürümü (kararlı temel sürüm)
+
+| | |
+|---|---|
+| Model sürümü | **`fc-371af285-53b0a596`** (5 Aralık 2026'da resmî temel model olarak kabul edildi) |
+| Kararlı kod sürümü | etiket [`v0.7.0`](https://github.com/senanurceylan/fincomplaint-ai/releases/tag/v0.7.0) |
+| Doğrulama raporu | [reports/model_release/MODEL_SURUM_DOGRULAMA.md](reports/model_release/MODEL_SURUM_DOGRULAMA.md) |
+| Manifest (SHA256) | [reports/model_release/MANIFEST.json](reports/model_release/MANIFEST.json) |
+| Politika | TF-IDF + Lojistik Regresyon, isotonic kalibrasyon, ürün eşiği 0,83 (%5 ürün hatası hedefi); sorunu her zaman uzman seçer |
+
+Bu sürüm, depodaki betiklerle aynı veri (SHA256 birebir) ve aynı ayarlarla yeniden üretildi. Test (2022–2025) sonuçları
+Aşama 1–5 raporlarıyla birebir aynı: 78/78 denetim ve gerçek model + PostgreSQL + arayüz uçtan uca testi 39/39.
+Model dosyalarının baytları önceki sürümden (`fc-a26a9e6e-c6d134af`) farklı. Aşama 1–5 raporlarında geçen eski sürüm
+adı tarihsel kayıt olarak bırakıldı. Model dosyaları GitHub'da yok; kurulum için [docs/BACKEND_KURULUM.md](docs/BACKEND_KURULUM.md#2-modeller).
+
+```bash
+python scripts/verify_model_release.py --models models      # sürüm doğrulaması (veri ve models/ gerekir)
+node scripts/e2e/real_models_e2e.mjs                         # gerçek modelle uçtan uca test (çalışan backend + frontend)
+```
+
 ## Aşama 1: CFPB verisi ve temel model
 
 Sonuçlar: [reports/ASAMA1_SONUCLAR.md](reports/ASAMA1_SONUCLAR.md) · Doğrulama: [reports/ASAMA1_DOGRULAMA.md](reports/ASAMA1_DOGRULAMA.md) · Veri kaynağı ve sürümü: [DATA.md](DATA.md)
