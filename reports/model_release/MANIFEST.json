@@ -1,0 +1,140 @@
+{
+  "created": "2026-11-28T14:36:28",
+  "code_commit": "f54adf1fcd7ed07d2f71ee5f46d5977e4fd51c4f",
+  "sklearn_version": "1.9.1",
+  "python": "3.13.18",
+  "files": {
+    "product_policy.joblib": "371af2854852a049bee1c8de1ee30bef3358db11f65304084bfdf7c1bf29d850",
+    "issue_stage.joblib": "53b0a596bb28db52f340d60dd2fbbc060a1abf724055741d8a0ec857344d76b1"
+  },
+  "product_policy": {
+    "source": "reports/v2/decision_main/decision_policy.joblib",
+    "method": "isotonic",
+    "threshold": 0.83,
+    "max_error_target": 0.05,
+    "target_refers_to": "yalnızca ürün hatası",
+    "classes": [
+      "Banka hesabı",
+      "Bireysel kredi",
+      "Borç tahsilatı",
+      "Konut kredisi",
+      "Kredi kartı",
+      "Kredi raporu",
+      "Para transferi",
+      "Taşıt kredisi",
+      "Öğrenci kredisi"
+    ]
+  },
+  "issue_stage": {
+    "train": "2017-2020 alt kümesi (data/subset_v2.parquet)",
+    "rows": 43893,
+    "min_count": 30,
+    "max_features": 100000,
+    "classes": {
+      "Banka hesabı": [
+        "Account opening, closing, or management",
+        "Closing an account",
+        "Deposits and withdrawals",
+        "Diğer",
+        "Making/receiving payments, sending money",
+        "Managing an account",
+        "Opening an account",
+        "Problem caused by your funds being low",
+        "Problem with a lender or other company charging your account",
+        "Using a debit or ATM card"
+      ],
+      "Bireysel kredi": [
+        "Can't contact lender or servicer",
+        "Charged fees or interest you didn't expect",
+        "Diğer",
+        "Getting the loan",
+        "Incorrect information on your report",
+        "Managing the loan or lease",
+        "Problem when making payments",
+        "Problem with the payoff process at the end of the loan",
+        "Struggling to pay your loan"
+      ],
+      "Borç tahsilatı": [
+        "Attempts to collect debt not owed",
+        "Communication tactics",
+        "Disclosure verification of debt",
+        "False statements or representation",
+        "Improper contact or sharing of info",
+        "Taking/threatening an illegal action",
+        "Threatened to contact someone or share information improperly",
+        "Took or threatened to take negative or legal action",
+        "Written notification about debt"
+      ],
+      "Konut kredisi": [
+        "Application, originator, mortgage broker",
+        "Applying for a mortgage or refinancing an existing mortgage",
+        "Closing on a mortgage",
+        "Diğer",
+        "Incorrect information on your report",
+        "Loan modification,collection,foreclosure",
+        "Loan servicing, payments, escrow account",
+        "Problem with a company's investigation into an existing problem",
+        "Settlement process and costs",
+        "Struggling to pay mortgage",
+        "Trouble during payment process"
+      ],
+      "Kredi kartı": [
+        "Advertising and marketing, including promotional offers",
+        "Billing disputes",
+        "Closing your account",
+        "Diğer",
+        "Fees or interest",
+        "Getting a credit card",
+        "Incorrect information on your report",
+        "Other features, terms, or problems",
+        "Problem getting a card or closing an account",
+        "Problem when making payments",
+        "Problem with a company's investigation into an existing problem",
+        "Problem with a purchase or transfer",
+        "Problem with a purchase shown on your statement",
+        "Struggling to pay your bill",
+        "Trouble using your card",
+        "Unexpected or other fees"
+      ],
+      "Kredi raporu": [
+        "Credit monitoring or identity theft protection services",
+        "Diğer",
+        "Improper use of your report",
+        "Incorrect information on your report",
+        "Problem with a company's investigation into an existing problem",
+        "Problem with fraud alerts or security freezes",
+        "Unable to get your credit report or credit score"
+      ],
+      "Para transferi": [
+        "Confusing or missing disclosures",
+        "Diğer",
+        "Fraud or scam",
+        "Managing, opening, or closing your mobile wallet account",
+        "Money was not available when promised",
+        "Other service problem",
+        "Other transaction problem",
+        "Unauthorized transactions or other transaction problem",
+        "Unexpected or other fees"
+      ],
+      "Taşıt kredisi": [
+        "Diğer",
+        "Getting a loan or lease",
+        "Incorrect information on your report",
+        "Managing the loan or lease",
+        "Problem with a company's investigation into an existing problem",
+        "Problems at the end of the loan or lease",
+        "Struggling to pay your loan"
+      ],
+      "Öğrenci kredisi": [
+        "Dealing with your lender or servicer",
+        "Diğer",
+        "Getting a loan",
+        "Incorrect information on your report",
+        "Struggling to repay your loan"
+      ]
+    }
+  },
+  "data_sha256": {
+    "subset_v2.parquet": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46"
+  }
+}

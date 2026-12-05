@@ -1,0 +1,702 @@
+{
+ "verdict": "PASS",
+ "model_version": "fc-371af285-53b0a596",
+ "files": {
+  "product_policy.joblib": "371af2854852a049bee1c8de1ee30bef3358db11f65304084bfdf7c1bf29d850",
+  "issue_stage.joblib": "53b0a596bb28db52f340d60dd2fbbc060a1abf724055741d8a0ec857344d76b1"
+ },
+ "manifest_created": "2026-11-28T14:36:28",
+ "code_commit": "f54adf1fcd7ed07d2f71ee5f46d5977e4fd51c4f",
+ "environment": {
+  "python": "3.13.18",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1"
+ },
+ "product_model_fingerprint": {
+  "vocabulary_size": 200000,
+  "vocabulary_sha256": "008ce3098c0ab6657f876f126f37aaec1da2897e2f62c8b98c9b170eb5ac75fb",
+  "idf_sha256": "7927bf609e408f22d5951368cee76ca60c28fea59f9b9509123a968fd5abc431",
+  "coef_sha256": "ac72424696f6c5fec6c6095fa19655cba167541d9b3dffce109a54c6168ab2e5",
+  "intercept_sha256": "6514ec2d4f4c8f781258b95e6c252a7cc5a10ff348028e7dc46feb3f31d7dc33",
+  "n_iter": [
+   119
+  ]
+ },
+ "test_summary": {
+  "all": {
+   "rows": 43934,
+   "product_queue_auto": 17230,
+   "product_queue_auto_share": 0.3921791778576956,
+   "product_error_in_auto": 0.03586767266395821,
+   "product_accuracy_all": 0.8499795147266354,
+   "issue_all": {
+    "true_product_top1": 0.5644375654390676,
+    "true_product_top3": 0.9288250557654664,
+    "pred_product_top1": 0.48789092730004097,
+    "pred_product_top3": 0.8023626348613829
+   }
+  },
+  "2022": {
+   "rows": 10963,
+   "product_queue_auto": 4571,
+   "product_queue_auto_share": 0.41694791571650097,
+   "product_error_in_auto": 0.0266900021877051,
+   "product_accuracy_all": 0.8576119675271368,
+   "issue_all": {
+    "true_product_top1": 0.5737480616619538,
+    "true_product_top3": 0.9414393870290979,
+    "pred_product_top1": 0.4981300738848855,
+    "pred_product_top3": 0.8180242634315424
+   }
+  },
+  "2023": {
+   "rows": 10971,
+   "product_queue_auto": 4251,
+   "product_queue_auto_share": 0.38747607328411265,
+   "product_error_in_auto": 0.03128675605739826,
+   "product_accuracy_all": 0.8516087868015678,
+   "issue_all": {
+    "true_product_top1": 0.5748792270531401,
+    "true_product_top3": 0.9300884149120409,
+    "pred_product_top1": 0.49886063257679336,
+    "pred_product_top3": 0.8061252392671588
+   }
+  },
+  "2024": {
+   "rows": 11000,
+   "product_queue_auto": 4313,
+   "product_queue_auto_share": 0.3920909090909091,
+   "product_error_in_auto": 0.04080686297240899,
+   "product_accuracy_all": 0.8561818181818182,
+   "issue_all": {
+    "true_product_top1": 0.5660909090909091,
+    "true_product_top3": 0.9352727272727273,
+    "pred_product_top1": 0.49363636363636365,
+    "pred_product_top3": 0.815
+   }
+  },
+  "2025": {
+   "rows": 11000,
+   "product_queue_auto": 4095,
+   "product_queue_auto_share": 0.37227272727272726,
+   "product_error_in_auto": 0.04566544566544566,
+   "product_accuracy_all": 0.8345454545454546,
+   "issue_all": {
+    "true_product_top1": 0.5430909090909091,
+    "true_product_top3": 0.9085454545454545,
+    "pred_product_top1": 0.461,
+    "pred_product_top3": 0.7703636363636364
+   }
+  }
+ },
+ "n_checks": 78,
+ "n_failed": 0,
+ "checks": [
+  {
+   "check": "backend güvenli yükleme (MANIFEST + SHA256)",
+   "ok": true,
+   "expected": null,
+   "actual": "fc-371af285-53b0a596"
+  },
+  {
+   "check": "MANIFEST SHA256 = dosya SHA256: product_policy.joblib",
+   "ok": true,
+   "expected": "371af2854852a049bee1c8de1ee30bef3358db11f65304084bfdf7c1bf29d850",
+   "actual": null
+  },
+  {
+   "check": "MANIFEST SHA256 = dosya SHA256: issue_stage.joblib",
+   "ok": true,
+   "expected": "53b0a596bb28db52f340d60dd2fbbc060a1abf724055741d8a0ec857344d76b1",
+   "actual": null
+  },
+  {
+   "check": "veri sürümü (MANIFEST): subset_v2 SHA256",
+   "ok": true,
+   "expected": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46",
+   "actual": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46"
+  },
+  {
+   "check": "veri sürümü (yerel dosya): subset_v2 SHA256",
+   "ok": true,
+   "expected": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46",
+   "actual": "19ecbf9d864283430cca7b9df8d977849386ea3772d9d8a4e6420810e33f1c46"
+  },
+  {
+   "check": "scikit-learn sürümü (MANIFEST = lock)",
+   "ok": true,
+   "expected": "1.9.1",
+   "actual": "1.9.1"
+  },
+  {
+   "check": "çalışan scikit-learn sürümü = lock",
+   "ok": true,
+   "expected": "1.9.1",
+   "actual": "1.9.1"
+  },
+  {
+   "check": "çalışan numpy sürümü = lock",
+   "ok": true,
+   "expected": "2.5.3",
+   "actual": "2.5.3"
+  },
+  {
+   "check": "çalışan pandas sürümü = lock",
+   "ok": true,
+   "expected": "3.0.5",
+   "actual": "3.0.5"
+  },
+  {
+   "check": "çalışan scipy sürümü = lock",
+   "ok": true,
+   "expected": "1.18.1",
+   "actual": "1.18.1"
+  },
+  {
+   "check": "Python sürümü (bilgi)",
+   "ok": true,
+   "expected": null,
+   "actual": "3.13.18",
+   "note": "önceki üretim 3.13.17; lock dosyası Python yama sürümünü sabitlemiyor"
+  },
+  {
+   "check": "kalibrasyon yöntemi",
+   "ok": true,
+   "expected": "isotonic",
+   "actual": [
+    "isotonic",
+    "isotonic"
+   ]
+  },
+  {
+   "check": "karar eşiği",
+   "ok": true,
+   "expected": 0.83,
+   "actual": 0.83
+  },
+  {
+   "check": "eşik kuralı",
+   "ok": true,
+   "expected": "conservative_ucb (global)",
+   "actual": "conservative_ucb (global)"
+  },
+  {
+   "check": "%5 hedefi yalnızca ürün için",
+   "ok": true,
+   "expected": "yalnızca ürün hatası",
+   "actual": "yalnızca ürün hatası"
+  },
+  {
+   "check": "ürün sınıf sırası = raporlardaki sıra",
+   "ok": true,
+   "expected": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ],
+   "actual": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ]
+  },
+  {
+   "check": "ürün sınıf sırası = MANIFEST",
+   "ok": true,
+   "expected": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ],
+   "actual": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ]
+  },
+  {
+   "check": "kalibratör 0: sınıf sırası",
+   "ok": true,
+   "expected": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ],
+   "actual": [
+    "Banka hesabı",
+    "Bireysel kredi",
+    "Borç tahsilatı",
+    "Konut kredisi",
+    "Kredi kartı",
+    "Kredi raporu",
+    "Para transferi",
+    "Taşıt kredisi",
+    "Öğrenci kredisi"
+   ]
+  },
+  {
+   "check": "taban TF-IDF parametreleri",
+   "ok": true,
+   "expected": {
+    "ngram_range": [
+     1,
+     2
+    ],
+    "min_df": 3,
+    "max_features": 200000,
+    "sublinear_tf": true
+   },
+   "actual": {
+    "ngram_range": [
+     1,
+     2
+    ],
+    "min_df": 3,
+    "max_features": 200000,
+    "sublinear_tf": true
+   }
+  },
+  {
+   "check": "taban LR parametreleri",
+   "ok": true,
+   "expected": {
+    "max_iter": 2000,
+    "C": 4.0,
+    "class_weight": "balanced"
+   },
+   "actual": {
+    "max_iter": 2000,
+    "C": 4.0,
+    "class_weight": "balanced"
+   }
+  },
+  {
+   "check": "politikadaki taban model = reports/v2/baseline/model.joblib (parametre parmak izi)",
+   "ok": true,
+   "expected": {
+    "vocabulary_size": 200000,
+    "vocabulary_sha256": "008ce3098c0ab6657f876f126f37aaec1da2897e2f62c8b98c9b170eb5ac75fb",
+    "idf_sha256": "7927bf609e408f22d5951368cee76ca60c28fea59f9b9509123a968fd5abc431",
+    "coef_sha256": "ac72424696f6c5fec6c6095fa19655cba167541d9b3dffce109a54c6168ab2e5",
+    "intercept_sha256": "6514ec2d4f4c8f781258b95e6c252a7cc5a10ff348028e7dc46feb3f31d7dc33",
+    "n_iter": [
+     119
+    ]
+   },
+   "actual": {
+    "vocabulary_size": 200000,
+    "vocabulary_sha256": "008ce3098c0ab6657f876f126f37aaec1da2897e2f62c8b98c9b170eb5ac75fb",
+    "idf_sha256": "7927bf609e408f22d5951368cee76ca60c28fea59f9b9509123a968fd5abc431",
+    "coef_sha256": "ac72424696f6c5fec6c6095fa19655cba167541d9b3dffce109a54c6168ab2e5",
+    "intercept_sha256": "6514ec2d4f4c8f781258b95e6c252a7cc5a10ff348028e7dc46feb3f31d7dc33",
+    "n_iter": [
+     119
+    ]
+   }
+  },
+  {
+   "check": "sorun sınıfları = eğitim verisinden yeniden hesaplanan sorun uzayı",
+   "ok": true,
+   "expected": null,
+   "actual": null
+  },
+  {
+   "check": "sorun sınıfları = MANIFEST",
+   "ok": true,
+   "expected": null,
+   "actual": null
+  },
+  {
+   "check": "sorun modeli parametreleri (her ürün)",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  },
+  {
+   "check": "sorun modeli eğitim satırı (MANIFEST)",
+   "ok": true,
+   "expected": 43893,
+   "actual": 43893
+  },
+  {
+   "check": "test satırı",
+   "ok": true,
+   "expected": 43934,
+   "actual": 43934
+  },
+  {
+   "check": "taban: accuracy",
+   "ok": true,
+   "expected": 0.8426731005599308,
+   "actual": 0.8426731005599308
+  },
+  {
+   "check": "taban: macro-F1",
+   "ok": true,
+   "expected": 0.7404532364977698,
+   "actual": 0.7404532364977698
+  },
+  {
+   "check": "taban: ECE",
+   "ok": true,
+   "expected": 0.0625298541150045,
+   "actual": 0.0625298541150045
+  },
+  {
+   "check": "isotonic politika: accuracy",
+   "ok": true,
+   "expected": 0.8499795147266354,
+   "actual": 0.8499795147266354
+  },
+  {
+   "check": "isotonic politika: macro-F1",
+   "ok": true,
+   "expected": 0.7396819609279492,
+   "actual": 0.7396819609279492
+  },
+  {
+   "check": "isotonic politika: ECE",
+   "ok": true,
+   "expected": 0.10369712067516791,
+   "actual": 0.10369712067516791
+  },
+  {
+   "check": "isotonic politika: Brier",
+   "ok": true,
+   "expected": 0.25152006132774574,
+   "actual": 0.25152006132774574
+  },
+  {
+   "check": "[all] satır / otomatik kuyruk sayısı",
+   "ok": true,
+   "expected": [
+    43934,
+    17230
+   ],
+   "actual": [
+    43934,
+    17230
+   ]
+  },
+  {
+   "check": "[all] product_queue_auto_share",
+   "ok": true,
+   "expected": 0.3921791778576956,
+   "actual": 0.3921791778576956
+  },
+  {
+   "check": "[all] product_error_in_auto",
+   "ok": true,
+   "expected": 0.03586767266395821,
+   "actual": 0.03586767266395821
+  },
+  {
+   "check": "[all] product_accuracy_all",
+   "ok": true,
+   "expected": 0.8499795147266354,
+   "actual": 0.8499795147266354
+  },
+  {
+   "check": "[all] sorun true_product_top1",
+   "ok": true,
+   "expected": 0.5644375654390676,
+   "actual": 0.5644375654390676
+  },
+  {
+   "check": "[all] sorun true_product_top3",
+   "ok": true,
+   "expected": 0.9288250557654664,
+   "actual": 0.9288250557654664
+  },
+  {
+   "check": "[all] sorun pred_product_top1",
+   "ok": true,
+   "expected": 0.48789092730004097,
+   "actual": 0.48789092730004097
+  },
+  {
+   "check": "[all] sorun pred_product_top3",
+   "ok": true,
+   "expected": 0.8023626348613829,
+   "actual": 0.8023626348613829
+  },
+  {
+   "check": "[2022] satır / otomatik kuyruk sayısı",
+   "ok": true,
+   "expected": [
+    10963,
+    4571
+   ],
+   "actual": [
+    10963,
+    4571
+   ]
+  },
+  {
+   "check": "[2022] product_queue_auto_share",
+   "ok": true,
+   "expected": 0.41694791571650097,
+   "actual": 0.41694791571650097
+  },
+  {
+   "check": "[2022] product_error_in_auto",
+   "ok": true,
+   "expected": 0.0266900021877051,
+   "actual": 0.0266900021877051
+  },
+  {
+   "check": "[2022] product_accuracy_all",
+   "ok": true,
+   "expected": 0.8576119675271368,
+   "actual": 0.8576119675271368
+  },
+  {
+   "check": "[2022] sorun true_product_top1",
+   "ok": true,
+   "expected": 0.5737480616619538,
+   "actual": 0.5737480616619538
+  },
+  {
+   "check": "[2022] sorun true_product_top3",
+   "ok": true,
+   "expected": 0.9414393870290979,
+   "actual": 0.9414393870290979
+  },
+  {
+   "check": "[2022] sorun pred_product_top1",
+   "ok": true,
+   "expected": 0.4981300738848855,
+   "actual": 0.4981300738848855
+  },
+  {
+   "check": "[2022] sorun pred_product_top3",
+   "ok": true,
+   "expected": 0.8180242634315424,
+   "actual": 0.8180242634315424
+  },
+  {
+   "check": "[2023] satır / otomatik kuyruk sayısı",
+   "ok": true,
+   "expected": [
+    10971,
+    4251
+   ],
+   "actual": [
+    10971,
+    4251
+   ]
+  },
+  {
+   "check": "[2023] product_queue_auto_share",
+   "ok": true,
+   "expected": 0.38747607328411265,
+   "actual": 0.38747607328411265
+  },
+  {
+   "check": "[2023] product_error_in_auto",
+   "ok": true,
+   "expected": 0.03128675605739826,
+   "actual": 0.03128675605739826
+  },
+  {
+   "check": "[2023] product_accuracy_all",
+   "ok": true,
+   "expected": 0.8516087868015678,
+   "actual": 0.8516087868015678
+  },
+  {
+   "check": "[2023] sorun true_product_top1",
+   "ok": true,
+   "expected": 0.5748792270531401,
+   "actual": 0.5748792270531401
+  },
+  {
+   "check": "[2023] sorun true_product_top3",
+   "ok": true,
+   "expected": 0.9300884149120409,
+   "actual": 0.9300884149120409
+  },
+  {
+   "check": "[2023] sorun pred_product_top1",
+   "ok": true,
+   "expected": 0.49886063257679336,
+   "actual": 0.49886063257679336
+  },
+  {
+   "check": "[2023] sorun pred_product_top3",
+   "ok": true,
+   "expected": 0.8061252392671588,
+   "actual": 0.8061252392671588
+  },
+  {
+   "check": "[2024] satır / otomatik kuyruk sayısı",
+   "ok": true,
+   "expected": [
+    11000,
+    4313
+   ],
+   "actual": [
+    11000,
+    4313
+   ]
+  },
+  {
+   "check": "[2024] product_queue_auto_share",
+   "ok": true,
+   "expected": 0.3920909090909091,
+   "actual": 0.3920909090909091
+  },
+  {
+   "check": "[2024] product_error_in_auto",
+   "ok": true,
+   "expected": 0.04080686297240899,
+   "actual": 0.04080686297240899
+  },
+  {
+   "check": "[2024] product_accuracy_all",
+   "ok": true,
+   "expected": 0.8561818181818182,
+   "actual": 0.8561818181818182
+  },
+  {
+   "check": "[2024] sorun true_product_top1",
+   "ok": true,
+   "expected": 0.5660909090909091,
+   "actual": 0.5660909090909091
+  },
+  {
+   "check": "[2024] sorun true_product_top3",
+   "ok": true,
+   "expected": 0.9352727272727273,
+   "actual": 0.9352727272727273
+  },
+  {
+   "check": "[2024] sorun pred_product_top1",
+   "ok": true,
+   "expected": 0.49363636363636365,
+   "actual": 0.49363636363636365
+  },
+  {
+   "check": "[2024] sorun pred_product_top3",
+   "ok": true,
+   "expected": 0.815,
+   "actual": 0.815
+  },
+  {
+   "check": "[2025] satır / otomatik kuyruk sayısı",
+   "ok": true,
+   "expected": [
+    11000,
+    4095
+   ],
+   "actual": [
+    11000,
+    4095
+   ]
+  },
+  {
+   "check": "[2025] product_queue_auto_share",
+   "ok": true,
+   "expected": 0.37227272727272726,
+   "actual": 0.37227272727272726
+  },
+  {
+   "check": "[2025] product_error_in_auto",
+   "ok": true,
+   "expected": 0.04566544566544566,
+   "actual": 0.04566544566544566
+  },
+  {
+   "check": "[2025] product_accuracy_all",
+   "ok": true,
+   "expected": 0.8345454545454546,
+   "actual": 0.8345454545454546
+  },
+  {
+   "check": "[2025] sorun true_product_top1",
+   "ok": true,
+   "expected": 0.5430909090909091,
+   "actual": 0.5430909090909091
+  },
+  {
+   "check": "[2025] sorun true_product_top3",
+   "ok": true,
+   "expected": 0.9085454545454545,
+   "actual": 0.9085454545454545
+  },
+  {
+   "check": "[2025] sorun pred_product_top1",
+   "ok": true,
+   "expected": 0.461,
+   "actual": 0.461
+  },
+  {
+   "check": "[2025] sorun pred_product_top3",
+   "ok": true,
+   "expected": 0.7703636363636364,
+   "actual": 0.7703636363636364
+  },
+  {
+   "check": "yeniden üretilen rapor = depodaki: reports/phase3/phase3_results.json",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  },
+  {
+   "check": "yeniden üretilen rapor = depodaki: reports/phase5/phase5_eval.json",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  },
+  {
+   "check": "yeniden üretilen rapor = depodaki: reports/v2/baseline/metrics.json",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  },
+  {
+   "check": "yeniden üretilen rapor = depodaki: reports/v2/phase2/phase2_results.json",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  },
+  {
+   "check": "yeniden üretilen rapor = depodaki: reports/v2/validation/phase1_validation.json",
+   "ok": true,
+   "expected": [],
+   "actual": []
+  }
+ ]
+}
