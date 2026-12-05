@@ -1,0 +1,321 @@
+{
+ "model_version": "fc-371af285-53b0a596",
+ "ui": "http://127.0.0.1:5173",
+ "api": "http://127.0.0.1:8000",
+ "passed": 39,
+ "failed": 0,
+ "results": [
+  {
+   "check": "GET /model/info: eşik 0,83 ve 9 ürün",
+   "ok": true,
+   "detail": {
+    "threshold": 0.83,
+    "version": "fc-371af285-53b0a596"
+   }
+  },
+  {
+   "check": "yanlış token: giriş reddedilir",
+   "ok": true
+  },
+  {
+   "check": "token tarayıcı deposuna yazılmaz",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    ""
+   ]
+  },
+  {
+   "check": "intake girişi; Dashboard model sürümünü gösterir",
+   "ok": true,
+   "detail": "fc-371af285-53b0a596"
+  },
+  {
+   "check": "intake menüsünde Uzman İnceleme yok",
+   "ok": true
+  },
+  {
+   "check": "girişten sonra da token tarayıcı deposunda yok",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    ""
+   ]
+  },
+  {
+   "check": "[credit] analiz: arayüz ürünü ve kararı API ile aynı",
+   "ok": true,
+   "detail": {
+    "product": "Kredi raporu",
+    "conf": 0.5116,
+    "decision": "PRODUCT_REVIEW"
+   }
+  },
+  {
+   "check": "[credit] analiz: Top-3 sorun önerisi arayüzde, yüzde yok",
+   "ok": true,
+   "detail": [
+    "Incorrect information on your report",
+    "Problem with a company's investigation into an existing problem",
+    "Improper use of your report"
+   ]
+  },
+  {
+   "check": "[credit] kayıt: durum karar ile tutarlı",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "status": "NEEDS_PRODUCT_REVIEW"
+   }
+  },
+  {
+   "check": "[credit] kayıt yanıtında metin yok (intake)",
+   "ok": true
+  },
+  {
+   "check": "[mortgage] analiz: arayüz ürünü ve kararı API ile aynı",
+   "ok": true,
+   "detail": {
+    "product": "Konut kredisi",
+    "conf": 0.8965,
+    "decision": "AUTO_ASSIGN_PRODUCT_QUEUE"
+   }
+  },
+  {
+   "check": "[mortgage] analiz: Top-3 sorun önerisi arayüzde, yüzde yok",
+   "ok": true,
+   "detail": [
+    "Trouble during payment process",
+    "Loan servicing, payments, escrow account",
+    "Struggling to pay mortgage"
+   ]
+  },
+  {
+   "check": "[mortgage] kayıt: durum karar ile tutarlı",
+   "ok": true,
+   "detail": {
+    "id": 2,
+    "status": "NEEDS_ISSUE_REVIEW"
+   }
+  },
+  {
+   "check": "[mortgage] kayıt yanıtında metin yok (intake)",
+   "ok": true
+  },
+  {
+   "check": "[vague] analiz: arayüz ürünü ve kararı API ile aynı",
+   "ok": true,
+   "detail": {
+    "product": "Banka hesabı",
+    "conf": 0.3815,
+    "decision": "PRODUCT_REVIEW"
+   }
+  },
+  {
+   "check": "[vague] analiz: Top-3 sorun önerisi arayüzde, yüzde yok",
+   "ok": true,
+   "detail": [
+    "Problem with a lender or other company charging your account",
+    "Managing an account",
+    "Closing an account"
+   ]
+  },
+  {
+   "check": "[vague] kayıt: durum karar ile tutarlı",
+   "ok": true,
+   "detail": {
+    "id": 3,
+    "status": "NEEDS_PRODUCT_REVIEW"
+   }
+  },
+  {
+   "check": "[vague] kayıt yanıtında metin yok (intake)",
+   "ok": true
+  },
+  {
+   "check": "intake Dashboard: kendi 3 kaydı listelenir",
+   "ok": true
+  },
+  {
+   "check": "intake: şikâyet metnini göremez (narrative null)",
+   "ok": true
+  },
+  {
+   "check": "intake: işlem geçmişine erişemez (403)",
+   "ok": true
+  },
+  {
+   "check": "intake: uzman kuyruğuna erişemez (403)",
+   "ok": true
+  },
+  {
+   "check": "çıkış: giriş ekranına döner",
+   "ok": true
+  },
+  {
+   "check": "uzman Dashboard sayaçları = GET /queues (başlangıç)",
+   "ok": true,
+   "detail": {
+    "ui": {
+     "product_review": 2,
+     "issue_review": 1,
+     "completed": 0
+    },
+    "api": {
+     "product_review": 2,
+     "issue_review": 1,
+     "completed": 0
+    }
+   }
+  },
+  {
+   "check": "en az bir kayıt ürün incelemesinde",
+   "ok": true,
+   "detail": [
+    "credit",
+    "vague"
+   ]
+  },
+  {
+   "check": "[credit] ürün incelemesinde sorun formu kapalı",
+   "ok": true
+  },
+  {
+   "check": "[credit] ürün değişince önizleme Top-3 = API (kaydedilmeden)",
+   "ok": true,
+   "detail": {
+    "from": "Kredi raporu",
+    "to": "Kredi kartı",
+    "preview": [
+     "Getting a credit card",
+     "Incorrect information on your report",
+     "Diğer"
+    ]
+   }
+  },
+  {
+   "check": "[credit] düzeltme sonrası Top-3 yeni ürüne göre yeniden hesaplandı",
+   "ok": true,
+   "detail": [
+    {
+     "rank": 1,
+     "issue": "Getting a credit card",
+     "score": 0.8023
+    },
+    {
+     "rank": 2,
+     "issue": "Incorrect information on your report",
+     "score": 0.0603
+    },
+    {
+     "rank": 3,
+     "issue": "Diğer",
+     "score": 0.0416
+    }
+   ]
+  },
+  {
+   "check": "sorun seçimi onay adımı ister",
+   "ok": true
+  },
+  {
+   "check": "[credit] tamamlanan kayıtta karar formu yok",
+   "ok": true
+  },
+  {
+   "check": "[credit] geçmiş: tahmin → uzmana → düzeltme → yeniden öneri → seçim → tamamlandı",
+   "ok": true,
+   "detail": [
+    "SUBMITTED",
+    "MODEL_PREDICTION",
+    "SENT_TO_PRODUCT_REVIEW",
+    "ISSUE_SUGGESTIONS_RECOMPUTED",
+    "PRODUCT_CORRECTED",
+    "ISSUE_SELECTED",
+    "COMPLETED"
+   ]
+  },
+  {
+   "check": "tamamlanmış kayda ikinci sorun kararı: 409",
+   "ok": true,
+   "detail": {
+    "detail": "şikâyet zaten tamamlandı"
+   }
+  },
+  {
+   "check": "tamamlanmış kaydın ürünü değiştirilemez: 409",
+   "ok": true,
+   "detail": {
+    "detail": "tamamlanmış şikâyetin ürünü değiştirilemez"
+   }
+  },
+  {
+   "check": "en az bir kayıt otomatik ürün kuyruğunda",
+   "ok": true
+  },
+  {
+   "check": "[mortgage] otomatik kayıt: ürün formu isteğe bağlı, sorun formu açık",
+   "ok": true
+  },
+  {
+   "check": "[mortgage] Top-3'ün 2. önerisi seçildi, sıra kaydedildi; ürün kaynağı MODEL_AUTO",
+   "ok": true,
+   "detail": {
+    "id": 3,
+    "reviewer_id": 2,
+    "stage": "ISSUE",
+    "action": "SELECT",
+    "model_value": "Trouble during payment process",
+    "previous_value": null,
+    "new_value": "Loan servicing, payments, escrow account",
+    "suggestion_rank": 2,
+    "note": null,
+    "created_at": "2026-12-05T14:20:41.396891Z"
+   }
+  },
+  {
+   "check": "son durumda Dashboard = GET /queues: 2 tamamlandı, 1 açık",
+   "ok": true,
+   "detail": {
+    "ui": {
+     "product_review": 1,
+     "issue_review": 0,
+     "completed": 2
+    },
+    "api": {
+     "product_review": 1,
+     "issue_review": 0,
+     "completed": 2
+    }
+   }
+  },
+  {
+   "check": "Model İzleme: deney sonuçları canlı veriden ayrı etiketli",
+   "ok": true
+  },
+  {
+   "check": "390 px: dört ekranda yatay taşma yok",
+   "ok": true,
+   "detail": [
+    [
+     "Dashboard",
+     true
+    ],
+    [
+     "Şikâyet Analizi",
+     true
+    ],
+    [
+     "Uzman İnceleme",
+     true
+    ],
+    [
+     "Model İzleme",
+     true
+    ]
+   ]
+  }
+ ]
+}
