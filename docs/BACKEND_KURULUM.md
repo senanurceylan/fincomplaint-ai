@@ -21,7 +21,35 @@ export FINCOMPLAINT_DATABASE_URL=postgresql+psycopg://fincomplaint:<parola>@loca
 
 Parolayı ve tokenları bir `.env` dosyasında tutuyorsan bu dosyayı commit'leme.
 
-## 2. Veri ve modellerin yeniden üretimi
+## 2. Modeller
+
+Resmî model sürümü: **`fc-371af285-53b0a596`**. Doğrulama: [MODEL_SURUM_DOGRULAMA.md](../reports/model_release/MODEL_SURUM_DOGRULAMA.md).
+
+| Dosya | SHA256 |
+|---|---|
+| `product_policy.joblib` | `371af2854852a049bee1c8de1ee30bef3358db11f65304084bfdf7c1bf29d850` |
+| `issue_stage.joblib` | `53b0a596bb28db52f340d60dd2fbbc060a1abf724055741d8a0ec857344d76b1` |
+
+İki yol var:
+
+**A. Hazır paket (önerilen).** Proje dosyalarındaki `fincomplaint-models-fc-371af285-53b0a596.zip` paketini indir
+ve içindeki `KURULUM_MAC.md` talimatını izle. Paket GitHub'da değildir. Özetle:
+
+```bash
+unzip fincomplaint-models-fc-371af285-53b0a596.zip
+cd fincomplaint-models-fc-371af285-53b0a596 && shasum -a 256 -c SHA256SUMS
+cp models/* <repo>/models/
+python -m fincomplaint.api.cli check-models models      # "SHA256 doğrulandı. Sürüm fc-371af285-53b0a596 ..."
+```
+
+`models/MANIFEST.json`, depodaki [reports/model_release/MANIFEST.json](../reports/model_release/MANIFEST.json) ile aynı olmalı.
+
+**B. Sıfırdan yeniden üretim** (aşağıdaki 2.1). Aynı sürümleri (`requirements-lock.txt`) kullan.
+Dosya baytları Python yama sürümüne ve işlemciye göre değişebilir. Bu durumda `check-models` yeni manifestle geçer ama
+sürüm adı farklı çıkar. Yeni dosyaları kullanmadan önce `python scripts/verify_model_release.py` ile sonuçların
+raporlarla aynı olduğunu doğrula.
+
+### 2.1 Veri ve modellerin yeniden üretimi
 
 M2 MacBook 16 GB'ta sorunsuz çalışması beklenir. Süreler bu projedeki bulut makinesinde ölçüldü.
 
@@ -92,6 +120,15 @@ TEST_DATABASE_URL=postgresql+psycopg://fincomplaint:<parola>@localhost:5432/finc
 ```
 
 GitHub Actions iki adımda çalışır: önce SQLite ile bütün testler, sonra PostgreSQL 16 servisiyle API testleri.
+
+Gerçek modellerle uçtan uca test (CI'da çalışmaz). Boş veritabanı, çalışan backend (8000) ve `npm run dev` (5173) gerekir:
+
+```bash
+FC_INTAKE_TOKEN=… FC_EXPERT_TOKEN=… FC_ADMIN_TOKEN=… FC_E2E_OUT=e2e-output node scripts/e2e/real_models_e2e.mjs
+```
+
+Playwright kurulu değilse: `cd frontend && npm i --no-save playwright && npx playwright install chromium`, sonra
+betiği `NODE_PATH=frontend/node_modules` ile çalıştır.
 
 ## Gizlilik
 
